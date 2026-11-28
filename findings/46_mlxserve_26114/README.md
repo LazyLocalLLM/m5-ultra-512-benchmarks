@@ -43,7 +43,7 @@ ELI5: The author's own 8-bit pack, thinking switched off in the request. First w
 ELI5: I asked the model not to think. It thinks anyway, on both releases. The pre-release streamed that thinking as answer text. The release streams it as reasoning.
 
 - **The pre-release** sent every streamed token in the answer field. My rows count 512 of 512 as answer tokens. Finding 20 read replies back and found them to be reasoning text.
-- **26.11.4** sends the same kind of text in the reasoning field. On the 512-token tests my rows count 510 thinking tokens and 2 answer tokens. On greedy code at 1K with 2,048-token replies, the middle reply was 1,537 to 1,578 thinking tokens and 463 to 510 answer tokens.
+- **26.11.4** sends the same kind of text in the reasoning field. On the 512-token tests my rows count 510 thinking tokens and 2 answer tokens. On greedy code at 1K with 2,048-token replies, 6 of 10 replies were 2,046 thinking tokens and 2 answer tokens. The other 4 stopped thinking after 280, 408, 1,268 and 1,348 tokens and went on to answer.
 - **The speeds compare like with like.** My writing speed counts thinking and answer tokens together, on both releases. So this is a change of label, not of the test.
 - **The release notes list it** as a fix, a streamed Inkling reply keeping its thinking out of the answer.
 - **Every Inkling figure here is mostly a reasoning speed,** as in finding 20.
@@ -87,7 +87,7 @@ ELI5: 50 short questions, asked five times each, greedy, 64-token replies, on th
 
 - **Inkling 2 Mini 8-bit on mlx-serve moves from the pre-release to 26.11.4,** the latest start of each setup, with one exception.
   - Drafts on, run a6cc4579db72. Max 197.5 at 1K and 169.6 at 4K with 2,048-token replies, code 144.8.
-  - Drafts on, the median line, run 784ce734d765, 111.9. The two starts wrote medians of 111.9 and 133.8, 20% apart. I enter the lower one, so one lucky start does not move the front page.
+  - Drafts on, the median line, run 784ce734d765, 111.9. The two starts wrote medians of 111.9 and 133.8, 20% apart. I enter the lower one until a rerun settles which is typical. The higher one would have moved this pack to third on the front page on one start.
   - Drafts off, run 84213b2ee79a. Max 112.5 at 1K and 109.6 at 4K, median 109.6, code 109.5.
 - **DeepSeek V4.1 Flash 1017 on mlx-serve moves from 26.11.3 to 26.11.4,** the latest start of each serve line.
   - With `--no-decode-attn-quant`, run 05691f379098. Max 98.6 at 1K and 98.2 at 4K with 2,048-token replies, 104.5 at 1K with 512-token replies, median 68.8, code 79.4.

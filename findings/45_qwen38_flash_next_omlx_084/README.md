@@ -30,7 +30,7 @@ ELI5: The first job gave two pairs that pointed in opposite ways. Here each star
 | Own sampler, 4K mixed, 512 | 35.8 | 34.3 | 34.5 | 33.3 | 34.2 | 34.3 |
 
 - **Order.** Left to right is the order they ran, 18:28 to 20:08 SGT. Each start had a new server after a 3-minute rest with no server running.
-- **The first job, 27 Nov 2026.** Its 0.8.4 starts wrote 46.1 then 32.2 on mixed text and its 0.8.3 starts 36.5 then 34.5, each start slower than the one before. That job ran straight after six Inkling starts with no rest. I did not find the cause. Those rows are not in this folder.
+- **The first job, 27 Nov 2026.** Its 0.8.4 starts wrote 46.1 then 32.2 on mixed text and its 0.8.3 starts 36.5 then 34.5, each start slower than the one before. In that job the four Qwen starts ran straight after twelve Inkling starts. I did not find the cause. Those rows are not in this folder.
 - **Prompt reading.** At 4K, middles of 15, 0.8.4 read 3,341.7 tok/s on greedy code against 3,240.9 on 0.8.3, a ratio of 1.03. First token came at 1.33 s against 1.37 s.
 
 ## Did the text change
