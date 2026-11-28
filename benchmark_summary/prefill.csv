@@ -1,7 +1,10 @@
 model,weights,shown,read_tps,low,high,requests,runs,text,prompt_target,engine,date,finding,run_ids
 "DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,,1901.8,1588.3,2625.2,50,3,code,1024,mlx-serve 26.11.3,2026-11-21,08_dsv41_mlxserve_26113,18b1cdba2631 4d0f49b9ac43 ddee83910540
-"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,,3171.1,2898.7,3475.0,55,4,code,4096,mlx-serve 26.11.3,2026-11-25,40_code_column,18b1cdba2631 1d2e394c0183 4d0f49b9ac43 ddee83910540
-"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,yes,3187.2,2896.3,3387.2,15,3,mixed,4096,mlx-serve 26.11.3,2026-11-21,08_dsv41_mlxserve_26113,18b1cdba2631 4d0f49b9ac43 ddee83910540
+"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,,1841.9,1460.0,2615.7,15,2,code,1024,mlx-serve 26.11.4,2026-11-28,46_mlxserve_26114,029ea814f646 05691f379098
+"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,,3171.2,2925.1,3475.0,50,3,code,4096,mlx-serve 26.11.3,2026-11-21,08_dsv41_mlxserve_26113,18b1cdba2631 4d0f49b9ac43 ddee83910540
+"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,,2766.6,2365.6,3477.3,20,2,code,4096,mlx-serve 26.11.4,2026-11-28,46_mlxserve_26114,029ea814f646 05691f379098
+"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,yes,3316.8,3144.5,3381.3,10,2,mixed,4096,mlx-serve 26.11.4,2026-11-28,46_mlxserve_26114,029ea814f646 05691f379098
+"DeepSeek V4.1 Flash 1017, Lossless",ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless,,3187.2,2896.3,3387.2,15,3,mixed,4096,mlx-serve 26.11.3,2026-11-21,08_dsv41_mlxserve_26113,18b1cdba2631 4d0f49b9ac43 ddee83910540
 "GLM-5.3, 4-bit",mlx-community/GLM-5.3-4bit,yes,648.4,643.7,673.3,5,1,code,4096,oMLX 0.8.3 with its kernels,2026-11-25,40_code_column,81b568ace86d
 "GLM-5.3, 4-bit",mlx-community/GLM-5.3-4bit,,545.2,514.1,665.3,10,1,code,4096,oMLX 0.8.0 with its kernels,2026-11-20,09_omlx_080_four_models,2641f174f97a
 "GLM-5.3, 4-bit",mlx-community/GLM-5.3-4bit,,645.7,642.3,662.9,5,1,mixed,4096,oMLX 0.8.0 with its kernels,2026-11-20,09_omlx_080_four_models,2641f174f97a
@@ -49,8 +52,11 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Qwen3.8 Flash Next, 6-bit",TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP,,2470.3,2209.0,3239.2,20,1,code,1024,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,e4b66d27e9cb
 "Qwen3.8 Flash Next, 6-bit",TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP,,3703.3,3524.2,3931.4,25,1,code,4096,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,e4b66d27e9cb
 "Qwen3.8 Flash Next, 6-bit",TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP,yes,3841.0,3805.9,3916.3,5,1,mixed,4096,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,e4b66d27e9cb
+"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,1561.1,1380.5,2484.7,5,1,code,1024,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,1497.5,1289.4,2342.1,30,2,code,1024,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
-"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,yes,3211.1,2923.0,3336.4,35,3,code,4096,oMLX 0.8.3 with its kernels,2026-11-25,40_code_column,780bb9bba309 7b671868eda1 e741a35f57d5
+"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3291.0,2997.7,3424.7,10,1,code,4096,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
+"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,yes,3233.3,3005.9,3336.4,30,2,code,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
+"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3159.0,3127.6,3308.9,5,1,mixed,4096,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3033.0,2985.2,3190.5,10,2,mixed,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
 "DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1256.7,690.9,2066.8,55,5,code,1024,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,526b05fc2a44 7ece67645192 800dd0f8839c b1703d1d52b6 c15a39cf630a
 "DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1385.7,847.2,1403.8,5,1,mixed,1024,oMLX 0.8.0 with its kernels,2026-11-20,03_dsv41_omlx_080,800dd0f8839c
@@ -113,9 +119,9 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Inkling 2 Mini, oQ3e",mlx-community/Inkling-2-Mini-oQ3e-mtp,,3040.7,2858.5,3631.8,5,1,code,1024,oMLX 0.8.4 with its kernels,2026-11-27,44_inkling2_mini_omlx_084,2bd52e23895b
 "Inkling 2 Mini, oQ3e",mlx-community/Inkling-2-Mini-oQ3e-mtp,yes,4649.6,4398.9,5050.4,10,1,code,4096,oMLX 0.8.4 with its kernels,2026-11-27,44_inkling2_mini_omlx_084,2bd52e23895b
 "Inkling 2 Mini, oQ3e",mlx-community/Inkling-2-Mini-oQ3e-mtp,,4550.4,4520.5,4708.8,5,1,mixed,4096,oMLX 0.8.4 with its kernels,2026-11-27,44_inkling2_mini_omlx_084,2bd52e23895b
-"Inkling 2 Mini, 8-bit",ddalcu/Inkling-2-Mini-MLX-8bit,,3400.0,3266.9,4195.2,35,3,code,1024,"mlx-serve 26.11.4-pre-release.1, main at 2fe9be83",2026-11-22,20_inkling2_mini_mlxserve_pre,338b6385675f 3f129b289ed7 8dddc3d76174
-"Inkling 2 Mini, 8-bit",ddalcu/Inkling-2-Mini-MLX-8bit,yes,4931.8,4834.9,5001.5,45,5,code,4096,"mlx-serve 26.11.4-pre-release.1, main at 2fe9be83",2026-11-25,40_code_column,2e9be2070510 338b6385675f 3f129b289ed7 8dddc3d76174 efc4664b216c
-"Inkling 2 Mini, 8-bit",ddalcu/Inkling-2-Mini-MLX-8bit,,4928.2,4892.3,4975.9,10,2,mixed,4096,"mlx-serve 26.11.4-pre-release.1, main at 2fe9be83",2026-11-22,20_inkling2_mini_mlxserve_pre,338b6385675f a76707324154
+"Inkling 2 Mini, 8-bit",ddalcu/Inkling-2-Mini-MLX-8bit,,4436.9,4073.0,5558.6,15,3,code,1024,mlx-serve 26.11.4,2026-11-28,46_mlxserve_26114,784ce734d765 84213b2ee79a a6cc4579db72
+"Inkling 2 Mini, 8-bit",ddalcu/Inkling-2-Mini-MLX-8bit,yes,6551.7,6236.1,6675.7,30,3,code,4096,mlx-serve 26.11.4,2026-11-28,46_mlxserve_26114,784ce734d765 84213b2ee79a a6cc4579db72
+"Inkling 2 Mini, 8-bit",ddalcu/Inkling-2-Mini-MLX-8bit,,6348.5,1530.0,6598.3,15,3,mixed,4096,mlx-serve 26.11.4,2026-11-28,46_mlxserve_26114,784ce734d765 84213b2ee79a a6cc4579db72
 "Inkling 2 Mini, Bare Speed",Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed,,2941.9,2306.3,3454.7,20,1,code,1024,MTPLX 2.13.3,2026-11-24,39_inkling2_mini_mtplx_2133,c879c4240423
 "Inkling 2 Mini, Bare Speed",Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed,,2864.4,2596.2,3449.7,10,1,code,1024,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,f41fca789e86
 "Inkling 2 Mini, Bare Speed",Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed,yes,4684.1,4008.0,4837.8,25,2,code,4096,MTPLX 2.13.3,2026-11-25,40_code_column,c879c4240423 d520fa89d5ec

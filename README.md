@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 28 Nov 2026 00:44 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 29 Nov 2026 04:21 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 325.7 tok/s on TensorFold 1.3.5. Next are Qwen3.8 Flash Next, 4-bit at 223.4 and Qwen3.8 Flash Next, 6-bit at 201.3.
 - **Fastest in daily use.** Qwen3.8 27B, 4-bit wrote 156.9 tok/s on TensorFold 1.3.5. Next are Qwen3.8 Flash Next, 4-bit at 150.9 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 29 models, 438 setups and 44 findings.
-- **Newest finding.** Finding 44, 27 Nov 2026. [Inkling 2 Mini on oMLX 0.8.4, 1.4 to 1.6 times as fast as 0.8.3](findings/44_inkling2_mini_omlx_084).
+- **Coverage.** 29 models, 457 setups and 46 findings.
+- **Newest finding.** Finding 46, 28 Nov 2026. [mlx-serve 26.11.4, faster on Inkling 2 Mini and DeepSeek V4.1 Flash](findings/46_mlxserve_26114).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -50,7 +50,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | **196.4** | **126.0** |  | **2,884.2**, 4K code prompt | answer | Strata 0.2.20 | [28](findings/28_qwen38_flash_next_strata_0220) |
 | [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | **180.7** | **115.3** | **150.2** | **3,754.4**, 4K mixed prompt | answer | TensorFold 1.3.5 | [43](findings/43_tensorfold_135_tfq3) |
 | [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | answer | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
-| [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **54.5** | **34.4** | **45.2** | **3,211.1**, 4K code prompt | answer | oMLX 0.8.3 with its kernels | [26](findings/26_omlx_083_refresh), [40](findings/40_code_column) |
+| [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **54.5** | **34.3** | **45.7** | **3,233.3**, 4K code prompt | answer | oMLX 0.8.3 with its kernels for max, oMLX 0.8.4 with its kernels for median | [26](findings/26_omlx_083_refresh), [45](findings/45_qwen38_flash_next_omlx_084) |
 
 #### Inkling 2 Mini
 
@@ -60,8 +60,8 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [oQ3e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp) | **169.2** | **122.1** | **130.7** | **4,649.6**, 4K code prompt | reasoning | oMLX 0.8.4 with its kernels | [44](findings/44_inkling2_mini_omlx_084) |
 | [oQ4e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) | **165.9** | **116.6** | **122.6** | **4,871.4**, 4K code prompt | reasoning | oMLX 0.8.4 with its kernels | [44](findings/44_inkling2_mini_omlx_084) |
 | [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | **152.0** | **113.0** | **127.2** | **4,675.6**, 4K code prompt | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column) |
+| [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | reasoning | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
 | [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | **133.8** | **105.6** | **118.9** | **4,675.6**, 4K code prompt | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column) |
-| [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | **146.8** | **105.2** | **105.2** | **4,931.8**, 4K code prompt | reasoning | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83 | [20](findings/20_inkling2_mini_mlxserve_pre), [40](findings/40_code_column) |
 | [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | reasoning | Ollama 0.40.17 | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column) |
 | [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column) |
 | [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column) |
@@ -80,7 +80,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
 |---|---|---|---|---|---|---|---|
 | [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | **105.7** | **69.9** | **90.9** | **1,514.3**, 64K code prompt | answer | TensorFold 1.3.4 | [27](findings/27_tensorfold_134_refresh), [40](findings/40_code_column) |
-| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | **95.3** | **57.9** | **69.2** | **3,187.2**, 4K mixed prompt | answer | mlx-serve 26.11.3 | [8](findings/08_dsv41_mlxserve_26113), [40](findings/40_code_column) |
+| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | answer | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
 | [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | answer | oMLX 0.8.0 with its kernels | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
 
 #### Hy4-flash
@@ -354,7 +354,7 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>Qwen3.8 Flash Next, full</b>, 26 setups</summary>
+<summary><b>Qwen3.8 Flash Next, full</b>, 30 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -365,10 +365,12 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | max | oMLX 0.8.0 with its kernels, MTP on (built-in head), fixed depth 4, second start, older release | greedy, temperature 0 | 1K code | 2,048 | 53.6 | 47.6 to 55.3 | 5 | 2026-11-21 | `5f6db4faf823` | [9](findings/09_omlx_080_four_models) |
 | max | oMLX 0.8.3 with its kernels, MTP on (built-in head), fixed depth 4 | greedy, temperature 0 | 4K code | 2,048 | 51.1 | 49.1 to 54.2 | 5 | 2026-11-23 | `780bb9bba309` | [26](findings/26_omlx_083_refresh) |
 | max | oMLX 0.8.2 with its kernels, MTP on (built-in head), default depth, older release | greedy, temperature 0 | 1K code | 2,048 | 50.8 | 46.2 to 52.5 | 5 | 2026-11-21 | `fbc94b62491c` | [16](findings/16_omlx_082_refresh) |
+| max | oMLX 0.8.4 with its kernels, MTP on (built-in head), default depth, same-evening start c | greedy, temperature 0 | 1K code | 2,048 | 49.5 | 48.5 to 52.4 | 5 | 2026-11-28 | `ff8a68057a08` | [45](findings/45_qwen38_flash_next_omlx_084) |
 | max | oMLX 0.8.0 with its kernels, MTP on (built-in head), default depth, second start, older release | greedy, temperature 0 | 1K code | 2,048 | 49.4 | 46.9 to 52.6 | 5 | 2026-11-21 | `57b0f4425846` | [9](findings/09_omlx_080_four_models) |
-| max | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth | greedy, temperature 0 | 4K code | 2,048 | 49.1 | 44.1 to 53.5 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.4 with its kernels, MTP on (built-in head), default depth, same-evening start c | greedy, temperature 0 | 4K code | 2,048 | 49.3 | 40.1 to 53.9 | 5 | 2026-11-28 | `ff8a68057a08` | [45](findings/45_qwen38_flash_next_omlx_084) |
+| max | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth, older release | greedy, temperature 0 | 4K code | 2,048 | 49.1 | 44.1 to 53.5 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
 | max | oMLX 0.8.2 with its kernels, MTP on (built-in head), default depth, older release | greedy, temperature 0 | 4K code | 2,048 | 49.1 | 44.9 to 53.6 | 5 | 2026-11-21 | `fbc94b62491c` | [16](findings/16_omlx_082_refresh) |
-| max | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth | greedy, temperature 0 | 1K code | 2,048 | 49.0 | 45.5 to 51.3 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth, older release | greedy, temperature 0 | 1K code | 2,048 | 49.0 | 45.5 to 51.3 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
 | max | oMLX 0.8.0 with its kernels, MTP on (built-in head), default depth, second start, older release | greedy, temperature 0 | 4K code | 2,048 | 48.5 | 45.3 to 51.4 | 5 | 2026-11-21 | `57b0f4425846` | [9](findings/09_omlx_080_four_models) |
 | counting toy | oMLX 0.8.0 with its kernels, MTP on (built-in head), default depth, older release | greedy, temperature 0 | 4K code | 512 | 51.5 | 51.1 to 52.6 | 5 | 2026-11-21 | `6542a7f95175` | [9](findings/09_omlx_080_four_models) |
 | counting toy | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth | greedy, temperature 0 | 4K code | 512 | 51.5 | 50.7 to 52.4 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
@@ -378,12 +380,14 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | counting toy | oMLX 0.8.0 with its kernels, MTP on (built-in head), default depth, older release | greedy, temperature 0 | 1K code | 512 | 49.5 | 47.6 to 51.8 | 5 | 2026-11-21 | `6542a7f95175` | [9](findings/09_omlx_080_four_models) |
 | median | oMLX 0.7.3 with its kernels, MTP on (built-in head), older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 34.9 | 32.2 to 35.9 | 5 | 2026-11-17 | `c4bbe7d3230c` | [2](findings/02_ten_models_4k_to_1m) |
 | median | oMLX 0.8.2 with its kernels, MTP on (built-in head), default depth, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 34.6 | 31.6 to 35.1 | 5 | 2026-11-21 | `fbc94b62491c` | [16](findings/16_omlx_082_refresh) |
-| median | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 34.4 | 34.1 to 36.1 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
+| median | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 34.4 | 34.1 to 36.1 | 5 | 2026-11-23 | `e741a35f57d5` | [26](findings/26_omlx_083_refresh) |
+| median | oMLX 0.8.4 with its kernels, MTP on (built-in head), default depth, same-evening start c | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 34.3 | 31.9 to 35.6 | 5 | 2026-11-28 | `ff8a68057a08` | [45](findings/45_qwen38_flash_next_omlx_084) |
 | median | oMLX 0.8.0 with its kernels, MTP on (built-in head), fixed depth 4, second start, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 33.6 | 31.8 to 40.2 | 5 | 2026-11-21 | `5f6db4faf823` | [9](findings/09_omlx_080_four_models) |
 | median | oMLX 0.8.2 with its kernels, MTP on (built-in head), fixed depth 4, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 33.3 | 31.9 to 33.9 | 5 | 2026-11-21 | `8f063cd2f425` | [16](findings/16_omlx_082_refresh) |
 | median | oMLX 0.8.0 with its kernels, MTP on (built-in head), default depth, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 33.2 | 31.5 to 34.6 | 5 | 2026-11-21 | `6542a7f95175` | [9](findings/09_omlx_080_four_models) |
 | median | oMLX 0.8.3 with its kernels, MTP on (built-in head), fixed depth 4 | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 32.4 | 30.2 to 35.0 | 5 | 2026-11-23 | `780bb9bba309` | [26](findings/26_omlx_083_refresh) |
-| code, own sampler | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 45.2 | 42.2 to 49.5 | 5 | 2026-11-25 | `7b671868eda1` | [40](findings/40_code_column) |
+| code, own sampler | oMLX 0.8.4 with its kernels, MTP on (built-in head), default depth, same-evening start c | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 45.7 | 35.4 to 47.5 | 5 | 2026-11-28 | `ff8a68057a08` | [45](findings/45_qwen38_flash_next_omlx_084) |
+| code, own sampler | oMLX 0.8.3 with its kernels, MTP on (built-in head), default depth, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 45.2 | 42.2 to 49.5 | 5 | 2026-11-25 | `7b671868eda1` | [40](findings/40_code_column) |
 
 </details>
 
@@ -485,6 +489,30 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>Inkling 2 Mini, 8-bit</b>, 16 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | mlx-serve 26.11.4, drafts on as the engine picks them, reply is reasoning text, same-night start b | greedy, temperature 0 | 1K code | 2,048 | 197.5 | 169.6 to 223.3 | 5 | 2026-11-28 | `a6cc4579db72` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.4, drafts on as the engine picks them, reply is reasoning text, same-night start b | greedy, temperature 0 | 4K code | 2,048 | 169.6 | 160.4 to 227.2 | 5 | 2026-11-28 | `a6cc4579db72` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text, second start, older release | greedy, temperature 0 | 1K code | 2,048 | 146.8 | 131.4 to 162.8 | 5 | 2026-11-22 | `3f129b289ed7` | [20](findings/20_inkling2_mini_mlxserve_pre) |
+| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text, second start, older release | greedy, temperature 0 | 4K code | 2,048 | 138.7 | 112.5 to 140.2 | 5 | 2026-11-22 | `3f129b289ed7` | [20](findings/20_inkling2_mini_mlxserve_pre) |
+| max | mlx-serve 26.11.4, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, same-night start b | greedy, temperature 0 | 1K code | 2,048 | 112.5 | 112.1 to 112.7 | 5 | 2026-11-28 | `84213b2ee79a` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.4, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, same-night start b | greedy, temperature 0 | 4K code | 2,048 | 109.6 | 109.0 to 109.6 | 5 | 2026-11-28 | `84213b2ee79a` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, older release | greedy, temperature 0 | 1K code | 2,048 | 107.4 | 106.9 to 107.4 | 5 | 2026-11-22 | `8dddc3d76174` | [20](findings/20_inkling2_mini_mlxserve_pre) |
+| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, older release | greedy, temperature 0 | 4K code | 2,048 | 105.6 | 105.4 to 106.0 | 5 | 2026-11-22 | `8dddc3d76174` | [20](findings/20_inkling2_mini_mlxserve_pre) |
+| median | mlx-serve 26.11.4, drafts on as the engine picks them, reply is reasoning text, same-night start a, the lower of two starts | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 111.9 | 111.7 to 163.7 | 5 | 2026-11-28 | `784ce734d765` | [46](findings/46_mlxserve_26114) |
+| median | mlx-serve 26.11.4, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, same-night start b | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 109.6 | 109.5 to 110.0 | 5 | 2026-11-28 | `84213b2ee79a` | [46](findings/46_mlxserve_26114) |
+| median | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 105.2 | 104.8 to 106.0 | 5 | 2026-11-22 | `a76707324154` | [20](findings/20_inkling2_mini_mlxserve_pre) |
+| median | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 104.5 | 102.9 to 107.3 | 5 | 2026-11-22 | `338b6385675f` | [20](findings/20_inkling2_mini_mlxserve_pre) |
+| code, own sampler | mlx-serve 26.11.4, drafts on as the engine picks them, reply is reasoning text, same-night start b | temperature 1.0, top-p 1.0 | 4K code | 512 | 144.8 | 137.7 to 154.5 | 5 | 2026-11-28 | `a6cc4579db72` | [46](findings/46_mlxserve_26114) |
+| code, own sampler | mlx-serve 26.11.4, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, same-night start b | temperature 1.0, top-p 1.0 | 4K code | 512 | 109.5 | 109.2 to 109.6 | 5 | 2026-11-28 | `84213b2ee79a` | [46](findings/46_mlxserve_26114) |
+| code, own sampler | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 105.2 | 103.9 to 123.0 | 5 | 2026-11-25 | `2e9be2070510` | [40](findings/40_code_column) |
+| code, own sampler | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 104.2 | 103.5 to 105.1 | 5 | 2026-11-25 | `efc4664b216c` | [40](findings/40_code_column) |
+
+</details>
+
+<details>
 <summary><b>Inkling 2 Mini, Optimized Quality</b>, 13 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -502,22 +530,6 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | MTPLX 2.13.0, draft head on, no thinking field, reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 104.1 | 97.5 to 109.8 | 5 | 2026-11-22 | `b06906a7e390` | [21](findings/21_inkling2_mini_mtplx_213) |
 | median | MTPLX 2.13.1, draft head off (--no-mtp), no thinking field, reply is reasoning text | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 62.7 | 62.7 to 62.8 | 5 | 2026-11-22 | `a28a0a8eae9d` | [21](findings/21_inkling2_mini_mtplx_213) |
 | code, own sampler | MTPLX 2.13.3, draft head on, no thinking field, reply is reasoning text | temperature 1.0, top-p 1.0 | 4K code | 512 | 118.9 | 107.2 to 156.5 | 5 | 2026-11-25 | `c03f2fecccd4` | [40](findings/40_code_column) |
-
-</details>
-
-<details>
-<summary><b>Inkling 2 Mini, 8-bit</b>, 8 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text, second start | greedy, temperature 0 | 1K code | 2,048 | 146.8 | 131.4 to 162.8 | 5 | 2026-11-22 | `3f129b289ed7` | [20](findings/20_inkling2_mini_mlxserve_pre) |
-| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text, second start | greedy, temperature 0 | 4K code | 2,048 | 138.7 | 112.5 to 140.2 | 5 | 2026-11-22 | `3f129b289ed7` | [20](findings/20_inkling2_mini_mlxserve_pre) |
-| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text | greedy, temperature 0 | 1K code | 2,048 | 107.4 | 106.9 to 107.4 | 5 | 2026-11-22 | `8dddc3d76174` | [20](findings/20_inkling2_mini_mlxserve_pre) |
-| max | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text | greedy, temperature 0 | 4K code | 2,048 | 105.6 | 105.4 to 106.0 | 5 | 2026-11-22 | `8dddc3d76174` | [20](findings/20_inkling2_mini_mlxserve_pre) |
-| median | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 105.2 | 104.8 to 106.0 | 5 | 2026-11-22 | `a76707324154` | [20](findings/20_inkling2_mini_mlxserve_pre) |
-| median | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 104.5 | 102.9 to 107.3 | 5 | 2026-11-22 | `338b6385675f` | [20](findings/20_inkling2_mini_mlxserve_pre) |
-| code, own sampler | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts on as the engine picks them, reply is reasoning text | temperature 1.0, top-p 1.0 | 4K code | 512 | 105.2 | 103.9 to 123.0 | 5 | 2026-11-25 | `2e9be2070510` | [40](findings/40_code_column) |
-| code, own sampler | mlx-serve 26.11.4-pre-release.1, main at 2fe9be83, drafts off (--no-mtp --no-drafter --no-pld), reply is reasoning text | temperature 1.0, top-p 1.0 | 4K code | 512 | 104.2 | 103.5 to 105.1 | 5 | 2026-11-25 | `efc4664b216c` | [40](findings/40_code_column) |
 
 </details>
 
@@ -697,23 +709,30 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>DeepSeek V4.1 Flash 1017, Lossless</b>, 13 setups</summary>
+<summary><b>DeepSeek V4.1 Flash 1017, Lossless</b>, 20 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
-| max | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on | greedy, temperature 0 | 4K code | 2,048 | 95.3 | 90.1 to 100.3 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
-| max | mlx-serve 26.11.3, warmup-full, defaults, first start, lm head 8-bit by the log, prompt lookup drafts on | greedy, temperature 0 | 4K code | 2,048 | 93.8 | 86.1 to 99.8 | 5 | 2026-11-20 | `ddee83910540` | [8](findings/08_dsv41_mlxserve_26113) |
-| max | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on | greedy, temperature 0 | 1K code | 512 | 93.2 | 72.4 to 94.4 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
+| max | mlx-serve 26.11.4, warmup-full, defaults with --no-decode-attn-quant, drafts on, thinking off, same-night start b | greedy, temperature 0 | 1K code | 512 | 104.5 | 82.3 to 107.9 | 5 | 2026-11-28 | `05691f379098` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.4, warmup-full, defaults with --no-decode-attn-quant, drafts on, thinking off, same-night start b | greedy, temperature 0 | 1K code | 2,048 | 98.6 | 97.3 to 106.7 | 5 | 2026-11-28 | `05691f379098` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.4, warmup-full, defaults with --no-decode-attn-quant, drafts on, thinking off, same-night start b | greedy, temperature 0 | 4K code | 2,048 | 98.2 | 94.4 to 108.4 | 5 | 2026-11-28 | `05691f379098` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on, older release | greedy, temperature 0 | 4K code | 2,048 | 95.3 | 90.1 to 100.3 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
+| max | mlx-serve 26.11.4, warmup-full, defaults, drafts on, thinking off, same-night start b | greedy, temperature 0 | 4K code | 2,048 | 94.9 | 92.4 to 102.8 | 5 | 2026-11-28 | `029ea814f646` | [46](findings/46_mlxserve_26114) |
+| max | mlx-serve 26.11.3, warmup-full, defaults, first start, lm head 8-bit by the log, prompt lookup drafts on, older release | greedy, temperature 0 | 4K code | 2,048 | 93.8 | 86.1 to 99.8 | 5 | 2026-11-20 | `ddee83910540` | [8](findings/08_dsv41_mlxserve_26113) |
+| max | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on, older release | greedy, temperature 0 | 1K code | 512 | 93.2 | 72.4 to 94.4 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
 | max | mlx-serve 26.11.3, warmup-full, lm head kept dense by the log (MLX_SERVE_DSV41_HEAD8=0), --no-decode-attn-quant, prompt lookup drafts on | greedy, temperature 0 | 4K code | 2,048 | 91.6 | 87.7 to 96.7 | 5 | 2026-11-21 | `18b1cdba2631` | [8](findings/08_dsv41_mlxserve_26113) |
-| max | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on | greedy, temperature 0 | 1K code | 2,048 | 91.4 | 83.6 to 98.6 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
+| max | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on, older release | greedy, temperature 0 | 1K code | 2,048 | 91.4 | 83.6 to 98.6 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
 | max | mlx-serve 26.11.3, warmup-full, lm head kept dense by the log (MLX_SERVE_DSV41_HEAD8=0), --no-decode-attn-quant, prompt lookup drafts on | greedy, temperature 0 | 1K code | 2,048 | 90.2 | 85.2 to 97.7 | 5 | 2026-11-21 | `18b1cdba2631` | [8](findings/08_dsv41_mlxserve_26113) |
 | counting toy | mlx-serve 26.11.3, warmup-full, defaults, first start, lm head 8-bit by the log, prompt lookup drafts on | greedy, temperature 0 | 4K code | 512 | 121.5 | 121.3 to 121.9 | 5 | 2026-11-20 | `ddee83910540` | [8](findings/08_dsv41_mlxserve_26113) |
 | counting toy | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on | greedy, temperature 0 | 1K code | 512 | 121.5 | 121.2 to 121.9 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
+| median | mlx-serve 26.11.4, warmup-full, defaults with --no-decode-attn-quant, drafts on, thinking off, same-night start b | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 68.8 | 60.4 to 80.0 | 5 | 2026-11-28 | `05691f379098` | [46](findings/46_mlxserve_26114) |
+| median | mlx-serve 26.11.4, warmup-full, defaults, drafts on, thinking off, same-night start b | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 64.1 | 58.7 to 69.7 | 5 | 2026-11-28 | `029ea814f646` | [46](findings/46_mlxserve_26114) |
 | median | mlx-serve 26.11.2, defaults, prompt lookup drafts on, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 58.3 | 51.3 to 70.6 | 5 | 2026-11-17 | `a227c80d0e61` | [2](findings/02_ten_models_4k_to_1m) |
 | median | mlx-serve 26.11.3, warmup-full, lm head kept dense by the log (MLX_SERVE_DSV41_HEAD8=0), --no-decode-attn-quant, prompt lookup drafts on | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 57.9 | 49.7 to 59.2 | 5 | 2026-11-21 | `18b1cdba2631` | [8](findings/08_dsv41_mlxserve_26113) |
-| median | mlx-serve 26.11.3, warmup-full, defaults, first start, lm head 8-bit by the log, prompt lookup drafts on | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 57.5 | 50.9 to 65.6 | 5 | 2026-11-20 | `ddee83910540` | [8](findings/08_dsv41_mlxserve_26113) |
-| median | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 56.4 | 52.6 to 61.4 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
-| code, own sampler | mlx-serve 26.11.3, the median line's arm (mlx-serve-warm-exact), defaults, lm head 8-bit, thinking off | temperature 1.0, top-p 1.0 | 4K code | 512 | 69.2 | 59.1 to 89.5 | 5 | 2026-11-25 | `1d2e394c0183` | [40](findings/40_code_column) |
+| median | mlx-serve 26.11.3, warmup-full, defaults, first start, lm head 8-bit by the log, prompt lookup drafts on, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 57.5 | 50.9 to 65.6 | 5 | 2026-11-20 | `ddee83910540` | [8](findings/08_dsv41_mlxserve_26113) |
+| median | mlx-serve 26.11.3, warmup-full, defaults with --no-decode-attn-quant, second start, lm head 8-bit by the log, prompt lookup drafts on, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 56.4 | 52.6 to 61.4 | 5 | 2026-11-20 | `4d0f49b9ac43` | [8](findings/08_dsv41_mlxserve_26113) |
+| code, own sampler | mlx-serve 26.11.4, warmup-full, defaults with --no-decode-attn-quant, drafts on, thinking off, same-night start b | temperature 1.0, top-p 1.0 | 4K code | 512 | 79.4 | 70.1 to 89.8 | 5 | 2026-11-28 | `05691f379098` | [46](findings/46_mlxserve_26114) |
+| code, own sampler | mlx-serve 26.11.3, the median line's arm (mlx-serve-warm-exact), defaults, lm head 8-bit, thinking off, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 69.2 | 59.1 to 89.5 | 5 | 2026-11-25 | `1d2e394c0183` | [40](findings/40_code_column) |
 
 </details>
 
@@ -865,6 +884,21 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 46. [mlx-serve 26.11.4, faster on Inkling 2 Mini and DeepSeek V4.1 Flash](findings/46_mlxserve_26114)
+
+Runs of 28 Nov 2026. mlx-serve 26.11.4 wrote Inkling 2 Mini 8-bit at 200.9 tok/s against the pre-release's 151.6, on greedy code at a 1K prompt with 2,048-token replies, faster on 20 of 20 same-prompt pairs, middle ratio 1.32. With drafts off it was 1.05 to 1.07 times as fast on every pair. DeepSeek V4.1 Flash 1017 wrote 101.6 tok/s against 26.11.3's 90.8 on the same test, middle ratios 1.07 to 1.15 across nine tests on two setups. DeepSeek's greedy text changed, 65 of 250 short answers match across releases.
+
+<details>
+<summary>Chart</summary>
+
+![Bar chart of writing speed on mlx-serve 26.11.4 against the release before it. Inkling 2 Mini greedy code 151.6 and 200.9 tok/s. Inkling 2 Mini sampled mixed 102.8 and 122.7. DeepSeek V4.1 Flash greedy code 90.8 and 101.6. DeepSeek V4.1 Flash sampled mixed 61.8 and 69.0.](findings/46_mlxserve_26114/chart_write.png)
+
+</details>
+
+### 45. [Qwen3.8 Flash Next on oMLX 0.8.4 against 0.8.3, no change I can call](findings/45_qwen38_flash_next_omlx_084)
+
+Runs of 28 Nov 2026. oMLX 0.8.4 showed no speed change I can call against 0.8.3 on Qwen3.8 Flash Next, full weights, three starts a release on one evening. Greedy code at a 1K prompt, 49.4 tok/s on both. The model's own sampler on mixed text at 4K, 34.3 against 34.2. Middle pair ratios 1.00 to 1.01 on four tests. The greedy text changed, 44 of 100 short replies match across releases. The summary moves the default-depth setup to 0.8.4.
 
 ### 44. [Inkling 2 Mini on oMLX 0.8.4, 1.4 to 1.6 times as fast as 0.8.3](findings/44_inkling2_mini_omlx_084)
 

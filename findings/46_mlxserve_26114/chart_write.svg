@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1600" height="900" fill="#1a1a19"/>
+<rect width="1600" height="10" fill="#f5c400"/>
+<text x="70.0" y="110.0" font-size="56" font-weight="650" fill="#f0efec" text-anchor="start">mlx-serve 26.11.4 against the release before it</text>
+<text x="70.0" y="162.0" font-size="30" font-weight="400" fill="#c3c2b7" text-anchor="start">Inkling 2 Mini 8-bit and DeepSeek V4.1 Flash, drafts on, thinking off, M5 Ultra 512 GB. Higher is faster.</text>
+<rect x="70.0" y="226" width="26" height="26" rx="4" fill="#898781"/>
+<text x="108.0" y="248.0" font-size="28" font-weight="400" fill="#c3c2b7" text-anchor="start">Release before</text>
+<rect x="379.0" y="226" width="26" height="26" rx="4" fill="#3987e5"/>
+<text x="417.0" y="248.0" font-size="28" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve 26.11.4</text>
+<line x1="300" y1="300" x2="300" y2="770" stroke="#383835" stroke-width="2"/>
+<text x="276.0" y="369.8" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Inkling, code</text>
+<path d="M300.0,320.0 h807.0 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-807.0 z" fill="#898781"/>
+<text x="1129.0" y="349.4" font-size="32" font-weight="400" fill="#c3c2b7" text-anchor="start">151.6</text>
+<path d="M300.0,360.8 h1072.0 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-1072.0 z" fill="#3987e5"/>
+<text x="1394.0" y="390.1" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">200.9</text>
+<text x="276.0" y="487.2" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Inkling, mixed</text>
+<path d="M300.0,437.5 h544.6 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-544.6 z" fill="#898781"/>
+<text x="866.6" y="466.9" font-size="32" font-weight="400" fill="#c3c2b7" text-anchor="start">102.8</text>
+<path d="M300.0,478.2 h651.6 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-651.6 z" fill="#3987e5"/>
+<text x="973.6" y="507.6" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">122.7</text>
+<text x="276.0" y="604.8" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">DeepSeek, code</text>
+<path d="M300.0,555.0 h480.1 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-480.1 z" fill="#898781"/>
+<text x="802.1" y="584.4" font-size="32" font-weight="400" fill="#c3c2b7" text-anchor="start">90.8</text>
+<path d="M300.0,595.8 h538.2 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-538.2 z" fill="#3987e5"/>
+<text x="860.2" y="625.1" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">101.6</text>
+<text x="276.0" y="722.2" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">DeepSeek, mixed</text>
+<path d="M300.0,672.5 h324.2 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-324.2 z" fill="#898781"/>
+<text x="646.2" y="701.9" font-size="32" font-weight="400" fill="#c3c2b7" text-anchor="start">61.8</text>
+<path d="M300.0,713.2 h362.9 a8.0,8.0 0 0 1 8.0,8.0 v20.8 a8.0,8.0 0 0 1 -8.0,8.0 h-362.9 z" fill="#3987e5"/>
+<text x="684.9" y="742.6" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">69.0</text>
+<text x="1530.0" y="282.0" font-size="24" font-weight="400" fill="#898781" text-anchor="end">tok/s</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#898781" text-anchor="start">Before is 26.11.4-pre-release.1 for Inkling, 26.11.3 for DeepSeek. Code greedy 1K, mixed sampled 4K. 10 runs a bar, 28 Nov 2026.</text>
+</svg>

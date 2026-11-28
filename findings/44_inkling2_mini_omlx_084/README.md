@@ -64,7 +64,7 @@ ELI5: 50 short questions, asked twice, greedy, 64-token replies, on each start. 
 - **Inkling 2 Mini oQ3e on oMLX moves from 0.8.1 to 0.8.4,** run 2bd52e23895b. Max 169.2 at 1K and 158.1 at 4K, median 122.1.
 - **Code column.** The same runs, the model's own sampler on new code at 4K with 512-token replies. oQ4e 122.6, oQ3e 130.7.
 - **Left on 0.8.3.** The oQ4e drafts-off line, not rerun.
-- **Qwen3.8 Flash Next full** ran in the same job, and its two start pairs did not agree. It is being rerun and is not in this finding.
+- **Qwen3.8 Flash Next full** ran in the same job, and its two start pairs did not agree. It is not in this finding. The rerun of 28 Nov 2026 is [finding 45](../45_qwen38_flash_next_omlx_084), no change I can call.
 
 ## The setup
 
