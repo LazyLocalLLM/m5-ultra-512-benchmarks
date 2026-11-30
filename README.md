@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 30 Nov 2026 14:45 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 30 Nov 2026 16:35 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 329.9 tok/s on TensorFold 1.3.7. Next are Qwen3.8 Flash Next, 4-bit at 219.6 and Qwen3.8 Flash Next, 6-bit at 201.3.
 - **Fastest in daily use.** Qwen3.8 Flash Next, 4-bit wrote 151.7 tok/s on TensorFold 1.3.7. Next are Qwen3.8 27B, 4-bit at 140.4 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 29 models, 476 setups and 48 findings.
-- **Newest finding.** Finding 49, 30 Nov 2026. [mlx-lm on MLX 0.32.5 against MLX 0.32.4, same writing speed, prompt read about 16% faster, 60 of 250 short answers differ](findings/49_mlxlm_on_mlx_0325).
+- **Coverage.** 30 models, 482 setups and 49 findings.
+- **Newest finding.** Finding 50, 30 Nov 2026. [Full Hy4 on one Mac with oMLX 0.8.4, 24.9 tok/s with its built-in drafts](findings/50_hy4_omlx_084).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -103,6 +103,12 @@ The exact setup behind each figure is one click away, under "Every setup measure
 |---|---|---|---|---|---|---|---|
 | [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | reasoning | oMLX 0.8.0 with its kernels | [9](findings/09_omlx_080_four_models) |
 | [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | reasoning | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column) |
+
+#### Hy4
+
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|
+| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | answer | oMLX 0.8.4 with its kernels | [50](findings/50_hy4_omlx_084) |
 
 
 ### Ceiling on easy text
@@ -900,9 +906,27 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 </details>
 
+<details>
+<summary><b>Hy4, oQ4h</b>, 6 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, drafts off, thinking off | greedy, temperature 0 | 1K code | 2,048 | 13.2 | 12.8 to 13.2 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, drafts off, thinking off | greedy, temperature 0 | 4K code | 2,048 | 12.7 | 12.7 to 12.7 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
+| median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+
+</details>
+
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 50. [Full Hy4 on one Mac with oMLX 0.8.4, 24.9 tok/s with its built-in drafts](findings/50_hy4_omlx_084)
+
+Runs of 30 Nov 2026. oMLX 0.8.4 wrote full Hy4, 770B with 49B active, at 24.9 tok/s on greedy code at a 1K prompt with its built-in drafts on, and 13.2 with them off, 1.9 times. At 4K it was 22.7 against 12.7. The oMLX author's oQ4h build, 420.9 GiB. The oMLX community board shows the same range on an M5 Ultra 512 GB since 21 Nov.
 
 ### 49. [mlx-lm on MLX 0.32.5 against MLX 0.32.4, same writing speed, prompt read about 16% faster, 60 of 250 short answers differ](findings/49_mlxlm_on_mlx_0325)
 

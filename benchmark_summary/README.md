@@ -4,7 +4,7 @@ By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) fo
 
 ELI5: One page with the best speed I have measured for each model on one Mac Studio M5 Ultra 512 GB. Every line links to the finding folder that holds the report and the raw rows.
 
-Updated 30 Nov 2026 14:45 SGT. Max, median and code are decode speed in tok/s for one user, how fast the reply is written. Prefill is prompt-reading speed in tok/s.
+Updated 30 Nov 2026 16:35 SGT. Max, median and code are decode speed in tok/s for one user, how fast the reply is written. Prefill is prompt-reading speed in tok/s.
 
 ## Three decode speeds per model
 
@@ -91,6 +91,12 @@ ELI5: The fastest setup I found for each model, one line each. Models are groupe
 |---|---|---|---|---|---|---|---|---|---|
 | [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **23.4** | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, 512-token replies. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-11-21 | **25.0** | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text. 4K prompt, mixed, replies up to 512 tokens, 5 runs, 2026-11-21 |  |  | **646.9** | oMLX 0.8.0 with its kernels. 4K mixed prompt, 5 requests over 1 run, 2026-11-21 | [9](../findings/09_omlx_080_four_models) |
 | [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **24.6** | oMLX 0.8.0 with its kernels, MTP off, reply is reasoning text, 512-token replies. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-11-20 | **24.5** | oMLX 0.8.0 with its kernels, MTP off, reply is reasoning text. 4K prompt, mixed, replies up to 512 tokens, 5 runs, 2026-11-20 | **24.4** | oMLX 0.8.3 with its kernels, MTP off, no draft lines in the server log, reply is reasoning text. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-11-25 | **648.4** | oMLX 0.8.3 with its kernels. 4K code prompt, 5 requests over 1 run, 2026-11-25 | [9](../findings/09_omlx_080_four_models), [40](../findings/40_code_column) |
+
+### Hy4
+
+| Weights | Max decode tok/s, greedy, new code | Max setup | Median decode tok/s, own sampler, mixed text | Median setup | Code decode tok/s, own sampler, new code | Code setup | Prefill tok/s, cold prompt | Prefill setup | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | **24.8** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off. 1K prompt, code, replies up to 2,048 tokens, 5 runs, 2026-11-30 | **18.0** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off. 4K prompt, mixed, replies up to 512 tokens, 5 runs, 2026-11-30 | **20.2** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-11-30 | **654.9** | oMLX 0.8.4 with its kernels. 4K mixed prompt, 5 requests over 1 run, 2026-11-30 | [50](../findings/50_hy4_omlx_084) |
 
 
 ## Ceiling on easy text
@@ -658,6 +664,12 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | GLM-5.3, 4-bit | median | oMLX 0.8.0 with its kernels, MTP off, reply is reasoning text | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 24.5 | 24.5 to 24.5 | 5 | 2026-11-20 | `2641f174f97a` | [9](../findings/09_omlx_080_four_models) |
 | GLM-5.3, 4-bit | median | oMLX 0.7.3 with its kernels, MTP off, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 24.3 | 24.2 to 24.3 | 5 | 2026-11-17 | `626f0c1b4ad9` | [2](../findings/02_ten_models_4k_to_1m) |
 | GLM-5.3, 4-bit | code, own sampler | oMLX 0.8.3 with its kernels, MTP off, no draft lines in the server log, reply is reasoning text | temperature 1.0, top-p 0.95 | 4K code | 512 | 24.4 | 24.3 to 24.5 | 5 | 2026-11-25 | `81b568ace86d` | [40](../findings/40_code_column) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, drafts off, thinking off | greedy, temperature 0 | 1K code | 2,048 | 13.2 | 12.8 to 13.2 | 5 | 2026-11-30 | `bb4874202131` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, drafts off, thinking off | greedy, temperature 0 | 4K code | 2,048 | 12.7 | 12.7 to 12.7 | 5 | 2026-11-30 | `bb4874202131` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
 
 ## Check it yourself
 

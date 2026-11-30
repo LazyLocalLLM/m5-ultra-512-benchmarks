@@ -1,0 +1,10 @@
+run_id,started,source,machine,engine,engine_version,model,family,weights,settings,thinking,notes,os_version,power_mode,build_id,format,bits,effort,sampling,corpus_id,tool_version,engine_commit,no_seed,quick
+7d8d72c1fa87,2026-11-30 07:10:30 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",omlx-084-kernels,0.8.4,hy4-mlx-oq4h,Hy4,Jundot/Hy4-oQ4h-mtp,"oMLX 0.8.4 with custom kernels, MTP on, default depth, burst balanced, A8 off, fp16 off, build hy4-mlx-oq4h, ctx 131072, max-concurrent 1, thinking off, start a, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,hy4-mlx-oq4h,mlx,oQ4h,,"{""temperature"": 0.9, ""top_p"": 1.0, ""enable_thinking"": false, ""chat_template_kwargs"": {""enable_thinking"": false}}",23f31f1d8feb,2.0,,0,0
+30eefa4e2a53,2026-11-30 07:38:08 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",omlx-084-kernels,0.8.4,hy4-mlx-oq4h,Hy4,Jundot/Hy4-oQ4h-mtp,"oMLX 0.8.4 with custom kernels, MTP on, default depth, burst balanced, A8 off, fp16 off, build hy4-mlx-oq4h, ctx 131072, max-concurrent 1, thinking off, start b, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,hy4-mlx-oq4h,mlx,oQ4h,,"{""temperature"": 0.9, ""top_p"": 1.0, ""enable_thinking"": false, ""chat_template_kwargs"": {""enable_thinking"": false}}",23f31f1d8feb,2.0,,0,0
+bb4874202131,2026-11-30 08:00:26 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",omlx-084-kernels,0.8.4,hy4-mlx-oq4h,Hy4,Jundot/Hy4-oQ4h-mtp,"oMLX 0.8.4 with custom kernels, MTP off, default depth, burst balanced, A8 off, fp16 off, build hy4-mlx-oq4h, ctx 131072, max-concurrent 1, thinking off, start c, drafts off, greedy, code, 2048-token replies",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,hy4-mlx-oq4h,mlx,oQ4h,,"{""temperature"": 0, ""enable_thinking"": false, ""chat_template_kwargs"": {""enable_thinking"": false}}",23f31f1d8feb,2.0,,0,0
