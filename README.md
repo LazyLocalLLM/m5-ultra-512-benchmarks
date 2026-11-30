@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 30 Nov 2026 12:15 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 30 Nov 2026 14:45 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 329.9 tok/s on TensorFold 1.3.7. Next are Qwen3.8 Flash Next, 4-bit at 219.6 and Qwen3.8 Flash Next, 6-bit at 201.3.
 - **Fastest in daily use.** Qwen3.8 Flash Next, 4-bit wrote 151.7 tok/s on TensorFold 1.3.7. Next are Qwen3.8 27B, 4-bit at 140.4 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 29 models, 476 setups and 47 findings.
-- **Newest finding.** Finding 48, 30 Nov 2026. [TensorFold 1.3.7 against 1.3.5 on four builds, level on Qwen, GLM-5.3 Flash a little faster](findings/48_tensorfold_137_refresh).
+- **Coverage.** 29 models, 476 setups and 48 findings.
+- **Newest finding.** Finding 49, 30 Nov 2026. [mlx-lm on MLX 0.32.5 against MLX 0.32.4, same writing speed, prompt read about 16% faster, 60 of 250 short answers differ](findings/49_mlxlm_on_mlx_0325).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -903,6 +903,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 49. [mlx-lm on MLX 0.32.5 against MLX 0.32.4, same writing speed, prompt read about 16% faster, 60 of 250 short answers differ](findings/49_mlxlm_on_mlx_0325)
+
+Runs of 30 Nov 2026. mlx-lm 0.32.2 with only MLX changed, 0.32.5 against 0.32.4, run new, old, old, new on one afternoon on Qwen3.8 27B 4-bit. Writing speed was level, middle pair ratio 1.00 on all six tests. The prompt read 15 to 18% faster, 116 of 120 pairs, and the first token came 13 to 15% sooner. 190 of 250 short greedy answers match and 60 differ. The 0.32.5 wheels are built for macOS 27, so the version and the wheel build are not split. The summary page is unchanged.
 
 ### 48. [TensorFold 1.3.7 against 1.3.5 on four builds, level on Qwen, GLM-5.3 Flash a little faster](findings/48_tensorfold_137_refresh)
 
