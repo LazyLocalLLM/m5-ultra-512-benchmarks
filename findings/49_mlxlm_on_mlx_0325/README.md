@@ -4,7 +4,7 @@ By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) fo
 
 ELI5: `mlx-lm` is Apple's reference server and the baseline of this repo. It runs on a library called MLX. MLX 0.32.5 came out on 25 Nov 2026 and my baseline was still on 0.32.4. I built a second copy of the same `mlx-lm` with only MLX changed, and ran both on one afternoon. Same build, same prompts, same settings. It wrote at the same speed. It read the prompt faster. Some answers changed wording.
 
-**`mlx-lm` 0.32.2 on MLX 0.32.5 wrote Qwen3.8 27B 4-bit at the same speed as on MLX 0.32.4, middle pair ratio 1.00 on all six tests. It read the prompt 15 to 18% faster, 116 of 120 pairs, so the first token came 13 to 15% sooner. 190 of 250 short greedy answers are the same text and 60 differ. The two environments differ in `mlx` and `mlx-metal` alone. The 0.32.5 wheels are built for macOS 27 and the 0.32.4 wheels for macOS 26, so I cannot split the version from the wheel build. Run in the order 0.32.5, 0.32.4, 0.32.4, 0.32.5 on 30 Nov 2026, a fresh server each start. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell.**
+**`mlx-lm` 0.32.2 on MLX 0.32.5 wrote Qwen3.8 27B 4-bit at the same speed as on MLX 0.32.4, middle pair ratio 1.00 on all six tests. It read the prompt 15 to 18% faster, 116 of 120 pairs, so the first token came 13 to 15% sooner. 190 of 250 short greedy answers are the same text and 60 differ. The two environments differ in `mlx` and `mlx-metal` alone. A second run with the macOS 26 wheels of 0.32.5 read the prompt like the macOS 27 wheels and gave the same 250 answers, so the change is the MLX version and not the wheel build. Run in the order 0.32.5, 0.32.4, 0.32.4, 0.32.5 on 30 Nov 2026, a fresh server each start. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell.**
 
 ## Writing speed
 
@@ -52,15 +52,35 @@ ELI5: The harness's identity test asks 50 short questions five times each at tem
 - **Where they part.** The first differing piece is between the 7th and the 49th of 64. Half of the answers part by the 19th piece. All 60 pairs wrote the same number of tokens.
 - **MLX 0.32.4 is steady.** This afternoon's 0.32.4 answers match my `mlx-lm` 0.32.2 run of 13 Nov 2026 on the same build, 250 of 250. The 0.32.5 answers match that run 190 of 250. I did not record which MLX the 13 Nov environment held.
 - **Not judged.** I read the differing answers for where they part, not for which is better. One reads "illustrating how to handle" where the other reads "demonstrating how to handle".
-- **Ran once.** The identity test ran on one start a version. I have not shown that a second 0.32.5 start gives the same 250 answers.
+- **MLX 0.32.5 is steady too.** A second 0.32.5 environment, on the macOS 26 wheels, gave the same 250 answers as the first, 250 of 250.
+
+## Is it the MLX version or the wheel build
+
+ELI5: The first run changed two things at once, the MLX version and the macOS the library was built for. A second run the same afternoon added the missing case, MLX 0.32.5 from its macOS 26 wheels. It read the prompt like the macOS 27 wheels did. So the change is the MLX version.
+
+Reading speed in tok/s, the middle of 10 timed runs, two starts an environment pooled. A ratio is the middle of 20 pair ratios with the count of faster pairs.
+
+| Test | 0.32.5, macOS 26 wheels | 0.32.5, macOS 27 wheels | 0.32.4, macOS 26 wheels | 26 wheels over 27 wheels | 0.32.5 on 26 wheels over 0.32.4 | 0.32.5 on 27 wheels over 0.32.4 |
+|---|---|---|---|---|---|---|
+| Sampler, mixed, 4K, 512 | 2,077.1 | 2,109.7 | 1,808.6 | 0.99, 5 of 20 | 1.15, 20 of 20 | 1.16, 20 of 20 |
+| Sampler, new code, 4K, 512 | 2,131.9 | 2,120.6 | 1,829.4 | 1.00, 10 of 20 | 1.16, 20 of 20 | 1.16, 20 of 20 |
+| Greedy code, 1K, 512 | 1,860.8 | 1,845.6 | 1,584.1 | 1.02, 14 of 20 | 1.17, 20 of 20 | 1.15, 19 of 20 |
+| Greedy code, 4K, 512 | 2,128.4 | 2,152.4 | 1,840.7 | 0.99, 2 of 20 | 1.16, 20 of 20 | 1.17, 20 of 20 |
+
+- **Same MLX, either wheel, same reading speed.** MLX 0.32.5 on macOS 26 wheels over macOS 27 wheels reads 0.99, 1.00, 1.02 and 0.99.
+- **Same wheel build, newer MLX, faster.** Both on macOS 26 wheels, MLX 0.32.5 over 0.32.4 reads 1.15, 1.16, 1.17 and 1.16, 80 of 80 pairs faster.
+- **The first run repeats.** MLX 0.32.5 on macOS 27 wheels over 0.32.4 reads 1.16, 1.16, 1.15 and 1.17, 79 of 80 pairs, against 1.16, 1.16, 1.18 and 1.17 two hours earlier.
+- **The text follows the version too.** The 250 identity answers on the macOS 26 wheels of 0.32.5 match the macOS 27 wheels of 0.32.5, 250 of 250. They match MLX 0.32.4 on 190 of 250, the same count as before.
+- **Writing stayed level.** Every middle ratio among the three is 1.00 or 0.99. The macOS 26 wheels of 0.32.5 wrote under 1% slower than the other two on most pairs, 43.2 against 43.4 and 43.4 tok/s on mixed text. That is inside the 1% two starts of one environment differed by in the first run.
+- **Six starts,** in the order 26 wheels, 27 wheels, 0.32.4, 0.32.4, 27 wheels, 26 wheels, 15:59 to 16:39 SGT on 30 Nov 2026. Four tests a start with 512-token replies. No 2,048-token replies, since the question was prompt reading.
 
 ## What may explain it
 
-ELI5: Two things changed together, the MLX version and the macOS the wheel was built for. I list what the release notes name and I do not claim a cause.
+ELI5: The release notes name several changes to the Metal code that multiplies quantized weights. I list them and I do not claim which one did it.
 
-- **The wheel build.** PyPI holds MLX 0.32.4 wheels for macOS 14, 15 and 26. MLX 0.32.5 adds macOS 27 wheels, and pip took those on this Mac. The baseline holds the macOS 26 wheel of 0.32.4. Both environments run Python 3.12.16.
+- **Not the wheel build.** PyPI holds MLX 0.32.4 wheels for macOS 14, 15 and 26. MLX 0.32.5 adds macOS 27 wheels, and pip took those on this Mac. The macOS 26 wheels of 0.32.5 gave the same reading speed and the same text, as the section above shows. All three environments run Python 3.12.16.
 - **The release notes** for [MLX v0.32.5](https://github.com/ml-explore/mlx/releases/tag/v0.32.5) list new and widened Metal kernels for quantized matrix products (pull requests 4682, 4712 and 4728), a fix for precision loss in `addmm` on Metal (4769), a fix for affine quantization of all-negative groups (4775), and "Build and test for macOS 27" (4786). I searched the notes for prompt, prefill and speed words. The only speed claims are two CUDA attention items, which do not run on a Mac.
-- **Not isolated.** I did not run the macOS 26 wheel of 0.32.5, which would split the version from the wheel build.
+- **Not isolated further.** I did not test which change inside MLX 0.32.5 reads the prompt faster or moves the text.
 
 ## What this means for the baseline
 
@@ -77,13 +97,14 @@ ELI5: One `mlx-lm` wheel in two Python environments. The only packages that diff
 
 - **Engine.** [mlx-lm](https://github.com/ml-explore/mlx-lm) 0.32.2 from PyPI, the same wheel in both environments, SHA-256 `5c099124`. It was the newest `mlx-lm` on PyPI on 30 Nov 2026.
 - **MLX 0.32.5.** [MLX v0.32.5](https://github.com/ml-explore/mlx/releases/tag/v0.32.5), published on GitHub 25 Nov 2026 15:24 SGT, the latest release on 30 Nov 2026. `mlx` and `mlx-metal` 0.32.5 from PyPI, the `macosx_27_0_arm64` wheels, SHA-256 `098dd442` and `4dc95a29`, equal to the digests PyPI lists.
+- **MLX 0.32.5 on macOS 26 wheels.** A third environment for the second run, `mlx` and `mlx-metal` 0.32.5, the `macosx_26_0_arm64` wheels, SHA-256 `6f0173bd` and `b63657c8`, equal to the digests PyPI lists.
 - **MLX 0.32.4.** The baseline environment, `mlx` and `mlx-metal` 0.32.4, the `macosx_26_0_arm64` wheels.
-- **Everything else equal.** The new environment was installed against a constraints file made from the baseline's package list. A diff of the two package lists shows four lines, `mlx` and `mlx-metal` on each side.
+- **Everything else equal.** Each new environment was installed against a constraints file made from the baseline's package list. A diff of its package list with the baseline's shows four lines, `mlx` and `mlx-metal` on each side.
 - **Serve line.** `mlx_lm.server --model MODEL --host 127.0.0.1 --port PORT`, defaults, with `HF_HUB_OFFLINE=1`.
 - **Build.** TensorFold/Qwen3.8-27B-MLX-4bit, the same weights as finding 01.
 - **Thinking** off.
 - **Requests.** One user, streamed. Greedy, temperature 0, for code. The model's own sampler, temperature 0.7, top-p 0.8, top-k 20, for mixed text and for new code. 5 timed runs a cell after a warm-up.
-- **Times.** 30 Nov 2026, 13:35 to 14:40 SGT.
+- **Times.** 30 Nov 2026, 13:35 to 14:40 SGT for the first run and 15:59 to 16:39 SGT for the second.
 
 ## How I measured
 
@@ -93,15 +114,14 @@ ELI5: One `mlx-lm` wheel in two Python environments. The only packages that diff
 
 ## Check it yourself
 
-- `rows.csv` holds every speed request of the four runs of 30 Nov, warm-ups marked. The 250 identity answers a version are not in the files. `runs.csv` holds each run's engine, build and settings.
-- The MLX 0.32.5 runs are `0a87f2e84a9c` and `279bfb602fec`. The MLX 0.32.4 runs are `cae4bf151405` and `95b42691f8a0`. The 13 Nov run, `b4005620f47e`, held the identity test alone and is not in these files.
+- `rows.csv` holds every speed request of the ten runs of 30 Nov, warm-ups marked. The 250 identity answers a version are not in the files. `runs.csv` holds each run's engine, build and settings.
+- The MLX 0.32.5 runs are `0a87f2e84a9c` and `279bfb602fec`. The MLX 0.32.4 runs are `cae4bf151405` and `95b42691f8a0`. The second run's are `76273e146f5b` and `b0de0e5084bc` on the macOS 26 wheels of 0.32.5, `fb114d7915c8` and `fa64ad6f7fc9` on the macOS 27 wheels, and `61ef4cfec9fd` and `0bab37834ff7` on MLX 0.32.4. The 13 Nov run, `b4005620f47e`, held the identity test alone and is not in these files.
 - From the top of the repository, `python3 tools/summarize.py findings/49_mlxlm_on_mlx_0325` prints the median and range of each run.
 
 ## What I did not verify
 
-- Which of the two changes made the difference, the MLX version or the macOS 27 wheel build.
+- Which change inside MLX 0.32.5 made the difference.
 - Any other build. This is one model at 4-bit. A larger model or another quantization may read differently.
-- A second identity run on MLX 0.32.5.
 - More than one user at a time, and prompts over 4K.
 - Whether any reply is a good answer. I read none of them for quality.
 
