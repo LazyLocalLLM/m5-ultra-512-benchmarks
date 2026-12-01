@@ -1,0 +1,25 @@
+run_id,started,source,machine,engine,engine_version,model,family,weights,settings,thinking,notes,os_version,power_mode,build_id,format,bits,effort,sampling,corpus_id,tool_version,engine_commit,no_seed,quick
+3170020339c1,2026-12-02 04:23:12 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat,rapid-mlx 1.1.3,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.3, the catalog's settings, no drafts, same-morning start a, catalog name inkling-2-mini-4bit, thinking off, ctx 131072, parallel 1, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0, ""reasoning_effort"": ""none""}",23f31f1d8feb,2.0,,0,0
+29cec1ed7e4b,2026-12-02 04:31:26 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat-111,rapid-mlx 1.1.1,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.1, the catalog's settings, no drafts, same-morning start a, catalog name inkling-2-mini-4bit, thinking off, ctx 131072, parallel 1, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0, ""reasoning_effort"": ""none""}",23f31f1d8feb,2.0,,0,0
+1143f4beafbf,2026-12-02 04:43:11 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat-111,rapid-mlx 1.1.1,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.1, the catalog's settings, no drafts, same-morning start b, catalog name inkling-2-mini-4bit, thinking off, ctx 131072, parallel 1, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0, ""reasoning_effort"": ""none""}",23f31f1d8feb,2.0,,0,0
+4e5b605b8c73,2026-12-02 04:55:11 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat,rapid-mlx 1.1.3,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.3, the catalog's settings, no drafts, same-morning start b, catalog name inkling-2-mini-4bit, thinking off, ctx 131072, parallel 1, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0, ""reasoning_effort"": ""none""}",23f31f1d8feb,2.0,,0,0
+f173363c5e61,2026-12-02 05:04:17 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat,rapid-mlx 1.1.3,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.3, the catalog's settings, no drafts, thinking on, same-morning start a, catalog name inkling-2-mini-4bit, thinking on, ctx 131072, parallel 1, sampled, mixed",on,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0}",23f31f1d8feb,2.0,,0,0
+59b57c984311,2026-12-02 05:07:26 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat-111,rapid-mlx 1.1.1,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking on, same-morning start a, catalog name inkling-2-mini-4bit, thinking on, ctx 131072, parallel 1, sampled, mixed",on,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0}",23f31f1d8feb,2.0,,0,0
+1dd6514959c6,2026-12-02 05:11:20 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat-111,rapid-mlx 1.1.1,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking on, same-morning start b, catalog name inkling-2-mini-4bit, thinking on, ctx 131072, parallel 1, sampled, mixed",on,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0}",23f31f1d8feb,2.0,,0,0
+5e91ab307663,2026-12-02 05:15:17 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",rapid-mlx-cat,rapid-mlx 1.1.3,inkling-2-mini-4bit,Inkling 2 Mini,mlx-community/Inkling-2-Mini-4bit,"Rapid-MLX 1.1.3, the catalog's settings, no drafts, thinking on, same-morning start b, catalog name inkling-2-mini-4bit, thinking on, ctx 131072, parallel 1, sampled, mixed",on,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,inkling2-mini-rapid-4bit,mlx,4-bit,,"{""temperature"": 1.0, ""top_p"": 1.0}",23f31f1d8feb,2.0,,0,0

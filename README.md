@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 1 Dec 2026 15:08 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 2 Dec 2026 05:21 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 329.9 tok/s on TensorFold 1.3.7. Next are Qwen3.8 Flash Next, 4-bit at 219.6 and Qwen3.8 Flash Next, 6-bit at 201.3.
 - **Fastest in daily use.** Qwen3.8 Flash Next, 4-bit wrote 151.7 tok/s on TensorFold 1.3.7. Next are Qwen3.8 27B, 4-bit at 140.4 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 30 models, 482 setups and 50 findings.
-- **Newest finding.** Finding 51, 1 Dec 2026. [Peak memory of every best setup, and which Mac Studio holds it](findings/51_peak_memory).
+- **Coverage.** 30 models, 486 setups and 51 findings.
+- **Newest finding.** Finding 52, 2 Dec 2026. [Inkling 2 Mini on Rapid-MLX 1.1.3, 1.5 times as fast as 1.1.1](findings/52_inkling2_mini_rapidmlx_113).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -65,10 +65,10 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | **152.0** | **113.0** | **127.2** | **4,675.6**, 4K code prompt | **25.0** | 96 GB | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | **23.6** | 96 GB | reasoning | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114), [51](findings/51_peak_memory) |
 | [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | **133.8** | **105.6** | **118.9** | **4,675.6**, 4K code prompt | **25.3** | 96 GB | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | **70.8** | **70.6** | **74.7** | **3,420.9**, 4K code prompt | **21.4**, on Rapid-MLX 1.1.1 | 96 GB | reasoning | Rapid-MLX 1.1.3 | [52](findings/52_inkling2_mini_rapidmlx_113), [51](findings/51_peak_memory) |
 | [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | Ollama 0.40.17 | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | **23.0** | 96 GB | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | **39.3** | 96 GB | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | **51.9** | **53.6** | **53.2** | **3,400.6**, 4K code prompt | **21.4** | 96 GB | reasoning | Rapid-MLX 1.1.1 | [41](findings/41_inkling2_mini_rapidmlx_111), [51](findings/51_peak_memory) |
 
 #### GLM-5.3 Flash
 
@@ -559,6 +559,25 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>Inkling 2 Mini, 4-bit</b>, 11 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | Rapid-MLX 1.1.3, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start | greedy, temperature 0 | 1K code | 2,048 | 70.8 | 70.0 to 73.4 | 5 | 2026-12-02 | `4e5b605b8c73` | [52](findings/52_inkling2_mini_rapidmlx_113) |
+| max | Rapid-MLX 1.1.3, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start | greedy, temperature 0 | 4K code | 2,048 | 69.7 | 63.5 to 72.1 | 5 | 2026-12-02 | `4e5b605b8c73` | [52](findings/52_inkling2_mini_rapidmlx_113) |
+| max | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start, older release | greedy, temperature 0 | 1K code | 2,048 | 51.9 | 51.8 to 52.2 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
+| max | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start, older release | greedy, temperature 0 | 4K code | 2,048 | 51.7 | 51.6 to 51.8 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
+| max | Rapid-MLX 1.1.0, the catalog's settings, no drafts, reply is reasoning text, second start, older release | greedy, temperature 0 | 1K code | 2,048 | 39.8 | 39.5 to 40.0 | 5 | 2026-11-22 | `3c2cb9130c7b` | [23](findings/23_inkling2_mini_rapidmlx_110) |
+| max | Rapid-MLX 1.1.0, the catalog's settings, no drafts, reply is reasoning text, second start, older release | greedy, temperature 0 | 4K code | 2,048 | 39.5 | 39.4 to 39.5 | 5 | 2026-11-22 | `3c2cb9130c7b` | [23](findings/23_inkling2_mini_rapidmlx_110) |
+| median | Rapid-MLX 1.1.3, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 70.6 | 68.7 to 72.4 | 5 | 2026-12-02 | `4e5b605b8c73` | [52](findings/52_inkling2_mini_rapidmlx_113) |
+| median | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 53.6 | 53.2 to 53.8 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
+| median | Rapid-MLX 1.1.0, the catalog's settings, no drafts, reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 39.4 | 39.3 to 39.9 | 5 | 2026-11-22 | `3bef921b4076` | [23](findings/23_inkling2_mini_rapidmlx_110) |
+| code, own sampler | Rapid-MLX 1.1.3, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text | temperature 1.0, top-p 1.0 | 4K code | 512 | 74.7 | 74.4 to 75.0 | 5 | 2026-12-02 | `4e5b605b8c73` | [52](findings/52_inkling2_mini_rapidmlx_113) |
+| code, own sampler | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 53.2 | 53.0 to 53.5 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
+
+</details>
+
+<details>
 <summary><b>Inkling 2 Mini, maker's release</b>, 4 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -595,21 +614,6 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | max | Strata 0.2.20, Unsloth's GGUF, drafting off (this build refused the DSpark file), engine built from source, thinking off (effort none), reply is answer text | greedy, temperature 0 | 4K code | 2,048 | 58.4 | 57.4 to 58.7 | 5 | 2026-11-23 | `c7ce703a276f` | [30](findings/30_inkling2_mini_strata_0220) |
 | median | Strata 0.2.20, Unsloth's GGUF, drafting off (this build refused the DSpark file), engine built from source, thinking off (effort none), reply is answer text | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 58.2 | 58.0 to 59.5 | 5 | 2026-11-23 | `c7ce703a276f` | [30](findings/30_inkling2_mini_strata_0220) |
 | code, own sampler | Strata 0.2.20, Unsloth's GGUF, drafting off, thinking off (effort none), reply is answer text | temperature 1.0, top-p 1.0 | 4K code | 512 | 57.2 | 56.7 to 57.8 | 5 | 2026-11-25 | `488075759a6c` | [40](findings/40_code_column) |
-
-</details>
-
-<details>
-<summary><b>Inkling 2 Mini, 4-bit</b>, 7 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start | greedy, temperature 0 | 1K code | 2,048 | 51.9 | 51.8 to 52.2 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
-| max | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start | greedy, temperature 0 | 4K code | 2,048 | 51.7 | 51.6 to 51.8 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
-| max | Rapid-MLX 1.1.0, the catalog's settings, no drafts, reply is reasoning text, second start, older release | greedy, temperature 0 | 1K code | 2,048 | 39.8 | 39.5 to 40.0 | 5 | 2026-11-22 | `3c2cb9130c7b` | [23](findings/23_inkling2_mini_rapidmlx_110) |
-| max | Rapid-MLX 1.1.0, the catalog's settings, no drafts, reply is reasoning text, second start, older release | greedy, temperature 0 | 4K code | 2,048 | 39.5 | 39.4 to 39.5 | 5 | 2026-11-22 | `3c2cb9130c7b` | [23](findings/23_inkling2_mini_rapidmlx_110) |
-| median | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text, second start | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 53.6 | 53.2 to 53.8 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
-| median | Rapid-MLX 1.1.0, the catalog's settings, no drafts, reply is reasoning text, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 39.4 | 39.3 to 39.9 | 5 | 2026-11-22 | `3bef921b4076` | [23](findings/23_inkling2_mini_rapidmlx_110) |
-| code, own sampler | Rapid-MLX 1.1.1, the catalog's settings, no drafts, thinking off (effort none), reply is reasoning text | temperature 1.0, top-p 1.0 | 4K code | 512 | 53.2 | 53.0 to 53.5 | 5 | 2026-11-25 | `da2de99a1514` | [41](findings/41_inkling2_mini_rapidmlx_111) |
 
 </details>
 
@@ -927,6 +931,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 52. [Inkling 2 Mini on Rapid-MLX 1.1.3, 1.5 times as fast as 1.1.1](findings/52_inkling2_mini_rapidmlx_113)
+
+Runs of 2 Dec 2026. Rapid-MLX 1.1.3 wrote Inkling 2 Mini 4-bit at 76.5 tok/s against 1.1.1's 51.2, on greedy code at a 1K prompt with 2,048-token replies. It was faster on 20 of 20 same-prompt pairs, middle ratio 1.48. Every test read the same way, 20 of 20 pairs and 1.44 to 1.50 times. The text changed. 10 of 100 short greedy replies match across releases, while each release matches itself across its two starts, 100 of 100.
+
+<details>
+<summary>Chart</summary>
+
+![Bar chart of Inkling 2 Mini 4-bit writing speed on Rapid-MLX 1.1.1 and 1.1.3. Greedy code 51.2 and 76.5 tok/s. Sampled code 51.3 and 76.6. Sampled mixed 52.8 and 76.3.](findings/52_inkling2_mini_rapidmlx_113/chart_write.png)
+
+</details>
 
 ### 51. [Peak memory of every best setup, and which Mac Studio holds it](findings/51_peak_memory)
 
