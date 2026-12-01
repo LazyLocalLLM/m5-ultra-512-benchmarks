@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 30 Nov 2026 17:35 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 1 Dec 2026 15:08 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 329.9 tok/s on TensorFold 1.3.7. Next are Qwen3.8 Flash Next, 4-bit at 219.6 and Qwen3.8 Flash Next, 6-bit at 201.3.
 - **Fastest in daily use.** Qwen3.8 Flash Next, 4-bit wrote 151.7 tok/s on TensorFold 1.3.7. Next are Qwen3.8 27B, 4-bit at 140.4 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 30 models, 482 setups and 49 findings.
-- **Newest finding.** Finding 50, 30 Nov 2026. [Full Hy4 on one Mac with oMLX 0.8.4, 24.9 tok/s with its built-in drafts](findings/50_hy4_omlx_084).
+- **Coverage.** 30 models, 482 setups and 50 findings.
+- **Newest finding.** Finding 51, 1 Dec 2026. [Peak memory of every best setup, and which Mac Studio holds it](findings/51_peak_memory).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -34,81 +34,84 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 - **Prefill** is how fast the engine read a cold prompt, the prompt's tokens divided by the time to the first token. Each figure is the middle of every timed request on one engine release, at one prompt size and one kind of text. The cell names both. Reading speed changes with both, so compare two cells only where they match.
 - **Prefill engine.** The cell shows the best line of the engine of the best max, on a current release. Another engine is shown, and named, only where it read more than 5% faster on the same text at the same size. Every engine's line at every size is in [prefill.csv](benchmark_summary/prefill.csv).
+- **Peak memory** is the most memory the engine took while it served one 4K prompt, in GiB. It is the Mac's used memory at its highest from the engine's start to the end of the request, minus its used memory before the engine started. Used memory is what Activity Monitor calls Memory Used, app memory plus wired plus compressed, read from `vm_stat` once a second. Cached files are left out. "not measured yet" means I have not measured that line.
+- **Suits Mac Studio** is the smallest Mac Studio, 96 GB, 256 GB or 512 GB, whose memory holds the peak plus 16 GiB for macOS. I worked it out from the peak on my 512 GB Mac and have not run it on a smaller one. Longer prompts need more. Some engines keep caches when memory is free, so a peak can be more than the model needs. A stock Mac lets the GPU use about three quarters of its memory, so a close fit may need that limit raised, as I did on mine.
+- **Weights on disk.** Some engines keep only part of the weights in memory and read the rest from disk as they run, which their own logs state. The measure leaves files read from disk out, so for those lines the cell shows the weights' size on disk instead and says "weights on disk".
 
 #### Qwen3.8 Flash Next
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP) | **219.6** | **151.7** | **185.0** | **4,063.1**, 4K code prompt, on TensorFold 1.3.4 | answer | TensorFold 1.3.7 | [48](findings/48_tensorfold_137_refresh), [27](findings/27_tensorfold_134_refresh) |
-| [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | **196.4** | **126.0** |  | **2,884.2**, 4K code prompt | answer | Strata 0.2.20 | [28](findings/28_qwen38_flash_next_strata_0220) |
-| [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | **175.3** | **116.6** | **157.7** | **3,809.7**, 4K code prompt, on TensorFold 1.3.5 | answer | TensorFold 1.3.7 | [48](findings/48_tensorfold_137_refresh), [43](findings/43_tensorfold_135_tfq3) |
-| [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | answer | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
-| [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **54.5** | **34.3** | **45.7** | **3,233.3**, 4K code prompt | answer | oMLX 0.8.3 with its kernels for max, oMLX 0.8.4 with its kernels for median | [26](findings/26_omlx_083_refresh), [45](findings/45_qwen38_flash_next_omlx_084) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP) | **219.6** | **151.7** | **185.0** | **4,063.1**, 4K code prompt, on TensorFold 1.3.4 | **125.4** | 256 GB | answer | TensorFold 1.3.7 | [48](findings/48_tensorfold_137_refresh), [27](findings/27_tensorfold_134_refresh), [51](findings/51_peak_memory) |
+| [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | **196.4** | **126.0** |  | **2,884.2**, 4K code prompt | not measured yet |  | answer | Strata 0.2.20 | [28](findings/28_qwen38_flash_next_strata_0220) |
+| [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | **175.3** | **116.6** | **157.7** | **3,809.7**, 4K code prompt, on TensorFold 1.3.5 | **107.0** | 256 GB | answer | TensorFold 1.3.7 | [48](findings/48_tensorfold_137_refresh), [43](findings/43_tensorfold_135_tfq3), [51](findings/51_peak_memory) |
+| [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | not measured yet |  | answer | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
+| [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **54.5** | **34.3** | **45.7** | **3,233.3**, 4K code prompt | not measured yet |  | answer | oMLX 0.8.3 with its kernels for max, oMLX 0.8.4 with its kernels for median | [26](findings/26_omlx_083_refresh), [45](findings/45_qwen38_flash_next_omlx_084) |
 
 #### Qwen3.8 27B
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit) | **329.9** | **140.4** | **210.3** | **1,855.1**, 4K mixed prompt | answer | TensorFold 1.3.7 | [48](findings/48_tensorfold_137_refresh) |
-| [full](https://huggingface.co/mlx-community/Qwen3.8-27B-bf16) | **6.9** | **7.1** |  | **1,885.2**, 4K code prompt | answer | mlx-serve 26.11.3 | [8](findings/08_dsv41_mlxserve_26113) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit) | **329.9** | **140.4** | **210.3** | **1,855.1**, 4K mixed prompt | **65.1** | 96 GB | answer | TensorFold 1.3.7 | [48](findings/48_tensorfold_137_refresh), [51](findings/51_peak_memory) |
+| [full](https://huggingface.co/mlx-community/Qwen3.8-27B-bf16) | **6.9** | **7.1** |  | **1,885.2**, 4K code prompt | not measured yet |  | answer | mlx-serve 26.11.3 | [8](findings/08_dsv41_mlxserve_26113) |
 
 #### Inkling 2 Mini
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [Bare Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) | **154.8** | **127.0** | **125.4** | **4,684.1**, 4K code prompt | reasoning | MTPLX 2.13.3 | [39](findings/39_inkling2_mini_mtplx_2133), [40](findings/40_code_column) |
-| [oQ3e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp) | **169.2** | **122.1** | **130.7** | **4,649.6**, 4K code prompt | reasoning | oMLX 0.8.4 with its kernels | [44](findings/44_inkling2_mini_omlx_084) |
-| [oQ4e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) | **165.9** | **116.6** | **122.6** | **4,871.4**, 4K code prompt | reasoning | oMLX 0.8.4 with its kernels | [44](findings/44_inkling2_mini_omlx_084) |
-| [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | **152.0** | **113.0** | **127.2** | **4,675.6**, 4K code prompt | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column) |
-| [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | reasoning | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
-| [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | **133.8** | **105.6** | **118.9** | **4,675.6**, 4K code prompt | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column) |
-| [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | reasoning | Ollama 0.40.17 | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column) |
-| [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column) |
-| [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column) |
-| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | **51.9** | **53.6** | **53.2** | **3,400.6**, 4K code prompt | reasoning | Rapid-MLX 1.1.1 | [41](findings/41_inkling2_mini_rapidmlx_111) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [Bare Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) | **154.8** | **127.0** | **125.4** | **4,684.1**, 4K code prompt | **20.9** | 96 GB | reasoning | MTPLX 2.13.3 | [39](findings/39_inkling2_mini_mtplx_2133), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [oQ3e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp) | **169.2** | **122.1** | **130.7** | **4,649.6**, 4K code prompt | **19.0** | 96 GB | reasoning | oMLX 0.8.4 with its kernels | [44](findings/44_inkling2_mini_omlx_084), [51](findings/51_peak_memory) |
+| [oQ4e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) | **165.9** | **116.6** | **122.6** | **4,871.4**, 4K code prompt | **21.9** | 96 GB | reasoning | oMLX 0.8.4 with its kernels | [44](findings/44_inkling2_mini_omlx_084), [51](findings/51_peak_memory) |
+| [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | **152.0** | **113.0** | **127.2** | **4,675.6**, 4K code prompt | **25.0** | 96 GB | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | **23.6** | 96 GB | reasoning | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114), [51](findings/51_peak_memory) |
+| [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | **133.8** | **105.6** | **118.9** | **4,675.6**, 4K code prompt | **25.3** | 96 GB | reasoning | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | Ollama 0.40.17 | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | **23.0** | 96 GB | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | **39.3** | 96 GB | answer | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | **51.9** | **53.6** | **53.2** | **3,400.6**, 4K code prompt | **21.4** | 96 GB | reasoning | Rapid-MLX 1.1.1 | [41](findings/41_inkling2_mini_rapidmlx_111), [51](findings/51_peak_memory) |
 
 #### GLM-5.3 Flash
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [4-bit](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP) | **102.5** | **82.1** | **90.9** | **2,234.3**, 4K mixed prompt, on oMLX 0.8.1 with its kernels | answer | TensorFold 1.3.4 for max, TensorFold 1.3.7 for median | [27](findings/27_tensorfold_134_refresh), [48](findings/48_tensorfold_137_refresh), [15](findings/15_glm53_flash_two_builds) |
-| [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | **84.9** | **70.1** |  | **2,173.5**, 4K mixed prompt, on oMLX 0.8.3 with its kernels | answer for max, reasoning for median | TensorFold 1.3.4 for max, oMLX 0.8.3 with its kernels for median | [27](findings/27_tensorfold_134_refresh), [26](findings/26_omlx_083_refresh) |
-| [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | reasoning | oMLX 0.7.3 with its kernels | [2](findings/02_ten_models_4k_to_1m) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [4-bit](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP) | **102.5** | **82.1** | **90.9** | **2,234.3**, 4K mixed prompt, on oMLX 0.8.1 with its kernels | **177.8** | 256 GB | answer | TensorFold 1.3.4 for max, TensorFold 1.3.7 for median | [27](findings/27_tensorfold_134_refresh), [48](findings/48_tensorfold_137_refresh), [15](findings/15_glm53_flash_two_builds), [51](findings/51_peak_memory) |
+| [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | **84.9** | **70.1** |  | **2,173.5**, 4K mixed prompt, on oMLX 0.8.3 with its kernels | not measured yet |  | answer for max, reasoning for median | TensorFold 1.3.4 for max, oMLX 0.8.3 with its kernels for median | [27](findings/27_tensorfold_134_refresh), [26](findings/26_omlx_083_refresh) |
+| [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | oMLX 0.7.3 with its kernels | [2](findings/02_ten_models_4k_to_1m) |
 
 #### DeepSeek V4.1 Flash 1017
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | **105.7** | **69.9** | **90.9** | **1,514.3**, 64K code prompt | answer | TensorFold 1.3.4 | [27](findings/27_tensorfold_134_refresh), [40](findings/40_code_column) |
-| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | answer | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
-| [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | answer | oMLX 0.8.0 with its kernels | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | **105.7** | **69.9** | **90.9** | **1,514.3**, 64K code prompt | **475.3**, weights on disk | 512 GB | answer | TensorFold 1.3.4 | [27](findings/27_tensorfold_134_refresh), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | not measured yet |  | answer | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
+| [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | not measured yet |  | answer | oMLX 0.8.0 with its kernels | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
 
 #### Hy4-flash
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | **76.2** | **54.0** |  | **2,302.3**, 4K mixed prompt | answer for max, reasoning for median | oMLX 0.8.3 with its kernels for max, oMLX 0.8.1 with its kernels for median | [26](findings/26_omlx_083_refresh), [12](findings/12_hy4_flash_omlx_081) |
-| [4-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP) | **79.0** | **51.6** | **46.7** | **1,658.6**, 1K code prompt | reasoning | TensorFold 1.3.4 for max, TensorFold 1.3.5 for code | [27](findings/27_tensorfold_134_refresh), [42](findings/42_tensorfold_135_refresh) |
-| [8-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-8bit-MTP) | **55.2** | **44.8** |  | **1,235.8**, 1K code prompt | reasoning | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | **76.2** | **54.0** |  | **2,302.3**, 4K mixed prompt | not measured yet |  | answer for max, reasoning for median | oMLX 0.8.3 with its kernels for max, oMLX 0.8.1 with its kernels for median | [26](findings/26_omlx_083_refresh), [12](findings/12_hy4_flash_omlx_081) |
+| [4-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP) | **79.0** | **51.6** | **46.7** | **1,658.6**, 1K code prompt | **121.0**, weights on disk, on TensorFold 1.3.7 | 256 GB | reasoning | TensorFold 1.3.4 for max, TensorFold 1.3.5 for code | [27](findings/27_tensorfold_134_refresh), [42](findings/42_tensorfold_135_refresh), [51](findings/51_peak_memory) |
+| [8-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-8bit-MTP) | **55.2** | **44.8** |  | **1,235.8**, 1K code prompt | not measured yet |  | reasoning | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
 
 #### Inkling 2 Small
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [Inkling 2 Small](https://huggingface.co/mlx-community/Inkling-2-Small-oQ4e) | **52.7** | **41.3** |  | **1,259.3**, 4K code prompt | mostly reasoning | oMLX 0.8.2 with its kernels | [16](findings/16_omlx_082_refresh) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [Inkling 2 Small](https://huggingface.co/mlx-community/Inkling-2-Small-oQ4e) | **52.7** | **41.3** |  | **1,259.3**, 4K code prompt | not measured yet |  | mostly reasoning | oMLX 0.8.2 with its kernels | [16](findings/16_omlx_082_refresh) |
 
 #### GLM-5.3
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | reasoning | oMLX 0.8.0 with its kernels | [9](findings/09_omlx_080_four_models) |
-| [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | reasoning | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | not measured yet |  | reasoning | oMLX 0.8.0 with its kernels | [9](findings/09_omlx_080_four_models) |
+| [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | **397.5** | 512 GB | reasoning | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
 #### Hy4
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Reply text | Engine | Finding |
-|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | answer | oMLX 0.8.4 with its kernels | [50](findings/50_hy4_omlx_084) |
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|
+| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | **422.4** | 512 GB | answer | oMLX 0.8.4 with its kernels | [50](findings/50_hy4_omlx_084), [51](findings/51_peak_memory) |
 
 
 ### Ceiling on easy text
@@ -136,6 +139,7 @@ ELI5: Some models draw pictures or make short videos. Their speed is the seconds
 - **Not a ranking.** The engines read different weights, adapters and step counts, so a gap is not one engine's speed alone. Each line names its weights and steps.
 - **Dates.** These ran from 22 Nov 2026 to 24 Nov 2026. Each line names its engine release.
 - **Timings only.** The finding folders hold one row per picture or clip, with a hash of each output, not the pictures or clips.
+- **Peak memory** is measured as on the text rows, from the engine's start to the end of one output, at the largest size the line ran, which the cell names. "Suits Mac Studio" uses the same rule, the peak plus 16 GiB.
 - **Releases.** The Rapid-MLX lines ran on 1.1.0 and the TensorFold line on 1.3.4. They have not been rerun on Rapid-MLX 1.1.1 or TensorFold 1.3.5. h3.c is a main commit with no release.
 - **mlx-serve's int8 path** is on by default on this Mac, and lossy. A line says where it was off.
 
@@ -143,56 +147,56 @@ ELI5: Some models draw pictures or make short videos. Their speed is the seconds
 
 A 5-second clip with sound from a text prompt, seed 42. 1344 by 768 is H3's native size.
 
-| Engine and setting | Weights | Steps | 832 by 480, seconds | 1344 by 768, seconds | Finding |
-|---|---|---|---|---|---|
-| mlx-serve 26.11.3, Turbo | [author's 8-bit pack, Turbo LoRA](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit) | 4 | **35.1**, 3 clips | **135.1**, 4 clips | [34](findings/34_minimax_h3_video_mlxserve_round2) |
-| mlx-serve 26.11.3, Turbo | [author's 4-bit pack, Turbo LoRA](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-4bit) | 4 | **35.0**, 3 clips | **136.1**, 4 clips | [34](findings/34_minimax_h3_video_mlxserve_round2) |
-| mlx-serve 26.11.3, its default | [author's 8-bit pack](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit) | 30, step cache | **109.3**, 2 clips | **471.4**, 1 clip | [33](findings/33_minimax_h3_video_mlxserve_rapidmlx) |
-| Rapid-MLX 1.1.0, Turbo LoRA merged | [maker's bf16](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 9 | **116.6**, 2 clips | **446.2**, 2 clips | [33](findings/33_minimax_h3_video_mlxserve_rapidmlx) |
-| h3.c main 8974cc05, 4 steps | [maker's bf16, int8 at load](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 4 | **61.5**, 5 clips | **211.7**, 3 clips | [36](findings/36_minimax_h3_video_h3c) |
-| h3.c main 8974cc05, its README's balanced preset | [maker's bf16, int8 at load](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 20, 11 fresh | **103.3**, 2 clips | **413.0**, 2 clips | [36](findings/36_minimax_h3_video_h3c) |
-| h3.c main 8974cc05, its defaults | [maker's bf16, int8 at load](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 20 | **170.0**, 3 clips | **749.3**, 1 clip | [36](findings/36_minimax_h3_video_h3c) |
+| Engine and setting | Weights | Steps | 832 by 480, seconds | 1344 by 768, seconds | Peak memory GiB | Suits Mac Studio | Finding |
+|---|---|---|---|---|---|---|---|
+| mlx-serve 26.11.3, Turbo | [author's 8-bit pack, Turbo LoRA](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit) | 4 | **35.1**, 3 clips | **135.1**, 4 clips | **80.4**, at 1344 by 768 | 256 GB | [34](findings/34_minimax_h3_video_mlxserve_round2), [51](findings/51_peak_memory) |
+| mlx-serve 26.11.3, Turbo | [author's 4-bit pack, Turbo LoRA](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-4bit) | 4 | **35.0**, 3 clips | **136.1**, 4 clips | not measured yet |  | [34](findings/34_minimax_h3_video_mlxserve_round2) |
+| mlx-serve 26.11.3, its default | [author's 8-bit pack](https://huggingface.co/ddalcu/MiniMax-H3-FL2VA-MLX-Serve-8bit) | 30, step cache | **109.3**, 2 clips | **471.4**, 1 clip | **89.1**, at 1344 by 768 | 256 GB | [33](findings/33_minimax_h3_video_mlxserve_rapidmlx), [51](findings/51_peak_memory) |
+| Rapid-MLX 1.1.0, Turbo LoRA merged | [maker's bf16](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 9 | **116.6**, 2 clips | **446.2**, 2 clips | **125.0**, at 1344 by 768, on Rapid-MLX 1.1.1 | 256 GB | [33](findings/33_minimax_h3_video_mlxserve_rapidmlx), [51](findings/51_peak_memory) |
+| h3.c main 8974cc05, 4 steps | [maker's bf16, int8 at load](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 4 | **61.5**, 5 clips | **211.7**, 3 clips | **27.0**, at 1344 by 768 | 96 GB | [36](findings/36_minimax_h3_video_h3c), [51](findings/51_peak_memory) |
+| h3.c main 8974cc05, its README's balanced preset | [maker's bf16, int8 at load](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 20, 11 fresh | **103.3**, 2 clips | **413.0**, 2 clips | **25.8**, at 1344 by 768 | 96 GB | [36](findings/36_minimax_h3_video_h3c), [51](findings/51_peak_memory) |
+| h3.c main 8974cc05, its defaults | [maker's bf16, int8 at load](https://huggingface.co/MiniMaxAI/MiniMax-H3) | 20 | **170.0**, 3 clips | **749.3**, 1 clip | **28.7**, at 1344 by 768 | 96 GB | [36](findings/36_minimax_h3_video_h3c), [51](findings/51_peak_memory) |
 
 #### [HyperFlow H3 Flash](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash)
 
 A 5-second clip with sound, given a first and a last frame, seed 42.
 
-| Engine and setting | Weights | Steps | 832 by 480, seconds | 1344 by 768, seconds | Finding |
-|---|---|---|---|---|---|
-| mlx-serve 26.11.3, first and last frame | [hancheng-ai's 8-bit pack](https://huggingface.co/hancheng-ai/HyperFlow-H3-Flash-FL2VA-MLX-Serve-8bit) | 6 | **43.5**, 3 clips | **180.4**, 2 clips | [34](findings/34_minimax_h3_video_mlxserve_round2) |
+| Engine and setting | Weights | Steps | 832 by 480, seconds | 1344 by 768, seconds | Peak memory GiB | Suits Mac Studio | Finding |
+|---|---|---|---|---|---|---|---|
+| mlx-serve 26.11.3, first and last frame | [hancheng-ai's 8-bit pack](https://huggingface.co/hancheng-ai/HyperFlow-H3-Flash-FL2VA-MLX-Serve-8bit) | 6 | **43.5**, 3 clips | **180.4**, 2 clips | not measured yet |  | [34](findings/34_minimax_h3_video_mlxserve_round2) |
 
 #### [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)
 
 One picture, 6 steps, seed 42. 2048 by 2048 is the model's own canvas. At 1024 and 2048 the engines were within 0.5 s, too close to rank.
 
-| Engine and setting | Weights | Steps | 1024 by 1024, seconds | 2048 by 2048, seconds | 4096 by 4096, seconds | Finding |
-|---|---|---|---|---|---|---|
-| TensorFold 1.3.4, model kept loaded | [maker's bf16](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 6 | **13.4**, 3 pictures | **12.9**, 5 pictures | **76.0**, 2 pictures | [35](findings/35_minimax_h3_image_three_engines) |
-| Rapid-MLX 1.1.0, 4-bit at load | [maker's weights](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 6 | **13.2**, 3 pictures | **13.3**, 5 pictures | refused the size | [35](findings/35_minimax_h3_image_three_engines) |
-| Rapid-MLX 1.1.0, 8-bit at load | [maker's weights](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 6 | **14.8**, 3 pictures | **14.6**, 5 pictures | refused the size | [35](findings/35_minimax_h3_image_three_engines) |
-| mlx-serve 26.11.3, its default | [author's 4-bit pack](https://huggingface.co/ddalcu/MiniMax-H3-Image-MLX-Serve-4bit) | 6 | **13.1**, 3 pictures | **13.4**, 5 pictures | **51.8**, 2 pictures | [35](findings/35_minimax_h3_image_three_engines) |
-| mlx-serve 26.11.3, its default | [author's 8-bit pack](https://huggingface.co/ddalcu/MiniMax-H3-Image-MLX-Serve-8bit) | 6 | **14.8**, 3 pictures | **14.9**, 5 pictures | **55.5**, 2 pictures | [35](findings/35_minimax_h3_image_three_engines) |
+| Engine and setting | Weights | Steps | 1024 by 1024, seconds | 2048 by 2048, seconds | 4096 by 4096, seconds | Peak memory GiB | Suits Mac Studio | Finding |
+|---|---|---|---|---|---|---|---|---|
+| TensorFold 1.3.4, model kept loaded | [maker's bf16](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 6 | **13.4**, 3 pictures | **12.9**, 5 pictures | **76.0**, 2 pictures | not measured yet |  | [35](findings/35_minimax_h3_image_three_engines) |
+| Rapid-MLX 1.1.0, 4-bit at load | [maker's weights](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 6 | **13.2**, 3 pictures | **13.3**, 5 pictures | refused the size | **37.4**, at 2048 by 2048, on Rapid-MLX 1.1.1 | 96 GB | [35](findings/35_minimax_h3_image_three_engines), [51](findings/51_peak_memory) |
+| Rapid-MLX 1.1.0, 8-bit at load | [maker's weights](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) | 6 | **14.8**, 3 pictures | **14.6**, 5 pictures | refused the size | **64.5**, at 2048 by 2048, on Rapid-MLX 1.1.1 | 96 GB | [35](findings/35_minimax_h3_image_three_engines), [51](findings/51_peak_memory) |
+| mlx-serve 26.11.3, its default | [author's 4-bit pack](https://huggingface.co/ddalcu/MiniMax-H3-Image-MLX-Serve-4bit) | 6 | **13.1**, 3 pictures | **13.4**, 5 pictures | **51.8**, 2 pictures | not measured yet |  | [35](findings/35_minimax_h3_image_three_engines) |
+| mlx-serve 26.11.3, its default | [author's 8-bit pack](https://huggingface.co/ddalcu/MiniMax-H3-Image-MLX-Serve-8bit) | 6 | **14.8**, 3 pictures | **14.9**, 5 pictures | **55.5**, 2 pictures | not measured yet |  | [35](findings/35_minimax_h3_image_three_engines) |
 
 #### [Qwen-Image 2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)
 
 One picture, 20 steps. One pass a step is guidance 1.0, or Rapid-MLX at guidance 3.5 with no negative prompt. Two passes a step is mlx-serve at guidance 3.5, or Rapid-MLX at guidance 3.5 with a negative prompt. Compare lines with the same passes.
 
-| Engine and setting | Weights | Steps | 1024 by 1024, seconds | 2048 by 2048, seconds | Finding |
-|---|---|---|---|---|---|
-| mlx-serve 26.11.3, one pass a step | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-MLX-Serve-8bit) | 20 | **8.3**, 5 pictures | **53.3**, 3 pictures | [25](findings/25_qwen_image_mlxserve_26113) |
-| mlx-serve 26.11.3, one pass a step, int8 path off | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-MLX-Serve-8bit) | 20 | **15.1**, 5 pictures | not run | [25](findings/25_qwen_image_mlxserve_26113) |
-| Rapid-MLX 1.1.0, one pass a step | [maker's bf16](https://huggingface.co/Qwen/Qwen-Image-2.1) | 20 | **17.2**, 3 pictures | **105.4**, 6 pictures | [25](findings/25_qwen_image_mlxserve_26113), [22](findings/22_image_video_rapidmlx_110) |
-| mlx-serve 26.11.3, two passes a step | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-MLX-Serve-8bit) | 20 | **18.4**, 5 pictures | **111.8**, 3 pictures | [25](findings/25_qwen_image_mlxserve_26113) |
-| Rapid-MLX 1.1.0, two passes a step | [maker's bf16](https://huggingface.co/Qwen/Qwen-Image-2.1) | 20 | **33.4**, 3 pictures | not run | [25](findings/25_qwen_image_mlxserve_26113) |
+| Engine and setting | Weights | Steps | 1024 by 1024, seconds | 2048 by 2048, seconds | Peak memory GiB | Suits Mac Studio | Finding |
+|---|---|---|---|---|---|---|---|
+| mlx-serve 26.11.3, one pass a step | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-MLX-Serve-8bit) | 20 | **8.3**, 5 pictures | **53.3**, 3 pictures | **28.0**, at 2048 by 2048 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [51](findings/51_peak_memory) |
+| mlx-serve 26.11.3, one pass a step, int8 path off | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-MLX-Serve-8bit) | 20 | **15.1**, 5 pictures | not run | **24.3**, at 1024 by 1024 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [51](findings/51_peak_memory) |
+| Rapid-MLX 1.1.0, one pass a step | [maker's bf16](https://huggingface.co/Qwen/Qwen-Image-2.1) | 20 | **17.2**, 3 pictures | **105.4**, 6 pictures | **12.4**, at 2048 by 2048, on Rapid-MLX 1.1.1 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [22](findings/22_image_video_rapidmlx_110), [51](findings/51_peak_memory) |
+| mlx-serve 26.11.3, two passes a step | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-MLX-Serve-8bit) | 20 | **18.4**, 5 pictures | **111.8**, 3 pictures | **30.5**, at 2048 by 2048 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [51](findings/51_peak_memory) |
+| Rapid-MLX 1.1.0, two passes a step | [maker's bf16](https://huggingface.co/Qwen/Qwen-Image-2.1) | 20 | **33.4**, 3 pictures | not run | **11.3**, at 1024 by 1024, on Rapid-MLX 1.1.1 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [51](findings/51_peak_memory) |
 
 #### [Qwen-Image 2.1 Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo)
 
 One picture, 8 steps, one pass a step.
 
-| Engine and setting | Weights | Steps | 1024 by 1024, seconds | Finding |
-|---|---|---|---|---|
-| mlx-serve 26.11.3, its default | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-Turbo-MLX-Serve-8bit) | 8 | **3.9**, 5 pictures | [25](findings/25_qwen_image_mlxserve_26113) |
-| Rapid-MLX 1.1.0, its default | [maker's bf16](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) | 8 | **8.7**, 3 pictures | [25](findings/25_qwen_image_mlxserve_26113) |
+| Engine and setting | Weights | Steps | 1024 by 1024, seconds | Peak memory GiB | Suits Mac Studio | Finding |
+|---|---|---|---|---|---|---|
+| mlx-serve 26.11.3, its default | [author's 8-bit pack](https://huggingface.co/ddalcu/Qwen-Image-2.1-Turbo-MLX-Serve-8bit) | 8 | **3.9**, 5 pictures | **22.1**, at 1024 by 1024 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [51](findings/51_peak_memory) |
+| Rapid-MLX 1.1.0, its default | [maker's bf16](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo) | 8 | **8.7**, 3 pictures | **13.4**, at 1024 by 1024, on Rapid-MLX 1.1.1 | 96 GB | [25](findings/25_qwen_image_mlxserve_26113), [51](findings/51_peak_memory) |
 
 ### Every setup measured
 
@@ -923,6 +927,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 51. [Peak memory of every best setup, and which Mac Studio holds it](findings/51_peak_memory)
+
+Runs of 1 Dec 2026. Inkling 2 Mini peaked at 19.0 to 39.3 GiB on all ten setups and Qwen3.8 27B 4-bit at 65.1, so a 96 GB Mac Studio holds them. Qwen3.8 Flash Next, Hy4-flash and GLM-5.3 Flash peaked at 107.0 to 177.8 GiB and need 256 GB. GLM-5.3, Hy4 and DeepSeek V4.1 Flash took 397.5 to 475.3 GiB and need 512 GB. Every picture and video line measured fits 256 GB, at 11.3 to 125.0 GiB. Mac Studio M5 Ultra 512 GB, one cold start and one 4K prompt or one output each, 1 Dec 2026.
 
 ### 50. [Full Hy4 on one Mac with oMLX 0.8.4, 24.9 tok/s with its built-in drafts](findings/50_hy4_omlx_084)
 

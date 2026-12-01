@@ -1,0 +1,6 @@
+engine_line,moment,gpu_memory_resident_gib,mapped_files_resident_mib,mapped_files_virtual_gib,footprint_gib,footprint_peak_gib,date
+"Rapid-MLX 1.1.1, Qwen-Image 2.1 Turbo, its default, 1024x1024","loaded server, before the picture",0.0,2.5,0.5,0.4,0.6,2026-12-01
+"Rapid-MLX 1.1.1, Qwen-Image 2.1 Turbo, its default, 1024x1024","after the picture, 10.2 s",7.5,5.4,0.5,8.4,15.2,2026-12-01
+"h3.c main 8974cc05, MiniMax H3, 4 steps, 1344x768","60 s in, transformer phase",23.7,3.6,0.9,24.1,24.2,2026-12-01
+"h3.c main 8974cc05, MiniMax H3, 4 steps, 1344x768",120 s in,9.6,7.0,0.9,9.9,24.3,2026-12-01
+"h3.c main 8974cc05, MiniMax H3, 4 steps, 1344x768","170 s in, video decoder phase",9.6,7.0,0.9,11.6,24.3,2026-12-01

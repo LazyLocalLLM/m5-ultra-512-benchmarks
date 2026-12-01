@@ -1,0 +1,19 @@
+model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
+"Qwen3.8 Flash Next, 4-bit",125.4,35.0,4096,262144,TensorFold 1.3.7,2026-12-01,78e3c0180a6e,51_peak_memory,measured
+"Qwen3.8 Flash Next, TFQ3",107.0,35.1,4096,262144,TensorFold 1.3.7,2026-12-01,2db97ae7de3d,51_peak_memory,measured
+"Qwen3.8 27B, 4-bit",65.1,34.7,4096,262144,TensorFold 1.3.7,2026-12-01,f7495de9af73,51_peak_memory,measured
+"Inkling 2 Mini, Bare Speed",20.9,35.1,4096,131072,MTPLX 2.13.3,2026-12-01,255bcbc3c869,51_peak_memory,measured
+"Inkling 2 Mini, oQ3e",19.0,34.8,4096,131072,oMLX 0.8.4 with its kernels,2026-12-01,2d2ae364f736,51_peak_memory,measured
+"Inkling 2 Mini, oQ4e",21.9,35.1,4096,131072,oMLX 0.8.4 with its kernels,2026-12-01,7803b51a3230,51_peak_memory,measured
+"Inkling 2 Mini, Optimized Speed",25.0,35.1,4096,131072,MTPLX 2.13.3,2026-12-01,c119f4dd86ed,51_peak_memory,measured
+"Inkling 2 Mini, 8-bit",23.6,35.2,4096,131072,mlx-serve 26.11.4,2026-12-01,ac7c4c3082b9,51_peak_memory,measured
+"Inkling 2 Mini, Optimized Quality",25.3,34.8,4096,131072,MTPLX 2.13.3,2026-12-01,97a9fdfc9914,51_peak_memory,measured
+"Inkling 2 Mini, maker's release",28.3,34.8,4096,32768,Ollama 0.40.17,2026-12-01,3d03459d1a02,51_peak_memory,measured
+"Inkling 2 Mini, SQ-20",23.0,34.8,4096,32768,Strata 0.2.20,2026-12-01,6a786724bcc0,51_peak_memory,measured
+"Inkling 2 Mini, UD-Q8_K_XL",39.3,34.8,4096,32768,Strata 0.2.20,2026-12-01,f02f4ec7a250,51_peak_memory,measured
+"Inkling 2 Mini, 4-bit",21.4,33.7,4096,131072,Rapid-MLX 1.1.1,2026-12-01,a3c0fb4c1589,51_peak_memory,measured
+"GLM-5.3 Flash, 4-bit",177.8,33.8,4096,131072,TensorFold 1.3.7,2026-12-01,fa1f0ef5c029,51_peak_memory,measured
+"Hy4-flash, 4-bit",121.0,35.6,4096,131072,TensorFold 1.3.7,2026-12-01,6059e76954f9,51_peak_memory,weights
+"Hy4, oQ4h",422.4,34.9,4096,131072,oMLX 0.8.4 with its kernels,2026-12-01,cd413dbb4919,51_peak_memory,measured
+"DeepSeek V4.1 Flash 1017, maker's files",475.3,31.5,4096,131072,TensorFold 1.3.4,2026-12-01,d2c9fc63c3a9,51_peak_memory,weights
+"GLM-5.3, 4-bit",397.5,30.4,4096,131072,oMLX 0.8.3 with its kernels,2026-12-01,ca8d4a1cab71,51_peak_memory,measured
