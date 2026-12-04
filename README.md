@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 4 Dec 2026 22:40 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 5 Dec 2026 04:12 SGT. Decode speed in tok/s, one user, one Mac.
 
-- **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 333.5 tok/s on TensorFold 1.3.8. Next are Qwen3.8 Flash Next, 4-bit at 234.3 and Qwen3.8 Flash Next, 6-bit at 201.3.
-- **Fastest in daily use.** Qwen3.8 Flash Next, 4-bit wrote 150.2 tok/s on TensorFold 1.3.8. Next are Qwen3.8 27B, 4-bit at 146.4 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
+- **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 333.5 tok/s on TensorFold 1.3.8. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 234.3.
+- **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 150.2 and Qwen3.8 27B, 4-bit at 146.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 31 models, 523 setups and 54 findings.
-- **Newest finding.** Finding 55, 4 Dec 2026. [Inkling 2 Mini on oMLX 0.8.5 against 0.8.4, same writing speed, prompt read 2 to 6% faster, same text](findings/55_inkling2_mini_omlx_085).
+- **Coverage.** 32 models, 530 setups and 55 findings.
+- **Newest finding.** Finding 56, 5 Dec 2026. [Qwen4-35B-A3B on oMLX 0.8.5, 192.2 tok/s on mixed text and up to 251.0 on code](findings/56_qwen4_35b_a3b_omlx_085).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -38,6 +38,12 @@ The exact setup behind each figure is one click away, under "Every setup measure
 - **Suits Mac Studio** is the smallest Mac Studio, 96 GB, 256 GB or 512 GB, whose memory holds the peak plus 16 GiB for macOS. I worked it out from the peak on my 512 GB Mac and have not run it on a smaller one. Longer prompts need more. Some engines keep caches when memory is free, so a peak can be more than the model needs. A stock Mac lets the GPU use about three quarters of its memory, so a close fit may need that limit raised, as I did on mine.
 - **Weights on disk.** Some engines keep only part of the weights in memory and read the rest from disk as they run, which their own logs state. The measure leaves files read from disk out, so for those lines the cell shows the weights' size on disk instead and says "weights on disk".
 - **Fans.** "max fans" means a fan tool held both fans at maximum, 3,625 rpm, from the server start to the last timed request. "stock fans" means macOS ran the fans as it does out of the box. On stock fans macOS can lower the GPU's speed during long heavy work, so a stock-fan figure can read lower in a long test or a warm room.
+
+#### Qwen4 35B-A3B
+
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | **252.7** | **207.5** | **212.7** | **10,389.5**, 32K mixed prompt | not measured yet |  | answer for max, reasoning for median | max fans | oMLX 0.8.5 with its kernels | [56](findings/56_qwen4_35b_a3b_omlx_085) |
 
 #### Qwen3.8 Flash Next
 
@@ -208,6 +214,21 @@ One picture, 8 steps, one pass a step.
 ### Every setup measured
 
 ELI5: Every decode line behind the tables above, including the setups that were not the fastest. Click a model to open its lines. The range is the slowest and fastest single run.
+
+<details>
+<summary><b>Qwen4 35B-A3B, oQ4e</b>, 7 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 252.7 | 241.4 to 260.2 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 1K code | 512 | 248.8 | 219.1 to 258.2 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 228.8 | 215.1 to 242.8 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 4K code | 512 | 217.7 | 210.0 to 240.5 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking on, reply is reasoning text, INT8 activation prefill off, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 207.5 | 197.8 to 244.6 | 5 | 2026-12-05 | `0008e5c11959` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 192.2 | 190.4 to 196.4 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| code, own sampler | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 212.7 | 199.7 to 224.3 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+
+</details>
 
 <details>
 <summary><b>Qwen3.8 Flash Next, 4-bit</b>, 40 setups</summary>
@@ -983,6 +1004,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 56. [Qwen4-35B-A3B on oMLX 0.8.5, 192.2 tok/s on mixed text and up to 251.0 on code](findings/56_qwen4_35b_a3b_omlx_085)
+
+Runs of 5 Dec 2026. Qwen4-35B-A3B oQ4e wrote 192.2 tok/s with its own sampler on mixed text at a 4K prompt and 251.0 tok/s on greedy code at a 1K prompt, the middle of 10 runs over two starts. It read a 64K prompt in 6.76 s. With 8 users at once and drafts off it wrote 388.7 tok/s in total. oMLX 0.8.5, max fans, thinking off.
 
 ### 55. [Inkling 2 Mini on oMLX 0.8.5 against 0.8.4, same writing speed, prompt read 2 to 6% faster, same text](findings/55_inkling2_mini_omlx_085)
 

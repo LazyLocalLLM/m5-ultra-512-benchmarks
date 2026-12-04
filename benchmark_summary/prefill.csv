@@ -174,3 +174,9 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Ergo, TFQ Balanced",TensorFold/Ergo-TFQ-Balanced,,28.4,28.3,28.5,5,1,code,1024,"TensorFold mlx_tf, main at fabe4c2f",2026-12-04,54_ergo_tensorfold_main,acc642d11f08
 "Ergo, TFQ Balanced",TensorFold/Ergo-TFQ-Balanced,,28.4,23.2,28.5,10,1,code,4096,"TensorFold mlx_tf, main at fabe4c2f",2026-12-04,54_ergo_tensorfold_main,acc642d11f08
 "Ergo, TFQ Balanced",TensorFold/Ergo-TFQ-Balanced,yes,28.4,28.4,28.5,5,1,mixed,4096,"TensorFold mlx_tf, main at fabe4c2f",2026-12-04,54_ergo_tensorfold_main,acc642d11f08
+"Qwen4 35B-A3B, oQ4e",mlx-community/Qwen4-35B-A3B-oQ4e-mtp,,4433.7,4127.6,6674.6,10,1,code,1024,oMLX 0.8.5 with its kernels,2026-12-05,56_qwen4_35b_a3b_omlx_085,b8c249c9c50c
+"Qwen4 35B-A3B, oQ4e",mlx-community/Qwen4-35B-A3B-oQ4e-mtp,,8977.4,8156.2,10162.2,20,2,code,4096,oMLX 0.8.5 with its kernels,2026-12-05,56_qwen4_35b_a3b_omlx_085,0008e5c11959 b8c249c9c50c
+"Qwen4 35B-A3B, oQ4e",mlx-community/Qwen4-35B-A3B-oQ4e-mtp,,8856.4,8718.5,9211.3,10,2,mixed,4096,oMLX 0.8.5 with its kernels,2026-12-05,56_qwen4_35b_a3b_omlx_085,0008e5c11959 b8c249c9c50c
+"Qwen4 35B-A3B, oQ4e",mlx-community/Qwen4-35B-A3B-oQ4e-mtp,,9338.0,9275.0,10324.2,5,1,mixed,16384,oMLX 0.8.5 with its kernels,2026-12-05,56_qwen4_35b_a3b_omlx_085,b8c249c9c50c
+"Qwen4 35B-A3B, oQ4e",mlx-community/Qwen4-35B-A3B-oQ4e-mtp,yes,10389.5,10326.0,10689.1,5,1,mixed,32768,oMLX 0.8.5 with its kernels,2026-12-05,56_qwen4_35b_a3b_omlx_085,b8c249c9c50c
+"Qwen4 35B-A3B, oQ4e",mlx-community/Qwen4-35B-A3B-oQ4e-mtp,,10224.7,10216.7,10231.9,5,1,mixed,65536,oMLX 0.8.5 with its kernels,2026-12-05,56_qwen4_35b_a3b_omlx_085,b8c249c9c50c

@@ -4,7 +4,7 @@ By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) fo
 
 ELI5: One page with the best speed I have measured for each model on one Mac Studio M5 Ultra 512 GB. Every line links to the finding folder that holds the report and the raw rows.
 
-Updated 4 Dec 2026 22:40 SGT. Max, median and code are decode speed in tok/s for one user, how fast the reply is written. Prefill is prompt-reading speed in tok/s.
+Updated 5 Dec 2026 04:12 SGT. Max, median and code are decode speed in tok/s for one user, how fast the reply is written. Prefill is prompt-reading speed in tok/s.
 
 ## Three decode speeds per model
 
@@ -26,6 +26,12 @@ ELI5: People measure speed in different ways, so I show three. The max is the to
 ## Best per model
 
 ELI5: The fastest setup I found for each model, one line each. Models are grouped by family with the fastest median first, and families lead with their fastest median.
+
+### Qwen4 35B-A3B
+
+| Weights | Max decode tok/s, greedy, new code | Max setup | Median decode tok/s, own sampler, mixed text | Median setup | Code decode tok/s, own sampler, new code | Code setup | Prefill tok/s, cold prompt | Prefill setup | Peak memory GiB, 4K prompt | Suits Mac Studio | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | **252.7** | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans. 1K prompt, code, replies up to 2,048 tokens, 5 runs, 2026-12-05 | **207.5** | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking on, reply is reasoning text, INT8 activation prefill off, max fans. 4K prompt, mixed, replies up to 512 tokens, 5 runs, 2026-12-05 | **212.7** | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-12-05 | **10,389.5** | oMLX 0.8.5 with its kernels. 32K mixed prompt, 5 requests over 1 run, 2026-12-05 | not measured yet |  | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
 
 ### Qwen3.8 Flash Next
 
@@ -199,6 +205,13 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 | Model | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen4 35B-A3B, oQ4e | max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 252.7 | 241.4 to 260.2 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
+| Qwen4 35B-A3B, oQ4e | max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 1K code | 512 | 248.8 | 219.1 to 258.2 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
+| Qwen4 35B-A3B, oQ4e | max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 228.8 | 215.1 to 242.8 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
+| Qwen4 35B-A3B, oQ4e | max | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | greedy, temperature 0 | 4K code | 512 | 217.7 | 210.0 to 240.5 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
+| Qwen4 35B-A3B, oQ4e | median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking on, reply is reasoning text, INT8 activation prefill off, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 207.5 | 197.8 to 244.6 | 5 | 2026-12-05 | `0008e5c11959` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
+| Qwen4 35B-A3B, oQ4e | median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 192.2 | 190.4 to 196.4 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
+| Qwen4 35B-A3B, oQ4e | code, own sampler | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 212.7 | 199.7 to 224.3 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](../findings/56_qwen4_35b_a3b_omlx_085) |
 | Qwen3.8 Flash Next, 4-bit | max | TensorFold 1.3.8, MTP on, defaults, 262144 context, one user, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 234.3 | 188.0 to 242.0 | 5 | 2026-12-03 | `d6e636cc4edc` | [53](../findings/53_tensorfold_138_refresh) |
 | Qwen3.8 Flash Next, 4-bit | max | TensorFold 1.3.5, MTP on, defaults, 262144 context, one user, start b, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 223.4 | 208.6 to 270.8 | 5 | 2026-11-27 | `2b3d0041ab7c` | [43](../findings/43_tensorfold_135_tfq3) |
 | Qwen3.8 Flash Next, 4-bit | max | TensorFold 1.3.7, MTP on, defaults, 262144 context, one user, same-day start b, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 219.6 | 193.6 to 276.9 | 5 | 2026-11-30 | `35249f89771c` | [48](../findings/48_tensorfold_137_refresh) |
