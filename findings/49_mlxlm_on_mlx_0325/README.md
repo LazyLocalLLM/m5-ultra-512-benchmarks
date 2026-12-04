@@ -2,7 +2,7 @@
 
 By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
-ELI5: `mlx-lm` is Apple's reference server and the baseline of this repo. It runs on a library called MLX. MLX 0.32.5 came out on 25 Nov 2026 and my baseline was still on 0.32.4. I built a second copy of the same `mlx-lm` with only MLX changed, and ran both on one afternoon. Same build, same prompts, same settings. It wrote at the same speed. It read the prompt faster. Some answers changed wording.
+ELI5: `mlx-lm` is Apple's reference server and the baseline of this repo. It runs on a library called MLX. MLX 0.32.5 came out on 25 Nov 2026 and my baseline was still on 0.32.4. I built a second copy of the same `mlx-lm` with only MLX changed, and ran both on one afternoon. Same build, same prompts, same settings. It wrote at the same speed. It read the prompt faster. Some answers changed wording. On 4 Dec 2026 the baseline moved to MLX 0.32.5.
 
 **`mlx-lm` 0.32.2 on MLX 0.32.5 wrote Qwen3.8 27B 4-bit at the same speed as on MLX 0.32.4, middle pair ratio 1.00 on all six tests. It read the prompt 15 to 18% faster, 116 of 120 pairs, so the first token came 13 to 15% sooner. 190 of 250 short greedy answers are the same text and 60 differ. The two environments differ in `mlx` and `mlx-metal` alone. A second run with the macOS 26 wheels of 0.32.5 read the prompt like the macOS 27 wheels and gave the same 250 answers, so the change is the MLX version and not the wheel build. Run in the order 0.32.5, 0.32.4, 0.32.4, 0.32.5 on 30 Nov 2026, a fresh server each start. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell.**
 
@@ -84,11 +84,21 @@ ELI5: The release notes name several changes to the Metal code that multiplies q
 
 ## What this means for the baseline
 
-ELI5: Every result in this repo is stated as a multiple of `mlx-lm`. The baseline stays on MLX 0.32.4 for now, so no line on the summary page moved.
+ELI5: Every result in this repo is stated as a multiple of `mlx-lm`. On 4 Dec 2026 the baseline moved to MLX 0.32.5, and I ran it again in its own folder before moving any line.
 
-- **The summary page is unchanged.** Its `mlx-lm` lines still come from the MLX 0.32.4 environment. Whether the baseline moves to MLX 0.32.5 is not decided.
-- **Writing-speed multiples hold.** Writing was level, so a multiple of `mlx-lm` on writing speed reads the same on either MLX.
-- **Reading and first-token comparisons carry this gap.** An engine that already ships MLX 0.32.5 was compared here against a baseline on 0.32.4. On this build about 16% of a reading-speed lead over `mlx-lm` may be the library and not the engine. oMLX 0.8.4, in findings 44 and 45, ships MLX 0.32.5.
+- **The baseline is now `mlx-lm` 0.32.2 on MLX 0.32.5,** the macOS 27 wheels. Its packages are equal to the MLX 0.32.5 environment of 30 Nov, by a diff of the two lists.
+- **The moved baseline answers the same.** Its 250 identity answers match the first 0.32.5 start of 30 Nov, 250 of 250.
+- **The three `mlx-lm` lines on the summary page are new,** all from run `b85da2db8798`, 4 Dec 2026, 13:35 SGT, 5 timed runs a cell, max fans, no throttling.
+
+| Summary line, Qwen3.8 27B 4-bit | On MLX 0.32.5, 4 Dec, max fans | The line it replaces, stock fans |
+|---|---|---|
+| Greedy code, 1K, 2,048 tokens | 45.3 | 45.1, 20 Nov |
+| Sampler, mixed, 1K, 512 tokens | 44.8 | 44.5, 13 Nov |
+| Sampler, mixed, 4K, 512 tokens | 44.0 | 43.6, 20 Nov |
+
+- **Not a speed-up to claim.** The new lines are 0.2 to 0.4 tok/s higher. The fans and the day changed as well as MLX. The same-afternoon pairs above are the test, and they read level.
+- **Multiples in earlier findings stay as printed.** Each one names the baseline run it used. Writing was level, so a writing-speed multiple reads about the same on either MLX.
+- **Reading and first-token comparisons before 4 Dec carry a gap.** An engine that already shipped MLX 0.32.5 was compared against a baseline on 0.32.4. On this build about 16% of a reading-speed lead over `mlx-lm` may be the library and not the engine. oMLX 0.8.4, in findings 44 and 45, ships MLX 0.32.5.
 - **Text comparisons too.** An engine on MLX 0.32.5 may differ from the 0.32.4 baseline's greedy text for the same reason.
 
 ## The setup
@@ -104,7 +114,7 @@ ELI5: One `mlx-lm` wheel in two Python environments. The only packages that diff
 - **Build.** TensorFold/Qwen3.8-27B-MLX-4bit, the same weights as finding 01.
 - **Thinking** off.
 - **Requests.** One user, streamed. Greedy, temperature 0, for code. The model's own sampler, temperature 0.7, top-p 0.8, top-k 20, for mixed text and for new code. 5 timed runs a cell after a warm-up.
-- **Times.** 30 Nov 2026, 13:35 to 14:40 SGT for the first run and 15:59 to 16:39 SGT for the second.
+- **Times.** 30 Nov 2026, 13:35 to 14:40 SGT for the first run and 15:59 to 16:39 SGT for the second. 4 Dec 2026, 13:35 to 13:55 SGT for the moved baseline.
 
 ## How I measured
 
@@ -114,7 +124,7 @@ ELI5: One `mlx-lm` wheel in two Python environments. The only packages that diff
 
 ## Check it yourself
 
-- `rows.csv` holds every speed request of the ten runs of 30 Nov, warm-ups marked. The 250 identity answers a version are not in the files. `runs.csv` holds each run's engine, build and settings.
+- `rows.csv` holds every speed request of the ten runs of 30 Nov and the baseline run of 4 Dec, `b85da2db8798`, warm-ups marked. The 250 identity answers a version are not in the files. `runs.csv` holds each run's engine, build and settings.
 - The MLX 0.32.5 runs are `0a87f2e84a9c` and `279bfb602fec`. The MLX 0.32.4 runs are `cae4bf151405` and `95b42691f8a0`. The second run's are `76273e146f5b` and `b0de0e5084bc` on the macOS 26 wheels of 0.32.5, `fb114d7915c8` and `fa64ad6f7fc9` on the macOS 27 wheels, and `61ef4cfec9fd` and `0bab37834ff7` on MLX 0.32.4. The 13 Nov run, `b4005620f47e`, held the identity test alone and is not in these files.
 - From the top of the repository, `python3 tools/summarize.py findings/49_mlxlm_on_mlx_0325` prints the median and range of each run.
 

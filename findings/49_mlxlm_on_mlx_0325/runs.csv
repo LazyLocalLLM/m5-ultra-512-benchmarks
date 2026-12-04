@@ -29,3 +29,6 @@ BuildVersion:		26B131",low power mode off,qwen38-27b-tf-mlx-4bit,mlx,4-bit,,"{""
 0bab37834ff7,2026-11-30 16:24:15 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",mlx-lm,0.32.2,~/Desktop/m5_ultra_benchmarking/m5_models/qwen38-27b-tf-mlx-4bit,Qwen3.8-27B,TensorFold/Qwen3.8-27B-MLX-4bit,"mlx-lm 0.32.2 on MLX 0.32.4, macOS 26 wheels, defaults, wheel split, wheel-split start b, thinking off, ctx 262144, one slot, sampled, mixed",off,,"ProductName:		macOS
 ProductVersion:		27.2.1
 BuildVersion:		26B131",low power mode off,qwen38-27b-tf-mlx-4bit,mlx,4-bit,,"{""temperature"": 0.7, ""top_p"": 0.8, ""top_k"": 20, ""chat_template_kwargs"": {""enable_thinking"": false}}",23f31f1d8feb,2.0,,0,0
+b85da2db8798,2026-12-04 13:35:23 SGT,measured here,"Apple M5 Ultra, 80-core GPU, 512 GB, macOS 27.2.1",mlx-lm,0.32.2,~/Desktop/m5_ultra_benchmarking/m5_models/qwen38-27b-tf-mlx-4bit,Qwen3.8-27B,TensorFold/Qwen3.8-27B-MLX-4bit,"mlx-lm 0.32.2 on MLX 0.32.5, defaults, the baseline, baseline start, thinking off, ctx 262144, one slot, fans forced to maximum, sampled, mixed",off,,"ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131",low power mode off,qwen38-27b-tf-mlx-4bit,mlx,4-bit,,"{""temperature"": 0.7, ""top_p"": 0.8, ""top_k"": 20, ""chat_template_kwargs"": {""enable_thinking"": false}}",23f31f1d8feb,2.0,,0,0
