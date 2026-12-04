@@ -8,14 +8,14 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 4 Dec 2026 21:01 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 4 Dec 2026 22:40 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 333.5 tok/s on TensorFold 1.3.8. Next are Qwen3.8 Flash Next, 4-bit at 234.3 and Qwen3.8 Flash Next, 6-bit at 201.3.
 - **Fastest in daily use.** Qwen3.8 Flash Next, 4-bit wrote 150.2 tok/s on TensorFold 1.3.8. Next are Qwen3.8 27B, 4-bit at 146.4 and Inkling 2 Mini, Bare Speed at 127.0 (reasoning text).
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 30 models, 519 setups and 53 findings.
+- **Coverage.** 31 models, 523 setups and 54 findings.
 - **Newest finding.** Finding 55, 4 Dec 2026. [Inkling 2 Mini on oMLX 0.8.5 against 0.8.4, same writing speed, prompt read 2 to 6% faster, same text](findings/55_inkling2_mini_omlx_085).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
@@ -113,6 +113,12 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | **422.4** | 512 GB | answer | stock fans | oMLX 0.8.4 with its kernels | [50](findings/50_hy4_omlx_084), [51](findings/51_peak_memory) |
+
+#### Ergo
+
+| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [TFQ Balanced](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) | **6.1** | **5.9** | **5.8** | **28.4**, 4K mixed prompt | not measured yet |  | answer | max fans | TensorFold mlx_tf, main at fabe4c2f | [54](findings/54_ergo_tensorfold_main) |
 
 
 ### Ceiling on easy text
@@ -962,6 +968,18 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 </details>
 
+<details>
+<summary><b>Ergo, TFQ Balanced</b>, 4 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | greedy, temperature 0 | 1K code | 512 | 6.1 | 6.0 to 6.3 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
+| max | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | greedy, temperature 0 | 4K code | 512 | 6.0 | 5.9 to 6.2 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
+| median | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | temperature 1.0, top-p 0.99 | 4K mixed | 512 | 5.9 | 5.8 to 5.9 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
+| code, own sampler | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | temperature 1.0, top-p 0.99 | 4K code | 512 | 5.8 | 5.8 to 6.1 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
+
+</details>
+
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
@@ -969,6 +987,10 @@ ELI5: Each finding is one question, one run of an hour or two, and one report. N
 ### 55. [Inkling 2 Mini on oMLX 0.8.5 against 0.8.4, same writing speed, prompt read 2 to 6% faster, same text](findings/55_inkling2_mini_omlx_085)
 
 Runs of 4 Dec 2026. oMLX 0.8.5 against 0.8.4 on Inkling 2 Mini, run new, old, old, new on one evening at max fans. Three setups, oQ4e with no thinking field and with thinking off and oQ3e with thinking off. Writing speed was level, 119 of 240 same-prompt pairs faster and middle ratios 0.97 to 1.04 over 12 tests. The prompt read 2 to 6% faster, 221 of 240 pairs. 100 of 100 short greedy replies match 0.8.4 on each setup. The summary moves each rerun setup to 0.8.5.
+
+### 54. [Amazon Ergo, 1.1 trillion parameters, runs on one M5 Ultra 512 GB](findings/54_ergo_tensorfold_main)
+
+Runs of 4 Dec 2026. Ergo-TFQ-Balanced, 426.4 GiB, wrote 5.9 tok/s and read the prompt at 28.4 tok/s with the model's own sampler on mixed text at a 4K prompt, so the first word took 168.0 s. TensorFold's engines/mlx_tf, main at fabe4c2f, not in a release yet. Max fans, one user, no drafts, thinking off. The first requests of a start fail, and indentation comes back as the character U+2581.
 
 ### 53. [TensorFold 1.3.8 against 1.3.7 on four builds, level](findings/53_tensorfold_138_refresh)
 
