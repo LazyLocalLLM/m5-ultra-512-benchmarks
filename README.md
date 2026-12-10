@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 9 Dec 2026 16:23 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 10 Dec 2026 17:56 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 318.6 tok/s on TensorFold 1.4.1. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 145.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 32 models, 545 setups and 56 findings.
-- **Newest finding.** Finding 57, 9 Dec 2026. [TensorFold 1.4.1 against 1.3.8, level on two builds and faster on Flash Next TFQ3](findings/57_tensorfold_141_refresh).
+- **Coverage.** 33 models, 552 setups and 57 findings.
+- **Newest finding.** Finding 58, 10 Dec 2026. [Qwen4-35B-A3B on Magnitude 0.3.24, 81.9 tok/s on mixed text and up to 162.2 on code](findings/58_qwen4_35b_a3b_magnitude_0324).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -44,6 +44,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | **252.7** | **207.5** | **212.7** | **10,389.5**, 32K mixed prompt | not measured yet |  | answer for max, reasoning for median | max fans | oMLX 0.8.5 with its kernels | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| [NVFP4 GGUF](https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF) | **160.6** | **82.1** | **114.3** | **5,039.3**, 4K code prompt | not measured yet |  | answer | max fans | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
 
 #### Qwen3.8 Flash Next
 
@@ -227,6 +228,21 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking on, reply is reasoning text, INT8 activation prefill off, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 207.5 | 197.8 to 244.6 | 5 | 2026-12-05 | `0008e5c11959` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
 | median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 192.2 | 190.4 to 196.4 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
 | code, own sampler | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 212.7 | 199.7 to 224.3 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+
+</details>
+
+<details>
+<summary><b>Qwen4 35B-A3B, NVFP4 GGUF</b>, 7 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking switched off, context as the engine picks it, start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 160.6 | 151.6 to 183.4 | 5 | 2026-12-10 | `143e70744507` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| max | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking switched off, context as the engine picks it, start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 137.5 | 113.3 to 150.6 | 5 | 2026-12-10 | `143e70744507` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| max | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking switched off, context as the engine picks it, start b, max fans | greedy, temperature 0 | 4K code | 512 | 128.3 | 109.7 to 148.9 | 5 | 2026-12-10 | `143e70744507` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| max | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking switched off, context as the engine picks it, start b, max fans | greedy, temperature 0 | 1K code | 512 | 123.8 | 116.2 to 153.3 | 5 | 2026-12-10 | `143e70744507` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| median | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking switched off, context as the engine picks it, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 82.1 | 79.3 to 87.3 | 5 | 2026-12-10 | `143e70744507` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| median | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking on, reply is reasoning text, context as the engine picks it, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 80.8 | 79.3 to 125.0 | 5 | 2026-12-10 | `03d47562c3ab` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| code, own sampler | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve, its DFlash2 draft model, thinking switched off, context as the engine picks it, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 114.3 | 102.4 to 117.4 | 5 | 2026-12-10 | `143e70744507` | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
 
 </details>
 
@@ -1019,6 +1035,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 58. [Qwen4-35B-A3B on Magnitude 0.3.24, 81.9 tok/s on mixed text and up to 162.2 on code](findings/58_qwen4_35b_a3b_magnitude_0324)
+
+Runs of 10 Dec 2026. Qwen4-35B-A3B NVFP4 wrote 81.9 tok/s with its own sampler on mixed text at a 4K prompt and 162.2 tok/s on greedy code at a 1K prompt with 2,048-token replies, the middle of 10 runs over two starts. It read a 64K prompt in 28.12 s. Magnitude cli 0.3.24 with its inference program started directly, not through magnitude serve, which did not start in my no-internet sandbox. Max fans, thinking off.
 
 ### 57. [TensorFold 1.4.1 against 1.3.8, level on two builds and faster on Flash Next TFQ3](findings/57_tensorfold_141_refresh)
 
