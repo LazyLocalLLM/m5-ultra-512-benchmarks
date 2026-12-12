@@ -46,9 +46,9 @@ ELI5: The table above has prefill for each test. This section breaks it down by 
 - **Not always a cold read.** This engine keeps prompt state between requests. A probe request reported 62 of 63 prompt tokens as cached. My timed prompts differ from one another, and each carries a random first line, but a shared opening can still be reused. On start a every timed row reported 43 to 45 reused tokens. On starts b and c all but one row reported none. That is at most 45 tokens out of about 4,630, under 1%. The page's prefill figure leaves out any row that reused more than 16.
 - **Long prompts were not run.** Nothing here above 4K, so this finding says nothing about reading at 32K or 64K.
 
-## Did the text change
+## Reply lengths and early stops
 
-ELI5: With greedy decoding the same prompt should give the same reply every time. I asked the same prompts on two fresh starts and compared the reply lengths.
+ELI5: How long each greedy reply ran. It matters because a short reply times poorly, and because four replies stopped early for a reason I did not expect. It is not a test of whether the engine repeats itself.
 
 | Greedy test | Start a, tokens written | Start b, tokens written | Same length |
 |---|---|---|---|
@@ -57,7 +57,8 @@ ELI5: With greedy decoding the same prompt should give the same reply every time
 | Code, 1K prompt, limit 2,048 | 2,048, 2,048, 2,048, 1,084, 2,048 | 1,554, 56, 2,048, 94, 2,048 | 2 of 5 |
 | Code, 4K prompt, limit 2,048 | 1,749, 2,048, 1,378, 2,048, 2,048 | 1,913, 2,048, 2,048, 2,048, 1,983 | 2 of 5 |
 
-- **Reply lengths differ between the two starts, and that is expected.** My harness puts a random session line ahead of every timed prompt, so the two starts never received the same input. The equal pairs are mostly replies that ran to the limit. Repeatability was not tested.
+- **Why this table is here.** It explains the wide ranges in the speed table, and it shows the early stops below. An earlier draft read it as a test of whether the text changes between starts. It cannot be one. My harness puts a random session line ahead of every timed prompt, so the two starts never received the same input.
+- **No text comparison was made in this finding.** There is one engine and one release here, so there is nothing to compare its text against.
 - **Four of 40 greedy replies ended early with the finish reason `tool_calls`,** at 76, 191, 56 and 94 tokens. My requests declared no tools. I keep timings and not text, so I did not see what the model wrote there.
 - **This voids no speed here.** There is no release-against-release ratio in this finding. A long-reply speed is the speed of whatever text that start wrote.
 - **Short answers.** The 250-question identity test ran on start a only and every row answered. It was not compared between starts.
