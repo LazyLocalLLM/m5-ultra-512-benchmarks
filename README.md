@@ -8,7 +8,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026 02:32 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026 04:19 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
@@ -1164,6 +1164,13 @@ Runs of 12 Dec 2026. TensorFold 1.4.2 against 1.3.4 on DeepSeek V4.1 Flash 1017,
 ### 61. [Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac, 31.1 tok/s on mixed text and up to 51.8 on code](findings/61_ergo_fitq_331)
 
 Runs of 12 Dec 2026. The FITQ 3.31 bpw pack of Amazon Ergo on botdevhq's fork of TensorFold's mlx_tf with the DSpark drafter. It wrote 31.1 tok/s with the model's own sampler on mixed text and 43.9 to 51.8 tok/s on greedy code, the middle of 10 runs over two starts. Peak memory 443.0 GiB. Its author's KL is 0.0137 against Amazon's MXFP8 files. Four of 40 greedy replies ended early with a tool-call finish, and the GPU was throttled about 3% of each long start at max fans. 12 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Bars of writing speed in tokens per second for Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac Studio M5 Ultra 512 GB, thinking off, the middle of 10 runs a bar. Mixed text 31.1. New code with the model's own sampler 44.3. Greedy code at a 1K prompt 43.9 and at 4K 45.2. Greedy code with replies up to 2,048 tokens, 45.4 at 1K and 51.8 at 4K.](findings/61_ergo_fitq_331/chart_write.png)
+
+</details>
 
 ### 60. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b)
 

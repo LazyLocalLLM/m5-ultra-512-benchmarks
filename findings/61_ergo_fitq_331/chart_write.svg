@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1600" height="900" fill="#1a1a19"/>
+<rect width="1600" height="10" fill="#f5c400"/>
+<text x="70.0" y="110.0" font-size="56" font-weight="650" fill="#f0efec" text-anchor="start">Amazon Ergo 1.1T on one Mac</text>
+<text x="70.0" y="162.0" font-size="30" font-weight="400" fill="#c3c2b7" text-anchor="start">FITQ 3.31 bpw on botdevhq's TensorFold fork, one user, thinking off.</text>
+<text x="1530.0" y="150.0" font-size="120" font-weight="650" fill="#f0efec" text-anchor="end">31.1</text>
+<text x="1530.0" y="196.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="end">tok/s on mixed text</text>
+<rect x="70.0" y="226" width="26" height="26" rx="4" fill="#3987e5"/>
+<text x="108.0" y="248.0" font-size="28" font-weight="400" fill="#c3c2b7" text-anchor="start">Writing speed, Mac Studio M5 Ultra 512 GB. Higher is faster.</text>
+<line x1="300" y1="300" x2="300" y2="770" stroke="#383835" stroke-width="2"/>
+<text x="276.0" y="350.2" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Mixed text</text>
+<path d="M300.0,320.0 h640.4 a8.0,8.0 0 0 1 8.0,8.0 v22.3 a8.0,8.0 0 0 1 -8.0,8.0 h-640.4 z" fill="#3987e5"/>
+<text x="962.4" y="350.2" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">31.1</text>
+<text x="276.0" y="428.5" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">New code</text>
+<path d="M300.0,398.3 h915.6 a8.0,8.0 0 0 1 8.0,8.0 v22.3 a8.0,8.0 0 0 1 -8.0,8.0 h-915.6 z" fill="#3987e5"/>
+<text x="1237.6" y="428.5" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">44.3</text>
+<text x="276.0" y="506.8" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Greedy code, 1K</text>
+<path d="M300.0,476.7 h907.3 a8.0,8.0 0 0 1 8.0,8.0 v22.3 a8.0,8.0 0 0 1 -8.0,8.0 h-907.3 z" fill="#3987e5"/>
+<text x="1229.3" y="506.8" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">43.9</text>
+<text x="276.0" y="585.2" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Greedy code, 4K</text>
+<path d="M300.0,555.0 h934.4 a8.0,8.0 0 0 1 8.0,8.0 v22.3 a8.0,8.0 0 0 1 -8.0,8.0 h-934.4 z" fill="#3987e5"/>
+<text x="1256.4" y="585.2" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">45.2</text>
+<text x="276.0" y="663.5" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Greedy 1K, long</text>
+<path d="M300.0,633.3 h938.6 a8.0,8.0 0 0 1 8.0,8.0 v22.3 a8.0,8.0 0 0 1 -8.0,8.0 h-938.6 z" fill="#3987e5"/>
+<text x="1260.6" y="663.5" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">45.4</text>
+<text x="276.0" y="741.8" font-size="32" font-weight="500" fill="#f0efec" text-anchor="end">Greedy 4K, long</text>
+<path d="M300.0,711.7 h1072.0 a8.0,8.0 0 0 1 8.0,8.0 v22.3 a8.0,8.0 0 0 1 -8.0,8.0 h-1072.0 z" fill="#3987e5"/>
+<text x="1394.0" y="741.8" font-size="32" font-weight="650" fill="#f0efec" text-anchor="start">51.8</text>
+<text x="1530.0" y="282.0" font-size="24" font-weight="400" fill="#898781" text-anchor="end">tok/s</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#898781" text-anchor="start">Middle of 10 runs a bar, two starts. Mixed and new code use the model's own sampler at 4K. Long is up to 2,048 tokens. Max fans, 12 Dec 2026.</text>
+</svg>

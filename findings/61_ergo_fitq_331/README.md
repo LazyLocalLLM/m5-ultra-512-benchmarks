@@ -6,6 +6,8 @@ ELI5: Amazon Ergo is a 1.1 trillion parameter model. Its own files are too big f
 
 **The FITQ 3.31 bpw pack of Amazon Ergo wrote 31.1 tok/s with the model's own sampler on mixed text and 43.9 to 51.8 tok/s on greedy code, the middle of 10 runs over two starts, on botdevhq's fork of TensorFold's mlx_tf with the DSpark drafter. It read a 4K prompt at about 1,220 tok/s and peaked at 443.0 GiB of memory. Its author publishes a KL divergence of 0.0137 against Amazon's MXFP8 files. Four of 40 greedy code replies ended early with a tool-call finish, and the GPU was throttled for about 3% of each long start with the fans at maximum. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell, 12 Dec 2026.**
 
+![Bars of writing speed in tokens per second for Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac Studio M5 Ultra 512 GB, thinking off, the middle of 10 runs a bar. Mixed text 31.1. New code with the model's own sampler 44.3. Greedy code at a 1K prompt 43.9 and at 4K 45.2. Greedy code with replies up to 2,048 tokens, 45.4 at 1K and 51.8 at 4K.](chart_write.png)
+
 ## The speeds
 
 ELI5: Six tests, each run five times on each of two fresh server starts with thinking off. The figure is the middle of the ten.
