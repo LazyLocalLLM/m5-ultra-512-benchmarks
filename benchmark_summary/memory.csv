@@ -17,3 +17,4 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "Hy4, oQ4h",422.4,34.9,4096,131072,oMLX 0.8.4 with its kernels,2026-12-01,cd413dbb4919,51_peak_memory,measured
 "DeepSeek V4.1 Flash 1017, maker's files",475.3,31.5,4096,131072,TensorFold 1.3.4,2026-12-01,d2c9fc63c3a9,51_peak_memory,weights
 "GLM-5.3, 4-bit",397.5,30.4,4096,131072,oMLX 0.8.3 with its kernels,2026-12-01,ca8d4a1cab71,51_peak_memory,measured
+"GLM-5.3, 4-bit, draft head joined here",396.0,41.3,4096,32768,"glm53-m5-ultra opt-v8b, my own engine",2026-12-12,c926ac236aae,60_glm53_own_engine_optv8b,measured

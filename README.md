@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 08:04 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 08:50 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 33 models, 565 setups and 58 findings.
-- **Newest finding.** Finding 59, 10 and 12 Dec 2026. [TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds](findings/59_tensorfold_142_refresh).
+- **Coverage.** 33 models, 571 setups and 59 findings.
+- **Newest finding.** Finding 60, 12 Dec 2026. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -113,7 +113,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 | Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | none | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | oMLX 0.8.0 with its kernels | [9](findings/09_omlx_080_four_models) |
+| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | none | **51.1** | **38.7** | **44.6** | **1,018.5**, 4K code prompt | **396.0** | 512 GB | answer | max fans | glm53-m5-ultra opt-v8b, my own engine | [60](findings/60_glm53_own_engine_optv8b) |
 | [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | none | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | **397.5** | 512 GB | reasoning | stock fans | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
 #### Hy4
@@ -999,12 +999,18 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>GLM-5.3, 4-bit, draft head joined here</b>, 2 setups</summary>
+<summary><b>GLM-5.3, 4-bit, draft head joined here</b>, 8 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 1K code | 512 | 51.1 | 48.0 to 52.6 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 50.3 | 48.0 to 53.7 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 50.0 | 46.4 to 55.3 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 4K code | 512 | 48.3 | 44.3 to 51.4 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
 | max | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, 512-token replies, stock fans | greedy, temperature 0 | 4K code | 512 | 23.4 | 22.2 to 24.4 | 5 | 2026-11-21 | `1cdf9099760b` | [9](findings/09_omlx_080_four_models) |
+| median | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 38.7 | 38.1 to 39.5 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
 | median | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, stock fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 25.0 | 23.0 to 29.0 | 5 | 2026-11-21 | `1cdf9099760b` | [9](findings/09_omlx_080_four_models) |
+| code, own sampler | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 44.6 | 44.1 to 50.8 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
 
 </details>
 
@@ -1049,6 +1055,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 60. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b)
+
+Runs of 12 Dec 2026. My own engine for full GLM-5.3 4-bit, glm53-m5-ultra at profile opt-v8b, on the same harness as every other engine here. It wrote 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s on older oMLX releases with stock fans, so not like for like. Long greedy replies differed between the two starts. Peak memory 396.0 GiB. Max fans, one user, 12 Dec 2026.
 
 ### 59. [TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds](findings/59_tensorfold_142_refresh)
 
