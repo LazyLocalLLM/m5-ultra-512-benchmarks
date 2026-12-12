@@ -18,6 +18,29 @@ ELI5: [Finding 44](../44_inkling2_mini_omlx_084) showed oMLX 0.8.4 writing Inkli
 - **Level.** A middle ratio of 1.00 to 1.01 with pairs falling both ways is inside what two starts of one release differ by. I call a change only when the pairs agree and the gap is over about 5%.
 - **`mlx-lm` multiple.** Not measured here. `mlx-lm` 0.32.2 was not run on this build in this job.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 Flash Next, full**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.4 (non-greedy, code) | oMLX 0.8.4 (non-greedy, mixed text) | oMLX 0.8.3 (non-greedy, code) | oMLX 0.8.3 (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **4K** (`4,096`) `n = 15` | Prefill: 3,202.7 tok/s<br>Decode: 45.7 tok/s | Prefill: 3,159.0 tok/s<br>Decode: 34.3 tok/s | Prefill: 3,097.2 tok/s<br>Decode: 44.5 tok/s | Prefill: 3,051.3 tok/s<br>Decode: 34.2 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.4 (greedy, code) | oMLX 0.8.3 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 15` | Prefill: 1,561.1 tok/s<br>Decode: 49.4 tok/s | Prefill: 1,455.2 tok/s<br>Decode: 49.4 tok/s |
+| **4K** (`4,096`) `n = 15` | Prefill: 3,341.7 tok/s<br>Decode: 49.6 tok/s | Prefill: 3,240.9 tok/s<br>Decode: 48.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Start by start
 
 ELI5: The first job gave two pairs that pointed in opposite ways. Here each start is listed, so you can see that no start stands apart.

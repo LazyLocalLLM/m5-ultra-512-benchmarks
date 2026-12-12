@@ -6,6 +6,44 @@ ELI5: oMLX 0.8.5 came out on 4 Dec 2026 at 10:23 SGT. I ran it against 0.8.4 on 
 
 **oMLX 0.8.5 wrote Inkling 2 Mini at the same speed as 0.8.4. 119 of 240 same-prompt pairs were faster, and the middle ratio of the twelve tests sat between 0.97 and 1.04. It read the prompt 2 to 6% faster, 221 of 240 pairs. All 100 short greedy replies match 0.8.4 on each of the three setups. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 4 Dec 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, oQ3e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5 (non-greedy, code) | oMLX 0.8.5 (non-greedy, mixed text) | oMLX 0.8.4 (non-greedy, code) | oMLX 0.8.4 (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 4,799.8 tok/s<br>Decode: 129.9 tok/s | Prefill: 4,707.2 tok/s<br>Decode: 125.3 tok/s | Prefill: 4,706.8 tok/s<br>Decode: 132.6 tok/s | Prefill: 4,607.1 tok/s<br>Decode: 124.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5 (greedy, code) | oMLX 0.8.4 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 3,155.4 tok/s<br>Decode: 168.1 tok/s | Prefill: 3,144.2 tok/s<br>Decode: 162.3 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 4,803.3 tok/s<br>Decode: 152.2 tok/s | Prefill: 4,897.3 tok/s<br>Decode: 156.4 tok/s |
+
+**Inkling 2 Mini, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5, default thinking effort (non-greedy, code) | oMLX 0.8.5, default thinking effort (non-greedy, mixed text) | oMLX 0.8.5, thinking switched off (non-greedy, code) | oMLX 0.8.5, thinking switched off (non-greedy, mixed text) | oMLX 0.8.4, thinking server (non-greedy, code) | oMLX 0.8.4, thinking server (non-greedy, mixed text) | oMLX 0.8.4, thinking off (non-greedy, code) | oMLX 0.8.4, thinking off (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 5,114.1 tok/s<br>Decode: 132.8 tok/s | Prefill: 5,020.1 tok/s<br>Decode: 118.6 tok/s | Prefill: 5,055.3 tok/s<br>Decode: 123.5 tok/s | Prefill: 5,012.7 tok/s<br>Decode: 115.3 tok/s | Prefill: 4,884.2 tok/s<br>Decode: 134.6 tok/s | Prefill: 4,858.3 tok/s<br>Decode: 117.2 tok/s | Prefill: 4,870.8 tok/s<br>Decode: 125.1 tok/s | Prefill: 4,836.6 tok/s<br>Decode: 114.6 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5, default thinking effort (greedy, code) | oMLX 0.8.5, thinking switched off (greedy, code) | oMLX 0.8.4, thinking server (greedy, code) | oMLX 0.8.4, thinking off (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 3,269.7 tok/s<br>Decode: 161.3 tok/s | Prefill: 3,267.8 tok/s<br>Decode: 156.4 tok/s | Prefill: 3,178.5 tok/s<br>Decode: 150.6 tok/s | Prefill: 3,157.5 tok/s<br>Decode: 158.3 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 5,302.5 tok/s<br>Decode: 147.9 tok/s | Prefill: 5,321.7 tok/s<br>Decode: 142.5 tok/s | Prefill: 5,105.4 tok/s<br>Decode: 145.7 tok/s | Prefill: 4,916.8 tok/s<br>Decode: 145.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Writing speed
 
 ELI5: A pair is one prompt on one 0.8.5 start against the same prompt on one 0.8.4 start. Two starts a release give 20 pairs a test. The two spread columns show how far two starts of the same release differ, the yardstick for a change.

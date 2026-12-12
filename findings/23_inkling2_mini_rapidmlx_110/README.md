@@ -17,6 +17,30 @@ ELI5: Rapid-MLX 1.1.0 added Inkling 2 Mini to its catalog. Its catalog names the
 - **These are reasoning speeds.** The section "What the replies were" says why.
 - **No drafts.** Rapid-MLX's catalog marks this model with speculative decoding off, and its log says "spec decode OFF".
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Rapid-MLX 1.1.0 (greedy, code) | Rapid-MLX 1.1.0 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,311.1 tok/s<br>Decode: 39.8 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,362.6 tok/s<br>Decode: 39.6 tok/s | Prefill: 3,210.0 tok/s<br>Decode: 39.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Rapid-MLX 1.1.0 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,325.2 tok/s<br>Decode: 39.7 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,357.1 tok/s<br>Decode: 39.5 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for each start. One bar per start and prompt size.

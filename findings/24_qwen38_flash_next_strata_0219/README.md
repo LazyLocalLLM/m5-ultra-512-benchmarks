@@ -24,6 +24,53 @@ ELI5: Strata is an engine built to run Qwen3.8 Flash Next, a 125B model with 6B 
 - **Like for like, 1.7.** llama.cpp ran at its defaults with no drafts, one token a step, as Strata does with MTP off. The larger multiples include Strata's drafts.
 - **No `mlx-lm` multiple.** `mlx-lm` reads MLX weights, and this pack is GGUF. llama.cpp reads the same two files, so it is the reference here.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 Flash Next, IQ3_S**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | Strata 0.2.19, setup's config (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,268.6 tok/s<br>Decode: 158.3 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,887.5 tok/s<br>Decode: 152.7 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Strata 0.2.19, setup's config (greedy, code) | Strata 0.2.19, setup's config (non-greedy, mixed text) | Strata 0.2.19, MTP off by setup's own rule (greedy, code) | Strata 0.2.19, MTP off by setup's own rule (non-greedy, mixed text) | Strata 0.2.19, setup's config with --spec 4 (greedy, code) | Strata 0.2.19, setup's config with --spec 5 (greedy, code) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,371.5 tok/s<br>Decode: 179.3 tok/s | not run | Prefill: 2,380.3 tok/s<br>Decode: 101.5 tok/s | not run | Prefill: 2,223.1 tok/s<br>Decode: 180.3 tok/s | Prefill: 2,224.6 tok/s<br>Decode: 187.7 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,950.8 tok/s<br>Decode: 167.8 tok/s | Prefill: 2,776.0 tok/s<br>Decode: 136.5 tok/s | Prefill: 3,112.1 tok/s<br>Decode: 99.1 tok/s | Prefill: 3,030.1 tok/s<br>Decode: 96.4 tok/s | Prefill: 2,838.3 tok/s<br>Decode: 168.8 tok/s | Prefill: 2,848.2 tok/s<br>Decode: 172.3 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | Strata 0.2.19, setup's config (greedy, code) | Strata 0.2.19, MTP off by setup's own rule (greedy, code) | Strata 0.2.19, setup's config with --spec 4 (greedy, code) | Strata 0.2.19, setup's config with --spec 5 (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,190.4 tok/s<br>Decode: 180.4 tok/s<br>n = 10 | Prefill: 2,504.6 tok/s<br>Decode: 100.6 tok/s<br>n = 5 | Prefill: 2,354.9 tok/s<br>Decode: 193.6 tok/s<br>n = 5 | Prefill: 2,388.6 tok/s<br>Decode: 200.3 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 2,896.6 tok/s<br>Decode: 171.1 tok/s<br>n = 10 | Prefill: 3,221.4 tok/s<br>Decode: 99.2 tok/s<br>n = 5 | Prefill: 2,959.0 tok/s<br>Decode: 188.5 tok/s<br>n = 5 | Prefill: 2,964.8 tok/s<br>Decode: 185.0 tok/s<br>n = 5 |
+
+**Qwen3.8 Flash Next, IQ3_S**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | llama.cpp b12359 (greedy, code) | llama.cpp b12359 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,342.3 tok/s<br>Decode: 57.9 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,401.8 tok/s<br>Decode: 57.8 tok/s | Prefill: 1,369.6 tok/s<br>Decode: 55.7 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | llama.cpp b12359 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,389.4 tok/s<br>Decode: 58.2 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,409.0 tok/s<br>Decode: 57.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for each setting, at a 1K and a 4K prompt. Every bar reads the same two files.

@@ -6,6 +6,38 @@ ELI5: Magnitude is an inference engine with its own model packs. Release 0.3.24 
 
 **Qwen4-35B-A3B NVFP4 wrote 81.9 tok/s with its own sampler on mixed text at a 4K prompt, and 162.2 tok/s on greedy code at a 1K prompt with 2,048-token replies. It read a 64K prompt in 28.12 s. Magnitude cli 0.3.24, its inference program started directly, not through `magnitude serve`. Mac Studio M5 Ultra 512 GB, max fans, thinking off, 5 timed runs a cell, 10 Dec 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen4 35B-A3B, NVFP4 GGUF**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | Magnitude 0.3.24, thinking switched off (non-greedy, mixed text) |
+|---|---|
+| **16K** (`16,384`) `n = 10` | Prefill: 4,160.6 tok/s<br>Decode: 80.6 tok/s |
+| **32K** (`32,768`) `n = 10` | Prefill: 3,248.4 tok/s<br>Decode: 78.9 tok/s |
+| **64K** (`65,536`) `n = 10` | Prefill: 2,468.2 tok/s<br>Decode: 76.3 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt | Magnitude 0.3.24, thinking switched off (greedy, code) | Magnitude 0.3.24, thinking switched off (non-greedy, code) | Magnitude 0.3.24, thinking switched off (non-greedy, mixed text) | Magnitude 0.3.24, thinking on (non-greedy, code) | Magnitude 0.3.24, thinking on (non-greedy, mixed text) |
+|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 4,174.8 tok/s<br>Decode: 144.8 tok/s | not run | not run | not run | not run |
+| **4K** (`4,096`) | Prefill: 4,782.5 tok/s<br>Decode: 130.1 tok/s<br>n = 10 | Prefill: 5,115.8 tok/s<br>Decode: 111.4 tok/s<br>n = 10 | Prefill: 4,590.7 tok/s<br>Decode: 81.9 tok/s<br>n = 10 | Prefill: 4,783.0 tok/s<br>Decode: 81.1 tok/s<br>n = 5 | Prefill: 4,655.1 tok/s<br>Decode: 80.8 tok/s<br>n = 5 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Magnitude 0.3.24, thinking switched off (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 4,475.4 tok/s<br>Decode: 162.2 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 5,134.5 tok/s<br>Decode: 135.8 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Read this first, the launch path is mine
 
 ELI5: I run every engine in a box with no internet. Magnitude's normal start command does not run in that box. The program underneath it does, so I started that one myself.

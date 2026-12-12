@@ -21,6 +21,29 @@ ELI5: Hy4 is Tencent's largest open model, 770B weights with 49B used for each t
 - **Memory.** The server held 324.1 to 343.0 GiB at the end of each start.
 - **`mlx-lm` multiple.** None. `mlx-lm` 0.32.2 has no model file for Hy4's `hy_v4_vl` type, and the build's card says its oQh format is made for oMLX.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Hy4, oQ4h**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.4, default depth (non-greedy, code) | oMLX 0.8.4, default depth (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 643.7 tok/s<br>Decode: 20.7 tok/s | Prefill: 653.8 tok/s<br>Decode: 18.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | oMLX 0.8.4, default depth (greedy, code) | oMLX 0.8.4, drafts off (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) | Prefill: 409.4 tok/s<br>Decode: 24.9 tok/s<br>n = 10 | Prefill: 398.5 tok/s<br>Decode: 13.2 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 650.7 tok/s<br>Decode: 22.7 tok/s<br>n = 10 | Prefill: 659.1 tok/s<br>Decode: 12.7 tok/s<br>n = 5 |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Start by start
 
 ELI5: Two starts with drafts on, then one with drafts off. Each start is a new server.

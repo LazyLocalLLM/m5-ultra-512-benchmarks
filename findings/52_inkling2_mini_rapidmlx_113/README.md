@@ -20,6 +20,29 @@ ELI5: Rapid-MLX 1.1.3 came out on 30 Nov 2026 at 07:29 SGT. Its notes say Inklin
 - **Reply lengths match.** The middle reply had 1,021 thinking and 1,027 answer tokens on both releases at 2,048 tokens, and 254 and 258 at 512. So the ratio compares like with like.
 - **No `mlx-lm` multiple.** `mlx-lm` 0.32.2 has no Inkling 2 model, as finding 21 notes.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Rapid-MLX 1.1.3, thinking off (non-greedy, code) | Rapid-MLX 1.1.3, thinking off (non-greedy, mixed text) | Rapid-MLX 1.1.3, thinking on (non-greedy, mixed text) | Rapid-MLX 1.1.1, thinking off (non-greedy, code) | Rapid-MLX 1.1.1, thinking off (non-greedy, mixed text) | Rapid-MLX 1.1.1, thinking on (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 3,424.4 tok/s<br>Decode: 76.6 tok/s | Prefill: 3,347.8 tok/s<br>Decode: 76.3 tok/s | Prefill: 3,345.8 tok/s<br>Decode: 77.8 tok/s | Prefill: 3,311.2 tok/s<br>Decode: 51.3 tok/s | Prefill: 3,283.1 tok/s<br>Decode: 52.8 tok/s | Prefill: 3,264.5 tok/s<br>Decode: 52.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Rapid-MLX 1.1.3, thinking off (greedy, code) | Rapid-MLX 1.1.1, thinking off (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,604.3 tok/s<br>Decode: 76.5 tok/s | Prefill: 2,402.1 tok/s<br>Decode: 51.2 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,438.7 tok/s<br>Decode: 75.0 tok/s | Prefill: 3,343.0 tok/s<br>Decode: 51.1 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Both releases with thinking off. Each bar is the middle of the 10 runs of a release's two starts.

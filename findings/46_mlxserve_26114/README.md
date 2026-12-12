@@ -6,6 +6,45 @@ ELI5: mlx-serve 26.11.4 came out on 27 Nov 2026 at 08:44 SGT. Its notes say Inkl
 
 **mlx-serve 26.11.4 wrote Inkling 2 Mini 8-bit at 200.9 tok/s against the pre-release's 151.6, on greedy code at a 1K prompt with 2,048-token replies. It was faster on 20 of 20 same-prompt pairs, middle ratio 1.32. With drafts on, all 80 pairs were faster, middle ratios 1.18 to 1.40. With drafts off, all 80 pairs were faster, middle ratios 1.05 to 1.07. DeepSeek V4.1 Flash 1017 wrote 101.6 tok/s against 26.11.3's 90.8 on the same test, and was faster on 165 of 180 pairs across nine tests on two setups, middle ratios 1.07 to 1.15. DeepSeek's greedy text changed. 65 of 250 short greedy answers match across the two releases. Mac Studio M5 Ultra 512 GB, one user, 28 Nov 2026 SGT.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**DeepSeek V4.1 Flash 1017, Lossless**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.4, defaults with --no-decode-attn-quant (greedy, code) | mlx-serve 26.11.4, defaults with --no-decode-attn-quant (non-greedy, code) | mlx-serve 26.11.4, defaults with --no-decode-attn-quant (non-greedy, mixed text) | mlx-serve 26.11.4, defaults (non-greedy, mixed text) | mlx-serve 26.11.3, no-decode-attn-quant (greedy, code) | mlx-serve 26.11.3, no-decode-attn-quant (non-greedy, code) | mlx-serve 26.11.3, no-decode-attn-quant (non-greedy, mixed text) | mlx-serve 26.11.3, other flags at defaults (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,822.3 tok/s<br>Decode: 101.2 tok/s | not run | not run | not run | Prefill: 1,940.7 tok/s<br>Decode: 87.1 tok/s | not run | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,265.3 tok/s<br>Decode: 99.1 tok/s | Prefill: 2,738.4 tok/s<br>Decode: 79.1 tok/s | Prefill: 3,255.1 tok/s<br>Decode: 69.0 tok/s | Prefill: 3,316.8 tok/s<br>Decode: 64.1 tok/s | Prefill: 3,242.9 tok/s<br>Decode: 87.3 tok/s | Prefill: 2,635.2 tok/s<br>Decode: 76.0 tok/s | Prefill: 3,332.6 tok/s<br>Decode: 61.8 tok/s | Prefill: 3,335.2 tok/s<br>Decode: 58.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.4, defaults with --no-decode-attn-quant (greedy, code) | mlx-serve 26.11.4, defaults (greedy, code) | mlx-serve 26.11.3, no-decode-attn-quant (greedy, code) | mlx-serve 26.11.3, other flags at defaults (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,801.4 tok/s<br>Decode: 101.6 tok/s | Prefill: 1,710.0 tok/s<br>Decode: 99.1 tok/s | Prefill: 1,834.6 tok/s<br>Decode: 90.8 tok/s | Prefill: 1,926.7 tok/s<br>Decode: 92.8 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 2,760.4 tok/s<br>Decode: 97.1 tok/s | Prefill: 2,805.7 tok/s<br>Decode: 99.4 tok/s | Prefill: 2,677.9 tok/s<br>Decode: 91.7 tok/s | Prefill: 2,819.6 tok/s<br>Decode: 90.0 tok/s |
+
+**Inkling 2 Mini, 8-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.4, drafts on as the engine picks them (non-greedy, code) | mlx-serve 26.11.4, drafts on as the engine picks them (non-greedy, mixed text) | mlx-serve 26.11.4, drafts off (non-greedy, code) | mlx-serve 26.11.4, drafts off (non-greedy, mixed text) | mlx-serve 26.11.4-pre-release.1, defaults (non-greedy, code) | mlx-serve 26.11.4-pre-release.1, defaults (non-greedy, mixed text) | mlx-serve 26.11.4-pre-release.1, drafts off (non-greedy, code) | mlx-serve 26.11.4-pre-release.1, drafts off (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 6,565.5 tok/s<br>Decode: 148.6 tok/s | Prefill: 6,334.0 tok/s<br>Decode: 122.7 tok/s | Prefill: 6,339.9 tok/s<br>Decode: 109.0 tok/s | Prefill: 6,330.9 tok/s<br>Decode: 109.5 tok/s | Prefill: 4,925.3 tok/s<br>Decode: 105.8 tok/s | Prefill: 4,916.3 tok/s<br>Decode: 102.8 tok/s | Prefill: 4,877.5 tok/s<br>Decode: 103.2 tok/s | Prefill: 4,874.0 tok/s<br>Decode: 103.7 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.4, drafts on as the engine picks them (greedy, code) | mlx-serve 26.11.4, drafts off (greedy, code) | mlx-serve 26.11.4-pre-release.1, defaults (greedy, code) | mlx-serve 26.11.4-pre-release.1, drafts off (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 4,464.6 tok/s<br>Decode: 200.9 tok/s | Prefill: 4,168.7 tok/s<br>Decode: 112.5 tok/s | Prefill: 3,385.5 tok/s<br>Decode: 151.6 tok/s | Prefill: 3,370.0 tok/s<br>Decode: 105.5 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 6,566.5 tok/s<br>Decode: 171.2 tok/s | Prefill: 6,390.1 tok/s<br>Decode: 109.4 tok/s | Prefill: 4,926.1 tok/s<br>Decode: 124.4 tok/s | Prefill: 4,908.1 tok/s<br>Decode: 103.9 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Two tests a model. Each bar is the middle of the 10 runs of a release's two starts, drafts on.

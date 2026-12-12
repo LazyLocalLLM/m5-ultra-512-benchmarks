@@ -6,6 +6,78 @@ ELI5: TensorFold 1.3.8 came out on 2 Dec 2026. I ran it against the 1.3.7 progra
 
 **TensorFold 1.3.8 showed no speed change I can call against 1.3.7 on Qwen3.8 27B 4-bit, Qwen3.8 Flash Next 4-bit, Qwen3.8 Flash Next TFQ3 and GLM-5.3 Flash 4-bit. Middle pair ratios sat between 0.94 and 1.07 over 24 tests. The 0.94 was one Qwen3.8 27B test. I ran that test again with six fresh starts, and it read 0.97 with 37 of 90 pairs faster. 1,000 of 1,000 short greedy answers match 1.3.7. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 3 and 4 Dec 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 27B, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.8 (non-greedy, code) | TensorFold 1.3.8 (non-greedy, mixed text) | TensorFold 1.3.7 (greedy, code) | TensorFold 1.3.7 (non-greedy, code) | TensorFold 1.3.7 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,796.8 tok/s<br>Decode: 248.1 tok/s | not run | not run | Prefill: 1,800.6 tok/s<br>Decode: 266.3 tok/s | not run | not run |
+| **4K** (`4,096`) | Prefill: 1,887.9 tok/s<br>Decode: 231.1 tok/s<br>n = 10 | Prefill: 1,881.4 tok/s<br>Decode: 200.4 tok/s<br>n = 10 | Prefill: 1,875.0 tok/s<br>Decode: 145.1 tok/s<br>n = 60 | Prefill: 1,865.3 tok/s<br>Decode: 235.9 tok/s<br>n = 10 | Prefill: 1,864.8 tok/s<br>Decode: 204.9 tok/s<br>n = 10 | Prefill: 1,858.1 tok/s<br>Decode: 146.1 tok/s<br>n = 60 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.7 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,795.5 tok/s<br>Decode: 330.6 tok/s | Prefill: 1,799.5 tok/s<br>Decode: 317.6 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,885.4 tok/s<br>Decode: 230.7 tok/s | Prefill: 1,864.4 tok/s<br>Decode: 241.7 tok/s |
+
+**GLM-5.3 Flash, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.8 (non-greedy, code) | TensorFold 1.3.8 (non-greedy, mixed text) | TensorFold 1.3.7 (greedy, code) | TensorFold 1.3.7 (non-greedy, code) | TensorFold 1.3.7 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,149.5 tok/s<br>Decode: 98.1 tok/s | not run | not run | Prefill: 1,154.4 tok/s<br>Decode: 101.7 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,145.3 tok/s<br>Decode: 100.7 tok/s | Prefill: 1,145.2 tok/s<br>Decode: 90.4 tok/s | Prefill: 1,142.1 tok/s<br>Decode: 81.7 tok/s | Prefill: 1,152.1 tok/s<br>Decode: 97.7 tok/s | Prefill: 1,148.3 tok/s<br>Decode: 93.5 tok/s | Prefill: 1,148.8 tok/s<br>Decode: 81.5 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.7 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,147.2 tok/s<br>Decode: 102.5 tok/s | Prefill: 1,147.5 tok/s<br>Decode: 102.7 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,145.4 tok/s<br>Decode: 101.0 tok/s | Prefill: 1,150.1 tok/s<br>Decode: 103.6 tok/s |
+
+**Qwen3.8 Flash Next, TFQ3**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.8 (non-greedy, code) | TensorFold 1.3.8 (non-greedy, mixed text) | TensorFold 1.3.7 (greedy, code) | TensorFold 1.3.7 (non-greedy, code) | TensorFold 1.3.7 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,077.1 tok/s<br>Decode: 168.8 tok/s | not run | not run | Prefill: 2,100.2 tok/s<br>Decode: 163.5 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,458.0 tok/s<br>Decode: 162.5 tok/s | Prefill: 3,479.9 tok/s<br>Decode: 165.9 tok/s | Prefill: 3,396.0 tok/s<br>Decode: 118.3 tok/s | Prefill: 3,469.2 tok/s<br>Decode: 160.6 tok/s | Prefill: 3,488.3 tok/s<br>Decode: 155.6 tok/s | Prefill: 3,412.8 tok/s<br>Decode: 118.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.7 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,194.3 tok/s<br>Decode: 179.1 tok/s | Prefill: 1,195.0 tok/s<br>Decode: 175.3 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 2,748.4 tok/s<br>Decode: 163.5 tok/s | Prefill: 2,780.9 tok/s<br>Decode: 165.4 tok/s |
+
+**Qwen3.8 Flash Next, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.8 (non-greedy, code) | TensorFold 1.3.8 (non-greedy, mixed text) | TensorFold 1.3.7 (greedy, code) | TensorFold 1.3.7 (non-greedy, code) | TensorFold 1.3.7 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,117.6 tok/s<br>Decode: 211.8 tok/s | not run | not run | Prefill: 2,122.9 tok/s<br>Decode: 189.2 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,691.9 tok/s<br>Decode: 211.0 tok/s | Prefill: 3,716.3 tok/s<br>Decode: 205.1 tok/s | Prefill: 3,600.7 tok/s<br>Decode: 154.0 tok/s | Prefill: 3,690.9 tok/s<br>Decode: 211.5 tok/s | Prefill: 3,717.4 tok/s<br>Decode: 178.7 tok/s | Prefill: 3,604.0 tok/s<br>Decode: 155.6 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.7 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,228.9 tok/s<br>Decode: 216.7 tok/s | Prefill: 1,234.0 tok/s<br>Decode: 217.8 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 2,922.5 tok/s<br>Decode: 221.9 tok/s | Prefill: 2,948.7 tok/s<br>Decode: 202.6 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Each build, both releases
 
 ELI5: A pair is one prompt on one 1.3.8 start against the same prompt on one 1.3.7 start. Two starts a release give 20 pairs a test. The two spread columns show how far two starts of the same release differ, the yardstick for a change.

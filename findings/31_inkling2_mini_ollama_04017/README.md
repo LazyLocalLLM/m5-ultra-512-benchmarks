@@ -22,6 +22,30 @@ ELI5: Ollama 0.40.17 added Inkling 2 Mini on Apple chips. Its library model is T
 - **Ollama's library model always carries the drafter.** No drafter is an import without it, made here only to measure the drafter.
 - **No `mlx-lm` multiple.** `mlx-lm` 0.32.2 has no Inkling 2 model. The line with no drafter is the baseline.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, maker's release**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Ollama 0.40.17, thinking Ollama's default (greedy, code) | Ollama 0.40.17, thinking Ollama's default (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,856.9 tok/s<br>Decode: 80.7 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,131.1 tok/s<br>Decode: 64.8 tok/s | Prefill: 2,116.4 tok/s<br>Decode: 61.7 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | Ollama 0.40.17, MTP drafter on, thinking off (greedy, code) | Ollama 0.40.17, no drafter (greedy, code) | Ollama 0.40.17, thinking Ollama's default (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 96.7 tok/s<br>Decode: 215.4 tok/s | Prefill: 38.3 tok/s<br>Decode: 96.7 tok/s | Prefill: 1,891.7 tok/s<br>Decode: 76.6 tok/s |
+| **4K** (`4,096`) | Prefill: 256.3 tok/s<br>Decode: 760.8 tok/s<br>n = 2 | Prefill: 183.3 tok/s<br>Decode: 62.8 tok/s<br>n = 1 | Prefill: 2,127.8 tok/s<br>Decode: 82.3 tok/s<br>n = 5 |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Ollama's default thinking, one more start
 
 ELI5: Added on 23 Nov 2026 at 16:25 SGT. With no thinking field Ollama asks for effort 0.9 and sends the thinking back in its own field. Then the harness can see every token, which checks the clock this page uses, and shows what a user with Ollama's default gets.

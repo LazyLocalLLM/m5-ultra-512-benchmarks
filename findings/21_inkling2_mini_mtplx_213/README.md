@@ -24,6 +24,62 @@ ELI5: MTPLX added Inkling 2 Mini on 22 Nov 2026 in three packs made for it. Bare
 - **These are reasoning speeds.** A benchmark that counts only answer tokens will show other numbers.
 - **Each pack is different weights.** A gap between packs is the weights and the engine together.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, Bare Speed**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.1, draft head on (greedy, code) | MTPLX 2.13.1, draft head on (non-greedy, mixed text) | MTPLX 2.13.1, draft head off (greedy, code) | MTPLX 2.13.1, draft head off (non-greedy, mixed text) | MTPLX 2.13.0 (greedy, code) | MTPLX 2.13.0 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,971.6 tok/s<br>Decode: 153.9 tok/s | not run | Prefill: 2,841.7 tok/s<br>Decode: 91.0 tok/s | not run | Prefill: 2,995.7 tok/s<br>Decode: 148.1 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,683.0 tok/s<br>Decode: 127.0 tok/s | Prefill: 4,591.2 tok/s<br>Decode: 130.0 tok/s | Prefill: 4,672.0 tok/s<br>Decode: 89.4 tok/s | Prefill: 4,564.8 tok/s<br>Decode: 78.5 tok/s | Prefill: 4,746.3 tok/s<br>Decode: 129.2 tok/s | Prefill: 4,544.9 tok/s<br>Decode: 120.2 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | MTPLX 2.13.1, draft head on (greedy, code) | MTPLX 2.13.1, draft head off (greedy, code) | MTPLX 2.13.0 (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,948.3 tok/s<br>Decode: 160.2 tok/s<br>n = 10 | Prefill: 2,846.9 tok/s<br>Decode: 90.1 tok/s<br>n = 5 | Prefill: 2,994.5 tok/s<br>Decode: 152.0 tok/s<br>n = 10 |
+| **4K** (`4,096`) | Prefill: 4,722.7 tok/s<br>Decode: 149.6 tok/s<br>n = 10 | Prefill: 4,630.4 tok/s<br>Decode: 88.4 tok/s<br>n = 5 | Prefill: 4,799.5 tok/s<br>Decode: 143.2 tok/s<br>n = 10 |
+
+**Inkling 2 Mini, Optimized Speed**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.1, draft head on (greedy, code) | MTPLX 2.13.1, draft head on (non-greedy, mixed text) | MTPLX 2.13.1, draft head off (greedy, code) | MTPLX 2.13.1, draft head off (non-greedy, mixed text) | MTPLX 2.13.0 (greedy, code) | MTPLX 2.13.0 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,936.3 tok/s<br>Decode: 127.5 tok/s | not run | Prefill: 2,894.4 tok/s<br>Decode: 83.1 tok/s | not run | Prefill: 2,961.6 tok/s<br>Decode: 138.9 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,731.5 tok/s<br>Decode: 128.9 tok/s | Prefill: 4,554.6 tok/s<br>Decode: 115.1 tok/s | Prefill: 4,657.1 tok/s<br>Decode: 82.4 tok/s | Prefill: 4,587.0 tok/s<br>Decode: 69.4 tok/s | Prefill: 4,799.2 tok/s<br>Decode: 116.2 tok/s | Prefill: 4,601.2 tok/s<br>Decode: 112.5 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.1, draft head on (greedy, code) | MTPLX 2.13.1, draft head off (greedy, code) | MTPLX 2.13.0 (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,922.2 tok/s<br>Decode: 143.4 tok/s | Prefill: 2,812.2 tok/s<br>Decode: 82.4 tok/s | Prefill: 2,950.4 tok/s<br>Decode: 147.2 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,673.4 tok/s<br>Decode: 148.0 tok/s | Prefill: 4,602.4 tok/s<br>Decode: 81.5 tok/s | Prefill: 4,734.0 tok/s<br>Decode: 159.0 tok/s |
+
+**Inkling 2 Mini, Optimized Quality**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.1, draft head on (greedy, code) | MTPLX 2.13.1, draft head on (non-greedy, mixed text) | MTPLX 2.13.1, draft head off (greedy, code) | MTPLX 2.13.1, draft head off (non-greedy, mixed text) | MTPLX 2.13.0 (greedy, code) | MTPLX 2.13.0 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,708.7 tok/s<br>Decode: 117.9 tok/s | not run | Prefill: 2,608.0 tok/s<br>Decode: 70.2 tok/s | not run | Prefill: 2,753.4 tok/s<br>Decode: 126.3 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,529.7 tok/s<br>Decode: 110.5 tok/s | Prefill: 4,573.2 tok/s<br>Decode: 106.7 tok/s | Prefill: 4,564.6 tok/s<br>Decode: 69.4 tok/s | Prefill: 4,590.4 tok/s<br>Decode: 62.7 tok/s | Prefill: 4,695.6 tok/s<br>Decode: 115.9 tok/s | Prefill: 4,640.9 tok/s<br>Decode: 104.1 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.1, draft head on (greedy, code) | MTPLX 2.13.1, draft head off (greedy, code) | MTPLX 2.13.0 (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,839.9 tok/s<br>Decode: 136.5 tok/s | Prefill: 2,555.4 tok/s<br>Decode: 69.6 tok/s | Prefill: 3,015.5 tok/s<br>Decode: 131.7 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,640.3 tok/s<br>Decode: 127.9 tok/s | Prefill: 4,570.2 tok/s<br>Decode: 68.9 tok/s | Prefill: 4,796.7 tok/s<br>Decode: 129.7 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for each pack, with the draft head off and on. 1K prompt.

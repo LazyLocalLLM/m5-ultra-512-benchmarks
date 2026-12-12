@@ -23,6 +23,37 @@ ELI5: [Finding 17](../17_dsv41_tensorfold_main_1093b795) timed a change to Tenso
 - **The arithmetic.** 108.0 / 75.2 = 1.44. 74.5 / 45.7 = 1.63. 74.5 / 53.9 = 1.38. 186.9 / 159.1 = 1.17. 138.1 / 110.0 = 1.26.
 - **No `mlx-lm` baseline.** `mlx-lm` is not a baseline for this model here, as [finding 4](../04_dsv41_tensorfold_130) notes. TensorFold 1.3.0 is the reference.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**DeepSeek V4.1 Flash 1017, maker's files**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.3 (greedy, code) | TensorFold 1.3.0 (greedy, code) |
+|---|---|---|
+| **126K** (`126,000`) `n = 3` | Prefill: 1,458.4 tok/s<br>Decode: 68.7 tok/s | Prefill: 1,440.9 tok/s<br>Decode: 49.1 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.3 (greedy, code) | TensorFold 1.3.3 (non-greedy, mixed text) | TensorFold 1.3.0 (greedy, code) | TensorFold 1.3.0 (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 744.2 tok/s<br>Decode: 100.3 tok/s | not run | Prefill: 732.6 tok/s<br>Decode: 70.7 tok/s | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,119.2 tok/s<br>Decode: 92.0 tok/s | Prefill: 1,138.5 tok/s<br>Decode: 72.9 tok/s | Prefill: 1,036.2 tok/s<br>Decode: 70.5 tok/s | Prefill: 1,020.3 tok/s<br>Decode: 45.8 tok/s |
+| **32K** (`32,768`) `n = 10` | Prefill: 1,509.0 tok/s<br>Decode: 88.9 tok/s | not run | Prefill: 1,416.6 tok/s<br>Decode: 63.7 tok/s | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.3 (greedy, code) | TensorFold 1.3.0 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 743.1 tok/s<br>Decode: 101.5 tok/s | Prefill: 723.3 tok/s<br>Decode: 74.4 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,091.4 tok/s<br>Decode: 106.5 tok/s | Prefill: 1,054.9 tok/s<br>Decode: 75.6 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Four tests on both releases. Grey is 1.3.0 and blue is 1.3.3.

@@ -6,6 +6,62 @@ ELI5: TensorFold 1.4.2 came out on 10 Dec 2026. I ran it against the older Tenso
 
 **TensorFold 1.4.2 read a cold 4K prompt on GLM-5.3 Flash 4-bit at 2,034.0 tok/s against 1,159.4 on 1.3.8, 1.41 to 1.75 times as fast, faster in 80 of 80 pairs. Writing speed showed no change I can call on GLM-5.3 Flash, Qwen3.8 27B or Hy4-flash, middle pair ratios 0.94 to 1.04 over 18 tests. One Hy4-flash test read 0.94 while a disk copy of mine ran beside part of the run. 750 of 750 short greedy answers match the older release. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 10 and 12 Dec 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Hy4-flash, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.4.2 (non-greedy, code) | TensorFold 1.4.2 (non-greedy, mixed text) | TensorFold 1.3.5 (greedy, code) | TensorFold 1.3.5 (non-greedy, code) | TensorFold 1.3.5 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,385.3 tok/s<br>Decode: 60.0 tok/s | not run | not run | Prefill: 1,585.1 tok/s<br>Decode: 59.9 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,346.6 tok/s<br>Decode: 57.1 tok/s | Prefill: 1,391.5 tok/s<br>Decode: 47.7 tok/s | Prefill: 1,306.5 tok/s<br>Decode: 45.2 tok/s | Prefill: 1,396.8 tok/s<br>Decode: 60.1 tok/s | Prefill: 1,424.5 tok/s<br>Decode: 48.4 tok/s | Prefill: 1,348.2 tok/s<br>Decode: 46.3 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.3.5 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,446.8 tok/s<br>Decode: 66.1 tok/s | Prefill: 1,654.8 tok/s<br>Decode: 66.7 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,389.3 tok/s<br>Decode: 63.0 tok/s | Prefill: 1,424.4 tok/s<br>Decode: 62.4 tok/s |
+
+**GLM-5.3 Flash, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.4.2 (non-greedy, code) | TensorFold 1.4.2 (non-greedy, mixed text) | TensorFold 1.3.8 (greedy, code) | TensorFold 1.3.8 (non-greedy, code) | TensorFold 1.3.8 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,603.5 tok/s<br>Decode: 98.5 tok/s | not run | not run | Prefill: 1,156.0 tok/s<br>Decode: 105.5 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 2,035.3 tok/s<br>Decode: 98.2 tok/s | Prefill: 2,035.2 tok/s<br>Decode: 91.2 tok/s | Prefill: 2,034.0 tok/s<br>Decode: 86.6 tok/s | Prefill: 1,159.5 tok/s<br>Decode: 100.1 tok/s | Prefill: 1,164.3 tok/s<br>Decode: 94.3 tok/s | Prefill: 1,159.4 tok/s<br>Decode: 87.2 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.3.8 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,598.8 tok/s<br>Decode: 104.1 tok/s | Prefill: 1,154.9 tok/s<br>Decode: 103.2 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 2,034.6 tok/s<br>Decode: 105.9 tok/s | Prefill: 1,162.0 tok/s<br>Decode: 102.0 tok/s |
+
+**Qwen3.8 27B, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.4.2 (non-greedy, code) | TensorFold 1.4.2 (non-greedy, mixed text) | TensorFold 1.4.1 (greedy, code) | TensorFold 1.4.1 (non-greedy, code) | TensorFold 1.4.1 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,780.6 tok/s<br>Decode: 268.4 tok/s | not run | not run | Prefill: 1,766.1 tok/s<br>Decode: 251.2 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,877.5 tok/s<br>Decode: 210.7 tok/s | Prefill: 1,859.1 tok/s<br>Decode: 215.2 tok/s | Prefill: 1,867.9 tok/s<br>Decode: 141.6 tok/s | Prefill: 1,858.8 tok/s<br>Decode: 236.8 tok/s | Prefill: 1,856.9 tok/s<br>Decode: 221.2 tok/s | Prefill: 1,853.8 tok/s<br>Decode: 145.2 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.4.1 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,778.3 tok/s<br>Decode: 323.3 tok/s | Prefill: 1,766.0 tok/s<br>Decode: 326.7 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,869.0 tok/s<br>Decode: 254.6 tok/s | Prefill: 1,857.1 tok/s<br>Decode: 282.6 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Each build, both releases
 
 ELI5: A pair is one prompt on one 1.4.2 start against the same prompt on one start of the older release. Two starts a release give 20 pairs a test. The two spread columns show how far two starts of the same release differ, the yardstick for a change.

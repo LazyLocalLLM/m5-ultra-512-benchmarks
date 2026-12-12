@@ -17,6 +17,62 @@ ELI5: TensorFold 1.3.2 came out on 21 Nov 2026 at 03:27 SGT. My lines for these 
 - **The 1.3.0 columns** are the defaults starts of [finding 7](../07_qwen38_tensorfold_130), run on 20 and 21 Nov 2026. Their rows are in that folder.
 - **Two starts on 1.3.2.** The second starts were added on 21 Nov 2026 at 12:53 SGT and are in their own section below. Finding 7 has five starts of the 27B on 1.3.0, one at defaults and four with a draft switch, and their max cell went from 320.9 to 331.3. The first 1.3.2 start wrote 315.1, below all five. The second wrote 328.9, inside them.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 27B, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) | TensorFold 1.3.2 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,799.7 tok/s<br>Decode: 244.3 tok/s | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,872.0 tok/s<br>Decode: 211.9 tok/s | Prefill: 1,863.3 tok/s<br>Decode: 159.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,804.4 tok/s<br>Decode: 327.4 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,867.7 tok/s<br>Decode: 257.1 tok/s |
+
+**Qwen3.8 Flash Next, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) | TensorFold 1.3.2 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,708.2 tok/s<br>Decode: 183.9 tok/s | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 4,050.2 tok/s<br>Decode: 181.8 tok/s | Prefill: 4,036.5 tok/s<br>Decode: 129.9 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,699.7 tok/s<br>Decode: 208.6 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 4,050.6 tok/s<br>Decode: 192.3 tok/s |
+
+**Qwen3.8 Flash Next, 6-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) | TensorFold 1.3.2 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,471.8 tok/s<br>Decode: 188.2 tok/s | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,846.0 tok/s<br>Decode: 180.8 tok/s | Prefill: 3,823.3 tok/s<br>Decode: 114.1 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,476.7 tok/s<br>Decode: 199.9 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,844.8 tok/s<br>Decode: 191.9 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for each build on 1.3.2. One bar per build and prompt size.

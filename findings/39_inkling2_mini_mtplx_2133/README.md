@@ -18,6 +18,39 @@ ELI5: MTPLX 2.13.3 came out on 24 Nov 2026 at 13:10 SGT. Its notes say code rewr
 - **Every reply here thinks first.** On the copy task it thought for 250 to 2,046 tokens before it copied. The split moved from run to run, even on one release, so part of a copy-task gap is what the model chose to write. The section below has a like-for-like check.
 - **No `mlx-lm` multiple.** `mlx-lm` 0.32.2 has no Inkling 2 model, as finding 21 notes.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, Bare Speed**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.3 (greedy, code) | MTPLX 2.13.3 (non-greedy, mixed text) | MTPLX 2.13.2 (greedy, code) | MTPLX 2.13.2 (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,980.8 tok/s<br>Decode: 145.6 tok/s | not run | Prefill: 2,899.2 tok/s<br>Decode: 145.1 tok/s | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 4,753.6 tok/s<br>Decode: 140.1 tok/s | Prefill: 4,608.1 tok/s<br>Decode: 127.4 tok/s | Prefill: 4,708.8 tok/s<br>Decode: 135.2 tok/s | Prefill: 4,599.4 tok/s<br>Decode: 124.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.3 (greedy, code) | MTPLX 2.13.2 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,948.1 tok/s<br>Decode: 154.7 tok/s | Prefill: 2,908.1 tok/s<br>Decode: 153.2 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 4,688.2 tok/s<br>Decode: 153.0 tok/s | Prefill: 4,707.8 tok/s<br>Decode: 147.7 tok/s |
+
+**Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.3 (greedy, code) | MTPLX 2.13.2 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,760.9 tok/s<br>Decode: 126.4 tok/s | Prefill: 2,774.9 tok/s<br>Decode: 124.4 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,653.0 tok/s<br>Decode: 113.7 tok/s | Prefill: 4,643.4 tok/s<br>Decode: 115.5 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Both releases on the Bare Speed pack. Each bar is the middle of the 10 runs of a release's two starts.

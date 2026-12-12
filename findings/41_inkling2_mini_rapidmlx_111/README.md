@@ -19,6 +19,30 @@ ELI5: Rapid-MLX 1.1.1 came out on 24 Nov 2026 at 06:41 SGT. Its notes say Inklin
 - **Every reply is reasoning text.** Inkling 2 Mini thought for the whole reply on both releases, with thinking off and on. The section below has the details.
 - **No `mlx-lm` multiple.** `mlx-lm` 0.32.2 has no Inkling 2 model, as finding 21 notes.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Rapid-MLX 1.1.1, thinking off (non-greedy, code) | Rapid-MLX 1.1.1, thinking off (non-greedy, mixed text) | Rapid-MLX 1.1.1, thinking on (greedy, code) | Rapid-MLX 1.1.0, thinking off (non-greedy, code) | Rapid-MLX 1.1.0, thinking off (non-greedy, mixed text) | Rapid-MLX 1.1.0, thinking on (greedy, code) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | not run | not run | Prefill: 2,497.5 tok/s<br>Decode: 53.9 tok/s | not run | not run | Prefill: 2,310.4 tok/s<br>Decode: 40.4 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,380.8 tok/s<br>Decode: 53.1 tok/s | Prefill: 3,319.5 tok/s<br>Decode: 53.6 tok/s | Prefill: 3,393.8 tok/s<br>Decode: 53.7 tok/s | Prefill: 3,334.2 tok/s<br>Decode: 39.8 tok/s | Prefill: 3,276.6 tok/s<br>Decode: 39.8 tok/s | Prefill: 3,341.5 tok/s<br>Decode: 40.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Rapid-MLX 1.1.1, thinking off (greedy, code) | Rapid-MLX 1.1.0, thinking off (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,503.5 tok/s<br>Decode: 52.0 tok/s | Prefill: 2,326.4 tok/s<br>Decode: 40.1 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,411.2 tok/s<br>Decode: 51.8 tok/s | Prefill: 3,356.2 tok/s<br>Decode: 39.7 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Both releases with thinking off. Each bar is the middle of the 10 runs of a release's two starts.

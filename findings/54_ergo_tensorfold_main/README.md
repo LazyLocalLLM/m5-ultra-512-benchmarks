@@ -6,6 +6,23 @@ ELI5: Ergo is a very large open model from Amazon. TensorFold packed it into 426
 
 **Ergo-TFQ-Balanced writes about 5.9 tok/s and reads a prompt at about 28 tok/s on TensorFold's `engines/mlx_tf`, main at `fabe4c2f`, not in a release yet. A 4K prompt waits 168.0 s for its first word. Mac Studio M5 Ultra 512 GB, max fans, one user, no draft model, thinking off, 5 timed runs a cell, 4 Dec 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Ergo, TFQ Balanced**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold mlx_tf (greedy, code) | TensorFold mlx_tf (non-greedy, code) | TensorFold mlx_tf (non-greedy, mixed text) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 26.1 tok/s<br>Decode: 6.1 tok/s | not run | not run |
+| **4K** (`4,096`) | Prefill: 28.4 tok/s<br>Decode: 6.0 tok/s<br>n = 5 | Prefill: 28.3 tok/s<br>Decode: 5.8 tok/s<br>n = 5 | Prefill: 26.2 tok/s<br>Decode: 5.8 tok/s<br>n = 10 |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## The speeds
 
 ELI5: Two fresh starts of the same server. Start a ran every test. Start b repeated two. Each figure is the middle of 5 timed runs, with the lowest and highest beside it.

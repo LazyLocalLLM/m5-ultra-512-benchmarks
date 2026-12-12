@@ -24,6 +24,37 @@ ELI5: TensorFold's author posted that DeepSeek V4.1 Flash now writes much faster
 - **The counting figures are at different prompt sizes**, 1K on main and 4K on 1.3.0, each build's faster one. At 1K alone it is 138.2 / 104.0 = 1.33.
 - **No `mlx-lm` baseline.** `mlx-lm` is not a baseline for this model here, as [finding 4](../04_dsv41_tensorfold_130) notes. TensorFold 1.3.0 is the reference.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**deepseek-ai/DeepSeek-V4.1-Flash-1017**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) | TensorFold 1.3.0 (greedy, code) |
+|---|---|---|
+| **126K** (`126,000`) `n = 3` | Prefill: 1,455.4 tok/s<br>Decode: 63.6 tok/s | Prefill: 1,431.6 tok/s<br>Decode: 52.0 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) | TensorFold 1.3.2 (non-greedy, mixed text) | TensorFold 1.3.0 (greedy, code) | TensorFold 1.3.0 (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 744.4 tok/s<br>Decode: 104.1 tok/s | not run | Prefill: 716.3 tok/s<br>Decode: 71.3 tok/s | not run |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,122.8 tok/s<br>Decode: 95.5 tok/s | Prefill: 1,139.6 tok/s<br>Decode: 72.4 tok/s | Prefill: 1,056.3 tok/s<br>Decode: 68.4 tok/s | Prefill: 1,019.9 tok/s<br>Decode: 45.5 tok/s |
+| **32K** (`32,768`) `n = 10` | Prefill: 1,508.4 tok/s<br>Decode: 88.6 tok/s | not run | Prefill: 1,378.3 tok/s<br>Decode: 58.9 tok/s | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2 (greedy, code) | TensorFold 1.3.0 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 744.0 tok/s<br>Decode: 102.1 tok/s | Prefill: 725.8 tok/s<br>Decode: 74.0 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,113.3 tok/s<br>Decode: 105.2 tok/s | Prefill: 1,042.2 tok/s<br>Decode: 73.5 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## What "not in a release yet" means
 
 ELI5: A project's main branch is where finished changes land. A release is a tagged copy of main that people install. This code is on main and in no tagged copy.
