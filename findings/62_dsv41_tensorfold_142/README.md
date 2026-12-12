@@ -10,14 +10,16 @@ ELI5: The summary page still showed DeepSeek V4.1 Flash on TensorFold 1.3.4, tim
 
 ELI5: A pair is one prompt on one 1.4.2 start against the same prompt on one 1.3.4 start. Two starts a release give 20 pairs a test. The two spread columns show how far two starts of the same release differ, the yardstick for a change.
 
-| Test | 1.4.2 | 1.3.4 | Faster pairs | Middle ratio | Equal-length pairs, middle | Spread within 1.4.2 | Spread within 1.3.4 |
-|---|---|---|---|---|---|---|---|
-| Sampler, mixed, 4K, 512 | 72.0 | 71.8 | 12 of 20 | 1.01 | - | 1.06 | 1.01 |
-| Sampler, new code, 4K, 512 | 94.5 | 87.7 | 11 of 20 | 1.05 | - | 0.92 | 0.95 |
-| Greedy code, 1K, 512 | 100.6 | 101.9 | 9 of 20 | 1.00 | - | 1.07 | 1.01 |
-| Greedy code, 4K, 512 | 102.0 | 94.9 | 15 of 20 | 1.04 | - | 1.03 | 0.97 |
-| Greedy code, 1K, 2,048 | 102.8 | 103.2 | 11 of 20 | 1.01 | 4 pairs, 0.95 | 1.00 | 0.98 |
-| Greedy code, 4K, 2,048 | 108.9 | 102.3 | 17 of 20 | 1.03 | 12 pairs, 1.02 | 0.99 | 1.01 |
+| Test | Decode, 1.4.2 | Decode, 1.3.4 | Decode, faster pairs | Decode, middle ratio | Equal-length pairs, middle | Spread within 1.4.2 | Spread within 1.3.4 | Prefill, 1.4.2 | Prefill, 1.3.4 | Prefill, middle pair ratio |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sampler, mixed, 4K, 512 | 72.0 | 71.8 | 12 of 20 | 1.01 | - | 1.06 | 1.01 | 1,169.6 | 1,172.2 | 1.00 |
+| Sampler, new code, 4K, 512 | 94.5 | 87.7 | 11 of 20 | 1.05 | - | 0.92 | 0.95 | 1,170.1 | 1,173.0 | 1.00 |
+| Greedy code, 1K, 512 | 100.6 | 101.9 | 9 of 20 | 1.00 | - | 1.07 | 1.01 | 745.3 | 744.3 | 1.00 |
+| Greedy code, 4K, 512 | 102.0 | 94.9 | 15 of 20 | 1.04 | - | 1.03 | 0.97 | 1,169.3 | 1,172.1 | 1.00 |
+| Greedy code, 1K, 2,048 | 102.8 | 103.2 | 11 of 20 | 1.01 | 4 pairs, 0.95 | 1.00 | 0.98 | 746.6 | 744.6 | 1.00 |
+| Greedy code, 4K, 2,048 | 108.9 | 102.3 | 17 of 20 | 1.03 | 12 pairs, 1.02 | 0.99 | 1.01 | 1,171.6 | 1,173.6 | 1.00 |
+
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 
 Reading the prompt, tok/s, the same requests.
 

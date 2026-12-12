@@ -10,15 +10,16 @@ ELI5: oQ4e is a GLM-5.3 Flash pack made for oMLX. TensorFold can run it too. The
 
 ELI5: Each setup was started twice, in the order MTP, DFlash2, DFlash2, MTP. Every start ran the same six tests. A pair is one prompt body on one DFlash2 start against the same prompt body on one MTP start, so each test has 20 pairs.
 
-| Test | DFlash2 draft model | The pack's MTP drafts | Pairs where DFlash2 was faster | Middle pair ratio |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 67.1 | 66.9 | 11 of 20 | 1.00 |
-| Own sampler, new code, 4K prompt, 512-token replies | 69.2 | 72.3 | 7 of 20 | 0.97 |
-| Greedy code, 1K prompt, 512-token replies | 85.5 | 78.9 | 17 of 20 | 1.08 |
-| Greedy code, 4K prompt, 512-token replies | 79.7 | 77.4 | 13 of 20 | 1.05 |
-| Greedy code, 1K prompt, replies up to 2,048 tokens | 80.8 | 82.8 | 10 of 20 | 1.00 |
-| Greedy code, 4K prompt, replies up to 2,048 tokens | 86.4 | 81.0 | 16 of 20 | 1.07 |
+| Test | Decode, DFlash2 draft model | Decode, The pack's MTP drafts | Pairs where DFlash2 was faster | Decode, middle pair ratio | Prefill, DFlash2 draft model | Prefill, The pack's MTP drafts | Prefill, middle pair ratio |
+|---|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 67.1 | 66.9 | 11 of 20 | 1.00 | 1,970.1 | 1,974.3 | 1.00 |
+| Own sampler, new code, 4K prompt, 512-token replies | 69.2 | 72.3 | 7 of 20 | 0.97 | 1,973.9 | 1,973.7 | 1.00 |
+| Greedy code, 1K prompt, 512-token replies | 85.5 | 78.9 | 17 of 20 | 1.08 | 1,551.3 | 1,553.5 | 1.00 |
+| Greedy code, 4K prompt, 512-token replies | 79.7 | 77.4 | 13 of 20 | 1.05 | 1,975.3 | 1,975.7 | 1.00 |
+| Greedy code, 1K prompt, replies up to 2,048 tokens | 80.8 | 82.8 | 10 of 20 | 1.00 | 1,549.2 | 1,546.9 | 1.00 |
+| Greedy code, 4K prompt, replies up to 2,048 tokens | 86.4 | 81.0 | 16 of 20 | 1.07 | 1,974.3 | 1,975.2 | 1.00 |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s, writing speed by my client's clock, the middle of 10 timed runs over two starts.
 - **DFlash2 helps greedy code a little and not the sampler tests.** Three of the four greedy tests read 1.05 to 1.08. The two sampler tests read 1.00 and 0.97.
 - **Two starts of one setup differ by nearly as much.** The second DFlash2 start read 0.91 to 1.06 times the first over the six tests. The two MTP starts read 0.96 to 1.05. So I do not call a clear winner.

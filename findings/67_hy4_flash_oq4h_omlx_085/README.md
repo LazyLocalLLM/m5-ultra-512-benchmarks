@@ -10,15 +10,16 @@ ELI5: oQ4h is the oMLX author's own pack of Hy4-flash. The summary page still sh
 
 ELI5: Each release was started twice, in the order 0.8.5, 0.8.3, 0.8.3, 0.8.5. Every start ran the same six tests. A pair is one prompt body on one 0.8.5 start against the same prompt body on one 0.8.3 start, so each test has 20 pairs.
 
-| Test | 0.8.5 | 0.8.3 | Pairs where 0.8.5 was faster | Middle pair ratio |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 56.7 | 52.5 | 17 of 20 | 1.08 |
-| Own sampler, new code, 4K prompt, 512-token replies | 74.2 | 65.0 | 20 of 20 | 1.12 |
-| Greedy code, 1K prompt, 512-token replies | 72.1 | 67.9 | 16 of 20 | 1.08 |
-| Greedy code, 4K prompt, 512-token replies | 75.4 | 69.2 | 18 of 20 | 1.12 |
-| Greedy code, 1K prompt, replies up to 2,048 tokens | 82.9 | 74.7 | 20 of 20 | 1.10 |
-| Greedy code, 4K prompt, replies up to 2,048 tokens | 85.6 | 73.6 | 20 of 20 | 1.14 |
+| Test | Decode, 0.8.5 | Decode, 0.8.3 | Pairs where 0.8.5 was faster | Decode, middle pair ratio | Prefill, 0.8.5 | Prefill, 0.8.3 | Prefill, middle pair ratio |
+|---|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 56.7 | 52.5 | 17 of 20 | 1.08 | 2,552.6 | 2,289.1 | 1.11 |
+| Own sampler, new code, 4K prompt, 512-token replies | 74.2 | 65.0 | 20 of 20 | 1.12 | 2,482.3 | 2,245.8 | 1.11 |
+| Greedy code, 1K prompt, 512-token replies | 72.1 | 67.9 | 16 of 20 | 1.08 | 1,761.0 | 1,556.6 | 1.13 |
+| Greedy code, 4K prompt, 512-token replies | 75.4 | 69.2 | 18 of 20 | 1.12 | 2,479.3 | 2,251.8 | 1.10 |
+| Greedy code, 1K prompt, replies up to 2,048 tokens | 82.9 | 74.7 | 20 of 20 | 1.10 | 1,744.2 | 1,560.3 | 1.13 |
+| Greedy code, 4K prompt, replies up to 2,048 tokens | 85.6 | 73.6 | 20 of 20 | 1.14 | 2,501.0 | 2,252.8 | 1.11 |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s, writing speed by my client's clock, the middle of 10 timed runs over two starts.
 - **Faster on all six tests.** 111 of 120 pairs. Three tests were faster in 20 of 20.
 - **More than one start differs from another, on most tests.** The second 0.8.5 start read 0.96 to 1.05 times the first. The two 0.8.3 starts read 0.93 to 1.08. The two tests at 1.08 sit at the edge of that, and the four at 1.10 to 1.14 sit outside it.

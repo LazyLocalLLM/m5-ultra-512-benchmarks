@@ -10,15 +10,16 @@ ELI5: oQ4e is the oMLX author's own pack of GLM-5.3 Flash. The summary page stil
 
 ELI5: Each release was started twice, in the order 0.8.5, 0.8.3, 0.8.3, 0.8.5. Every start ran the same six tests. A pair is one prompt body on one 0.8.5 start against the same prompt body on one 0.8.3 start, so each test has 20 pairs.
 
-| Test | 0.8.5 | 0.8.3 | Pairs where 0.8.5 was faster | Middle pair ratio |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 67.5 | 70.1 | 8 of 20 | 0.99 |
-| Own sampler, new code, 4K prompt, 512-token replies | 69.1 | 70.0 | 8 of 20 | 0.99 |
-| Greedy code, 1K prompt, 512-token replies | 80.8 | 75.2 | 17 of 20 | 1.08 |
-| Greedy code, 4K prompt, 512-token replies | 71.7 | 74.0 | 10 of 20 | 1.00 |
-| Greedy code, 1K prompt, 2,048-token replies | 77.1 | 77.0 | 9 of 20 | 0.99 |
-| Greedy code, 4K prompt, 2,048-token replies | 75.4 | 74.0 | 15 of 20 | 1.04 |
+| Test | Decode, 0.8.5 | Decode, 0.8.3 | Pairs where 0.8.5 was faster | Decode, middle pair ratio | Prefill, 0.8.5 | Prefill, 0.8.3 | Prefill, middle pair ratio |
+|---|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 67.5 | 70.1 | 8 of 20 | 0.99 | 2,340.9 | 2,180.7 | 1.07 |
+| Own sampler, new code, 4K prompt, 512-token replies | 69.1 | 70.0 | 8 of 20 | 0.99 | 2,258.8 | 2,047.8 | 1.08 |
+| Greedy code, 1K prompt, 512-token replies | 80.8 | 75.2 | 17 of 20 | 1.08 | 1,411.7 | 1,304.6 | 1.10 |
+| Greedy code, 4K prompt, 512-token replies | 71.7 | 74.0 | 10 of 20 | 1.00 | 2,263.3 | 2,106.3 | 1.07 |
+| Greedy code, 1K prompt, 2,048-token replies | 77.1 | 77.0 | 9 of 20 | 0.99 | 1,392.2 | 1,278.9 | 1.10 |
+| Greedy code, 4K prompt, 2,048-token replies | 75.4 | 74.0 | 15 of 20 | 1.04 | 2,255.3 | 2,082.9 | 1.07 |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s, writing speed by my client's clock, the middle of 10 timed runs over two starts.
 - **The line I set before the run.** A test counts as slower if its middle pair ratio is under 0.95 and at most 5 of 20 pairs are faster. No test crossed it.
 - **One test reads faster, and I do not call it.** Greedy code at 1K with 512-token replies read 1.08, faster in 17 of 20 pairs. The same prompts with 2,048-token replies read 0.99. One of six tests, and its longer twin does not agree.

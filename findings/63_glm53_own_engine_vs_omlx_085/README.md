@@ -10,15 +10,16 @@ ELI5: [Finding 60](../60_glm53_own_engine_optv8b) put my own GLM-5.3 engine on t
 
 ELI5: Each engine was started twice, in the order mine, oMLX, oMLX, mine. Every start ran the same six tests with the same prompts. A pair is one prompt on one of my starts against the same prompt body, by seed, on one oMLX start, so each test has 20 pairs.
 
-| Test | glm53-m5-ultra opt-v8b | oMLX 0.8.5 | Pairs where mine was faster | Middle pair ratio |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 39.5 | 26.0 | 20 of 20 | 1.52 |
-| Own sampler, new code, 4K prompt, 512-token replies | 44.7 | 28.6 | 20 of 20 | 1.58 |
-| Greedy code, 1K prompt, 512-token replies | 51.2 | 34.9 | 20 of 20 | 1.41 |
-| Greedy code, 4K prompt, 512-token replies | 48.0 | 27.9 | 20 of 20 | 1.70 |
-| Greedy code, 1K prompt, replies up to 2,048 tokens | 51.7 | 34.3 | 20 of 20 | 1.49 |
-| Greedy code, 4K prompt, replies up to 2,048 tokens | 49.9 | 29.5 | 20 of 20 | 1.71 |
+| Test | Decode, glm53-m5-ultra opt-v8b | Decode, oMLX 0.8.5 | Pairs where mine was faster | Decode, middle pair ratio | Prefill, glm53-m5-ultra opt-v8b | Prefill, oMLX 0.8.5 | Prefill, middle pair ratio |
+|---|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 39.5 | 26.0 | 20 of 20 | 1.52 | 1,002.3 | 673.6 | 1.49 |
+| Own sampler, new code, 4K prompt, 512-token replies | 44.7 | 28.6 | 20 of 20 | 1.58 | 1,021.5 | 671.0 | 1.52 |
+| Greedy code, 1K prompt, 512-token replies | 51.2 | 34.9 | 20 of 20 | 1.41 | 735.5 | 570.7 | 1.33 |
+| Greedy code, 4K prompt, 512-token replies | 48.0 | 27.9 | 20 of 20 | 1.70 | 1,014.7 | 709.5 | 1.43 |
+| Greedy code, 1K prompt, replies up to 2,048 tokens | 51.7 | 34.3 | 20 of 20 | 1.49 | 734.8 | 571.4 | 1.32 |
+| Greedy code, 4K prompt, replies up to 2,048 tokens | 49.9 | 29.5 | 20 of 20 | 1.71 | 1,019.3 | 709.7 | 1.44 |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s, writing speed by my client's clock, the middle of 10 timed runs over two starts.
 - **The ratio is the middle of the 20 pair ratios,** not one column over the other. On mixed text the columns give 39.5 / 26.0 = 1.52, the same figure.
 - **Each start, the middle of 5 runs.**

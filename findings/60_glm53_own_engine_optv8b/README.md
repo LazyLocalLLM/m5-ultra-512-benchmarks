@@ -10,15 +10,16 @@ ELI5: I have my own engine build for the full GLM-5.3 model, published at [LazyL
 
 ELI5: Six tests, each run five times on each of two fresh server starts. The figure is the middle of the ten.
 
-| Test | Start a | Start b | Both, middle of 10 | Range of 10 |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 39.6 | 38.7 | 39.0 | 37.9 to 40.2 |
-| Own sampler, new code, 4K prompt, 512-token replies | 45.3 | 44.6 | 44.8 | 43.8 to 50.8 |
-| Greedy code, 1K prompt, 512-token replies | 50.8 | 51.1 | 50.9 | 48.0 to 54.8 |
-| Greedy code, 4K prompt, 512-token replies | 47.1 | 48.3 | 47.6 | 44.3 to 53.0 |
-| Greedy code, 1K prompt, replies up to 2,048 tokens | 53.1 | 50.3 | 51.9 | 48.0 to 54.8 |
-| Greedy code, 4K prompt, replies up to 2,048 tokens | 50.9 | 50.0 | 50.8 | 46.4 to 55.3 |
+| Test | Decode, start a | Decode, start b | Decode, both, middle of 10 | Decode, range of 10 | Prefill, middle of 10 | First token |
+|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 39.6 | 38.7 | 39.0 | 37.9 to 40.2 | 999.7 | 3.9 s |
+| Own sampler, new code, 4K prompt, 512-token replies | 45.3 | 44.6 | 44.8 | 43.8 to 50.8 | 1,015.1 | 3.9 s |
+| Greedy code, 1K prompt, 512-token replies | 50.8 | 51.1 | 50.9 | 48.0 to 54.8 | 721.7 | 1.2 s |
+| Greedy code, 4K prompt, 512-token replies | 47.1 | 48.3 | 47.6 | 44.3 to 53.0 | 1,010.0 | 3.9 s |
+| Greedy code, 1K prompt, replies up to 2,048 tokens | 53.1 | 50.3 | 51.9 | 48.0 to 54.8 | 723.7 | 1.2 s |
+| Greedy code, 4K prompt, replies up to 2,048 tokens | 50.9 | 50.0 | 50.8 | 46.4 to 55.3 | 1,009.3 | 3.9 s |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s, writing speed by my client's clock.
 - **Long replies stopped by themselves.** With a 2,048-token limit the model ended most replies early, at a middle of 1,279 to 1,340 tokens. The 512-token replies all ran to the limit.
 - **Reading the prompt.** A cold 4K prompt read at 999.7 to 1,015.1 tok/s, about 3.9 s to the first token. A cold 1K prompt read at 721.7 tok/s, about 1.2 s.

@@ -10,15 +10,16 @@ ELI5: The summary page still showed oMLX on GLM-5.3 Flash 4-bit from 21 Nov 2026
 
 ELI5: Each release was started twice, in the order 0.8.5, 0.8.1, 0.8.1, 0.8.5. Every start ran the same six tests. A pair is one prompt body on one 0.8.5 start against the same prompt body on one 0.8.1 start, so each test has 20 pairs.
 
-| Test | 0.8.5 | 0.8.1 | Pairs where 0.8.5 was faster | Middle pair ratio |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 80.4 | 83.8 | 8 of 20 | 0.97 |
-| Own sampler, new code, 4K prompt, 512-token replies | 81.4 | 80.6 | 14 of 20 | 1.01 |
-| Greedy code, 1K prompt, 512-token replies | 87.8 | 88.5 | 8 of 20 | 0.98 |
-| Greedy code, 4K prompt, 512-token replies | 83.0 | 82.4 | 8 of 20 | 0.99 |
-| Greedy code, 1K prompt, 2,048-token replies | 89.1 | 85.7 | 15 of 20 | 1.04 |
-| Greedy code, 4K prompt, 2,048-token replies | 85.1 | 83.6 | 13 of 20 | 1.01 |
+| Test | Decode, 0.8.5 | Decode, 0.8.1 | Pairs where 0.8.5 was faster | Decode, middle pair ratio | Prefill, 0.8.5 | Prefill, 0.8.1 | Prefill, middle pair ratio |
+|---|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 80.4 | 83.8 | 8 of 20 | 0.97 | 2,291.9 | 2,233.5 | 1.03 |
+| Own sampler, new code, 4K prompt, 512-token replies | 81.4 | 80.6 | 14 of 20 | 1.01 | 2,250.1 | 2,171.3 | 1.05 |
+| Greedy code, 1K prompt, 512-token replies | 87.8 | 88.5 | 8 of 20 | 0.98 | 1,370.3 | 1,364.4 | 1.01 |
+| Greedy code, 4K prompt, 512-token replies | 83.0 | 82.4 | 8 of 20 | 0.99 | 2,183.5 | 2,162.4 | 1.03 |
+| Greedy code, 1K prompt, 2,048-token replies | 89.1 | 85.7 | 15 of 20 | 1.04 | 1,449.3 | 1,357.3 | 1.06 |
+| Greedy code, 4K prompt, 2,048-token replies | 85.1 | 83.6 | 13 of 20 | 1.01 | 2,241.9 | 2,159.1 | 1.05 |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s, writing speed by my client's clock, the middle of 10 timed runs over two starts.
 - **The line I set before the run.** A test counts as slower if its middle pair ratio is under 0.95 and at most 5 of 20 pairs are faster. No test crossed it.
 - **Two starts of one release differ by as much.** On the six tests the second 0.8.5 start read 0.94 to 1.04 times the first. The two 0.8.1 starts read 0.97 to 1.06.

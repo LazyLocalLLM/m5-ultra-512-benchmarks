@@ -47,15 +47,16 @@ omlx.server - ERROR - Error during chat streaming: [compile] Attempting to compi
 
 ELI5: The older release ran normally, so its line on the page moves from 30 Nov to tonight, with the fans at maximum.
 
-| Test | 0.8.4, middle of 10 | Range of 10 | Start a | Start b |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 18.0 | 15.8 to 19.2 | 17.9 | 18.0 |
-| Own sampler, new code, 4K prompt, 512-token replies | 21.3 | 19.1 to 23.3 | 21.3 | 21.3 |
-| Greedy code, 1K prompt, 512-token replies | 23.6 | 21.4 to 26.2 | 23.7 | 23.5 |
-| Greedy code, 4K prompt, 512-token replies | 20.9 | 19.0 to 22.6 | 21.2 | 20.6 |
-| Greedy code, 1K prompt, replies up to 2,048 tokens | 24.3 | 23.4 to 26.2 | 23.8 | 24.4 |
-| Greedy code, 4K prompt, replies up to 2,048 tokens | 22.6 | 20.2 to 24.1 | 22.7 | 22.5 |
+| Test | Decode, 0.8.4, middle of 10 | Decode, range of 10 | Decode, start a | Decode, start b | Prefill, middle of 10 | First token |
+|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 18.0 | 15.8 to 19.2 | 17.9 | 18.0 | 680.3 | 5.8 s |
+| Own sampler, new code, 4K prompt, 512-token replies | 21.3 | 19.1 to 23.3 | 21.3 | 21.3 | 663.9 | 6.3 s |
+| Greedy code, 1K prompt, 512-token replies | 23.6 | 21.4 to 26.2 | 23.7 | 23.5 | 461.6 | 2.0 s |
+| Greedy code, 4K prompt, 512-token replies | 20.9 | 19.0 to 22.6 | 21.2 | 20.6 | 698.4 | 5.9 s |
+| Greedy code, 1K prompt, replies up to 2,048 tokens | 24.3 | 23.4 to 26.2 | 23.8 | 24.4 | 408.4 | 2.3 s |
+| Greedy code, 4K prompt, replies up to 2,048 tokens | 22.6 | 20.2 to 24.1 | 22.7 | 22.5 | 677.6 | 6.1 s |
 
+- **Decode and prefill come from the same requests.** Decode is how fast the reply was written. Prefill is how fast the prompt was read, its tokens over the time to the first token.
 - Figures are tok/s. The two starts agree within 0.6 tok/s on every test.
 - **Drafting is worth about 1.4 times on mixed text here.** 18.0 with drafts on against 12.8 with drafts off, which is 18.0 / 12.8 = 1.41. On greedy code at 1K it is 23.6 / 13.6 = 1.74.
 - **Close to the 30 Nov line.** The page showed 18.0 on mixed text and 24.8 at best on greedy code for 0.8.4, in [finding 50](../50_hy4_omlx_084).
