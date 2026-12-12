@@ -8,14 +8,14 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 19:16 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 19:25 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 33 models, 600 setups and 63 findings.
+- **Coverage.** 34 models, 619 setups and 65 findings.
 - **Newest finding.** Finding 66, 12 Dec 2026. [TensorFold 1.4.2 on GLM-5.3 Flash oQ4e, the pack's own drafts beside the DFlash2 draft model](findings/66_glm53_flash_oq4e_tensorfold_142).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
@@ -117,21 +117,22 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 | Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | glm53-m5-ultra opt-v8b, my own engine | none | **51.1** | **38.7** | **44.6** | **1,018.5**, 4K code prompt | **396.0** | 512 GB | answer | max fans | [60](findings/60_glm53_own_engine_optv8b) |
-| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | oMLX 0.8.0 with its kernels | none | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | [9](findings/09_omlx_080_four_models) |
+| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | glm53-m5-ultra opt-v8b, my own engine | none | **51.7** | **39.2** | **43.2** | **1,019.2**, 4K code prompt | **396.2** | 512 GB | answer for max, answer for median, mixed for code | max fans | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | oMLX 0.8.5 with its kernels | none | **35.3** | **26.1** | **28.7** | **705.5**, 4K code prompt | **402.7** | 512 GB | answer | max fans | [63](findings/63_glm53_own_engine_vs_omlx_085) |
 | [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | none | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | **397.5** | 512 GB | reasoning | stock fans | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+
+#### Ergo
+
+| Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [FITQ 3.31 bpw](https://huggingface.co/botdevhq/Ergo-1.1T-FITQ-3.31bpw) | botdevhq mlx_tf fork at f9a2bd71 | [0.0137](https://huggingface.co/botdevhq/Ergo-1.1T-FITQ-3.31bpw) against MXFP8, 22,131 tokens. MXFP8 is itself a compressed copy, so this is not on the BF16 scale | **52.3** | **35.6** | **45.6** | **1,224.3**, 4K code prompt | **443.0** | 512 GB | answer for max, reasoning for median, answer for code | max fans | [61](findings/61_ergo_fitq_331) |
+| [TFQ Balanced](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) | TensorFold mlx_tf, main at fabe4c2f | [0.0304](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) against BF16, 65,472 tokens. From the card of the build I ran. The page now holds a newer build | **6.1** | **5.9** | **5.8** | **28.4**, 4K mixed prompt | not measured yet |  | answer | max fans | [54](findings/54_ergo_tensorfold_main) |
 
 #### Hy4
 
 | Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | oMLX 0.8.4 with its kernels | none | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | **422.4** | 512 GB | answer | stock fans | [50](findings/50_hy4_omlx_084), [51](findings/51_peak_memory) |
-
-#### Ergo
-
-| Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [TFQ Balanced](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) | TensorFold mlx_tf, main at fabe4c2f | [0.0304](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) against BF16, 65,472 tokens. From the card of the build I ran. The page now holds a newer build | **6.1** | **5.9** | **5.8** | **28.4**, 4K mixed prompt | not measured yet |  | answer | max fans | [54](findings/54_ergo_tensorfold_main) |
 
 
 ### Ceiling on easy text
@@ -1033,18 +1034,30 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>GLM-5.3, 4-bit, draft head joined here</b>, 8 setups</summary>
+<summary><b>GLM-5.3, 4-bit, draft head joined here</b>, 20 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
-| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 1K code | 512 | 51.1 | 48.0 to 52.6 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
-| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 50.3 | 48.0 to 53.7 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
-| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 50.0 | 46.4 to 55.3 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
-| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | greedy, temperature 0 | 4K code | 512 | 48.3 | 44.3 to 51.4 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
-| max | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, 512-token replies, stock fans | greedy, temperature 0 | 4K code | 512 | 23.4 | 22.2 to 24.4 | 5 | 2026-11-21 | `1cdf9099760b` | [9](findings/09_omlx_080_four_models) |
-| median | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 38.7 | 38.1 to 39.5 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
-| median | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, stock fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 25.0 | 23.0 to 29.0 | 5 | 2026-11-21 | `1cdf9099760b` | [9](findings/09_omlx_080_four_models) |
-| code, own sampler | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 44.6 | 44.1 to 50.8 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 51.7 | 47.4 to 52.6 | 5 | 2026-12-12 | `4f6b39ae20bc` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans, older release | greedy, temperature 0 | 1K code | 512 | 51.1 | 48.0 to 52.6 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 50.6 | 49.1 to 53.6 | 5 | 2026-12-12 | `4f6b39ae20bc` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans, older release | greedy, temperature 0 | 1K code | 2,048 | 50.3 | 48.0 to 53.7 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 50.0 | 48.5 to 54.0 | 5 | 2026-12-12 | `4f6b39ae20bc` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans, older release | greedy, temperature 0 | 4K code | 2,048 | 50.0 | 46.4 to 55.3 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, same-day start b, max fans | greedy, temperature 0 | 4K code | 512 | 48.5 | 45.9 to 52.0 | 5 | 2026-12-12 | `4f6b39ae20bc` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans, older release | greedy, temperature 0 | 4K code | 512 | 48.3 | 44.3 to 51.4 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reasoning effort low, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 35.3 | 33.4 to 39.3 | 5 | 2026-12-12 | `8a0f1472e26e` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reasoning effort low, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 34.7 | 31.2 to 37.6 | 5 | 2026-12-12 | `8a0f1472e26e` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reasoning effort low, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 29.0 | 28.0 to 31.2 | 5 | 2026-12-12 | `8a0f1472e26e` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reasoning effort low, same-day start b, max fans | greedy, temperature 0 | 4K code | 512 | 27.9 | 27.0 to 30.4 | 5 | 2026-12-12 | `8a0f1472e26e` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| max | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, 512-token replies, stock fans, older release | greedy, temperature 0 | 4K code | 512 | 23.4 | 22.2 to 24.4 | 5 | 2026-11-21 | `1cdf9099760b` | [9](findings/09_omlx_080_four_models) |
+| median | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 39.2 | 37.2 to 40.4 | 5 | 2026-12-12 | `4f6b39ae20bc` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| median | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 38.7 | 38.1 to 39.5 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| median | oMLX 0.8.5 with its kernels, MTP on, default depth, reasoning effort low, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 26.1 | 24.4 to 26.4 | 5 | 2026-12-12 | `8a0f1472e26e` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| median | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 25.0 | 23.0 to 29.0 | 5 | 2026-11-21 | `1cdf9099760b` | [9](findings/09_omlx_080_four_models) |
+| code, own sampler | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, start b, max fans, older release | temperature 1.0, top-p 0.95 | 4K code | 512 | 44.6 | 44.1 to 50.8 | 5 | 2026-12-12 | `c926ac236aae` | [60](findings/60_glm53_own_engine_optv8b) |
+| code, own sampler | glm53-m5-ultra opt-v8b, my own engine, MTP drafts, its serve script's defaults, reasoning effort low, context 32768, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 43.2 | 42.4 to 49.5 | 5 | 2026-12-12 | `4f6b39ae20bc` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
+| code, own sampler | oMLX 0.8.5 with its kernels, MTP on, default depth, reasoning effort low, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 28.7 | 25.3 to 30.2 | 5 | 2026-12-12 | `8a0f1472e26e` | [63](findings/63_glm53_own_engine_vs_omlx_085) |
 
 </details>
 
@@ -1061,16 +1074,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>Hy4, oQ4h</b>, 6 setups</summary>
+<summary><b>Ergo, FITQ 3.31 bpw</b>, 7 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
-| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
-| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
-| max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 13.2 | 12.8 to 13.2 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
-| max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 12.7 | 12.7 to 12.7 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
-| median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
-| code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking off, start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 52.3 | 36.5 to 53.1 | 5 | 2026-12-12 | `45592387ed7c` | [61](findings/61_ergo_fitq_331) |
+| max | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking off, start b, max fans | greedy, temperature 0 | 4K code | 512 | 47.0 | 36.5 to 50.6 | 5 | 2026-12-12 | `45592387ed7c` | [61](findings/61_ergo_fitq_331) |
+| max | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking off, start b, max fans | greedy, temperature 0 | 1K code | 512 | 45.8 | 36.2 to 56.0 | 5 | 2026-12-12 | `45592387ed7c` | [61](findings/61_ergo_fitq_331) |
+| max | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking off, start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 38.0 | 37.4 to 54.3 | 5 | 2026-12-12 | `45592387ed7c` | [61](findings/61_ergo_fitq_331) |
+| median | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking on, reply is reasoning text, max fans | temperature 1.0, top-p 0.99 | 4K mixed | 512 | 35.6 | 32.6 to 38.1 | 5 | 2026-12-12 | `db22a3962da9` | [61](findings/61_ergo_fitq_331) |
+| median | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking off, start b, max fans | temperature 1.0, top-p 0.99 | 4K mixed | 512 | 30.9 | 29.0 to 34.5 | 5 | 2026-12-12 | `45592387ed7c` | [61](findings/61_ergo_fitq_331) |
+| code, own sampler | botdevhq mlx_tf fork at f9a2bd71, DSpark drafter, its README's daily driver line, 4 streams with one user, thinking off, start b, max fans | temperature 1.0, top-p 0.99 | 4K code | 512 | 45.6 | 34.5 to 145.0 | 5 | 2026-12-12 | `45592387ed7c` | [61](findings/61_ergo_fitq_331) |
 
 </details>
 
@@ -1083,6 +1097,20 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | max | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | greedy, temperature 0 | 4K code | 512 | 6.0 | 5.9 to 6.2 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
 | median | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | temperature 1.0, top-p 0.99 | 4K mixed | 512 | 5.9 | 5.8 to 5.9 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
 | code, own sampler | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | temperature 1.0, top-p 0.99 | 4K code | 512 | 5.8 | 5.8 to 6.1 | 5 | 2026-12-04 | `acc642d11f08` | [54](findings/54_ergo_tensorfold_main) |
+
+</details>
+
+<details>
+<summary><b>Hy4, oQ4h</b>, 6 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 13.2 | 12.8 to 13.2 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 12.7 | 12.7 to 12.7 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
+| median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
 
 </details>
 
@@ -1102,13 +1130,21 @@ Runs of 12 Dec 2026. oMLX 0.8.5 with its kernels on GLM-5.3 Flash oQ4e, the oMLX
 
 Runs of 12 Dec 2026. oMLX 0.8.5 with its kernels on GLM-5.3 Flash 4-bit, the TensorFold pack, beside 0.8.1 on the same day. It wrote 80.4 tok/s on mixed text and 83.0 to 89.1 on greedy code. Middle pair ratios 0.97 to 1.04 over six tests and 120 pairs, which I read as level. A cold 4K prompt read at 2,183.5 to 2,291.9 tok/s, 1.03 to 1.05 times 0.8.1. 250 of 250 short greedy answers match. Every timed reply was reasoning text on both releases. Peak memory 174.8 to 174.9 GiB. The oMLX lines for this build move from 0.8.1 on stock fans to 0.8.5 on max fans. Max fans, one user, 12 Dec 2026.
 
+### 63. [Full GLM-5.3 4-bit, my own engine and oMLX 0.8.5 on the same day](findings/63_glm53_own_engine_vs_omlx_085)
+
+Runs of 12 Dec 2026. The same-day pair finding 60 lacked. On full GLM-5.3 4-bit with the Inferencer Labs draft head, my engine glm53-m5-ultra opt-v8b wrote 39.5 tok/s on mixed text and 48.0 to 51.7 on greedy code. oMLX 0.8.5 with its kernels wrote 26.0 and 27.9 to 34.9 on the same prompts. Mine was faster in 120 of 120 pairs, middle pair ratios 1.41 to 1.71. Not equal in every setting. Mine is a profile tuned for this model at context 32,768, oMLX ran its release defaults with drafts on. One engine is my own. Max fans, one user, 12 Dec 2026.
+
 ### 62. [TensorFold 1.4.2 writes level with 1.3.4 on DeepSeek V4.1 Flash, the maker's own files](findings/62_dsv41_tensorfold_142)
 
 Runs of 12 Dec 2026. TensorFold 1.4.2 against 1.3.4 on DeepSeek V4.1 Flash 1017, the maker's own files, run new, old, old, new at max fans. 1.4.2 wrote 108.6 tok/s on greedy code and 73.4 on mixed text with its own sampler. Middle pair ratios run 1.00 to 1.05 over six tests and 120 pairs, which I read as level. Reading a 4K prompt is level at about 1,170 tok/s, and a 64K prompt reads at 1,541.0 tok/s on 1.4.2. 250 of 250 short greedy answers match. The summary line moves from 1.3.4 on stock fans to 1.4.2 on max fans.
 
+### 61. [Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac, 31.1 tok/s on mixed text and up to 51.8 on code](findings/61_ergo_fitq_331)
+
+Runs of 12 Dec 2026. The FITQ 3.31 bpw pack of Amazon Ergo on botdevhq's fork of TensorFold's mlx_tf with the DSpark drafter. It wrote 31.1 tok/s with the model's own sampler on mixed text and 43.9 to 51.8 tok/s on greedy code, the middle of 10 runs over two starts. Peak memory 443.0 GiB. Its author's KL is 0.0137 against Amazon's MXFP8 files. Four of 40 greedy replies ended early with a tool-call finish, and the GPU was throttled about 3% of each long start at max fans. 12 Dec 2026.
+
 ### 60. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b)
 
-Runs of 12 Dec 2026. My own engine for full GLM-5.3 4-bit, glm53-m5-ultra at profile opt-v8b, on the same harness as every other engine here. It wrote 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s on older oMLX releases with stock fans, so not like for like. Peak memory 396.0 GiB. Max fans, one user, 12 Dec 2026.
+Runs of 12 Dec 2026. My own engine for full GLM-5.3 4-bit, glm53-m5-ultra at profile opt-v8b, on the same harness as every other engine here. It wrote 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights were 23.4 to 25.0 tok/s on older oMLX releases with stock fans, so not like for like. Finding 63 has the same-day pair. Peak memory 396.0 GiB. Max fans, one user, 12 Dec 2026.
 
 ### 59. [TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds](findings/59_tensorfold_142_refresh)
 

@@ -4,7 +4,7 @@ By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) fo
 
 ELI5: I have my own engine build for the full GLM-5.3 model, published at [LazyLocalLLM/glm53-m5-ultra](https://github.com/LazyLocalLLM/glm53-m5-ultra). Until now it was only measured with its own scripts. Here it runs on the same harness, the same prompts and the same tests as every other engine on this page. It is my own work, so read it with that in mind. The rows are in this folder for anyone to check.
 
-**glm53-m5-ultra at profile opt-v8b wrote full GLM-5.3 4-bit at 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s, measured on older oMLX releases with stock fans, so that is not a like-for-like pair. It read a cold 4K prompt at about 1,010 tok/s and peaked at 396.0 GiB of memory. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**
+**glm53-m5-ultra at profile opt-v8b wrote full GLM-5.3 4-bit at 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s, measured on older oMLX releases with stock fans, so that is not a like-for-like pair. The same-day pair with oMLX 0.8.5 is in [finding 63](../63_glm53_own_engine_vs_omlx_085). It read a cold 4K prompt at about 1,010 tok/s and peaked at 396.0 GiB of memory. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**
 
 ## The speeds
 
@@ -27,7 +27,9 @@ ELI5: Six tests, each run five times on each of two fresh server starts. The fig
 
 ## Beside the other engine on the same weights
 
-ELI5: The summary page already had oMLX lines for these weights. They were measured earlier, on older oMLX releases, with stock fans and a different thinking setup. I show them side by side anyway and say what differs. I did not rerun oMLX today.
+ELI5: The summary page already had oMLX lines for these weights. They were measured earlier, on older oMLX releases, with stock fans and a different thinking setup. I show them side by side anyway and say what differs. I did not rerun oMLX for this finding.
+
+**Update, 12 Dec 2026.** The same-day pair now exists. [Finding 63](../63_glm53_own_engine_vs_omlx_085) ran both engines that afternoon on the same prompts, the same request and max fans. oMLX 0.8.5 wrote 26.0 tok/s on mixed text and 27.9 on greedy code at 4K, so the gap is 1.41 to 1.71 times, narrower than the table below implies.
 
 | | glm53-m5-ultra opt-v8b | oMLX, with the draft head | oMLX, no draft head |
 |---|---|---|---|
@@ -41,7 +43,7 @@ ELI5: The summary page already had oMLX lines for these weights. They were measu
 | Finding | this one | [9](../09_omlx_080_four_models) | [9](../09_omlx_080_four_models), [40](../40_code_column) |
 
 - Figures are tok/s. The opt-v8b column is start b, the line the summary page shows.
-- **What differs.** Engine release date, fan state, context and what the timed text was. Each of those can move a figure. I have not measured the two engines on equal terms, and a same-day oMLX rerun on these weights is the next job for this model.
+- **What differs.** Engine release date, fan state, context and what the timed text was. Each of those can move a figure. This finding did not measure the two engines on the same day. Finding 63 does.
 - **A closer pair exists.** My engine's own repository measured oMLX 0.8.5 on its own prompts at 24.6 tok/s greedy at 4K. That is its figure, not a row of this bench.
 
 ## Against the repository's own numbers
@@ -121,7 +123,7 @@ ELI5: Memory used while the model is loaded and answering, less what the Mac use
 
 ## What I did not verify
 
-- oMLX on the same day, the same fans, the same context and the same reasoning setting. The side-by-side table says what differs.
+- oMLX on the same day, in this finding. [Finding 63](../63_glm53_own_engine_vs_omlx_085) did that afterwards.
 - Whether the answers are right. I read none of them, and the two test scores above come from the engine's repository.
 - Whether its answers match oMLX's text for text. My 250 short questions ran here at low reasoning effort and on oMLX with its default reasoning, so the two sets are not comparable.
 - Prompts over 4K, contexts over 32,768, and more than one user. The repository reports up to 1M tokens of context. I did not test that here.
