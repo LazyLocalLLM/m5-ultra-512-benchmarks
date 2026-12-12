@@ -1,6 +1,6 @@
 # Finding 2. Ten open-weight models on one Mac Studio M5 Ultra 512 GB, from 4K to 1M tokens
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: I ran ten popular open-weight model builds on one Mac, each at the best setup I found for it. For each I timed how fast it reads the prompt, how fast it writes the reply, how long you wait for the first word and how much memory it takes, at prompts from 4K to 1M tokens. Then I picked the fastest model that is smart enough and the smartest model that is fast enough.
 

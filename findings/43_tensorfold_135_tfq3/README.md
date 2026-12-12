@@ -1,6 +1,6 @@
 # Finding 43. TensorFold 1.3.5's Qwen3.8 Flash Next TFQ3 met its card and wrote 0.73 to 0.83 times the 4-bit build's speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.5 brought TFQ3, a new way to pack Qwen3.8 Flash Next into smaller files. Its model card lists 82.9 tok/s plain and 154.5 with MTP drafts on an M5 Ultra. I checked both, and both held. Then I raced TFQ3 against TensorFold's own 4-bit MLX build of the same model, with the same prompts and the same server line, in alternating fresh starts. The 4-bit build wrote faster. TFQ3's files are a quarter smaller.
 

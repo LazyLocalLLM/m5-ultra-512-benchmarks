@@ -1,6 +1,6 @@
 # Finding 29. Inkling 2 Mini on MTPLX 2.13.2, 2.8 times as fast with top-p 0.95
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 23 Nov 2026 at 12:08 SGT with a test at top-p 0.95, run from 11:51 SGT, and a new headline.
 

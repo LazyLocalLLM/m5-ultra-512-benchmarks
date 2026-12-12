@@ -1,10 +1,32 @@
 # Finding 66. TensorFold 1.4.2 on GLM-5.3 Flash oQ4e, the pack's own drafts beside the DFlash2 draft model
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oQ4e is a GLM-5.3 Flash pack made for oMLX. TensorFold can run it too. The summary page still showed TensorFold on this pack from 23 Nov 2026, on release 1.3.4 with the Mac's fans left alone. I reran it on 1.4.2 with the fans at maximum, two ways. Once with the draft head that ships inside the pack, and once with DFlash2, a separate draft model that leads this page's 4-bit row.
 
 **TensorFold 1.4.2 wrote GLM-5.3 Flash oQ4e at 66.9 to 67.1 tok/s on mixed text with the model's own sampler and 77.4 to 86.4 tok/s on greedy code. The DFlash2 draft model was a little faster than the pack's own MTP drafts on greedy code, middle pair ratios 1.05 to 1.08 on three of four tests, and level on the two sampler tests. Over all six tests the ratios run 0.97 to 1.08. A cold 4K prompt read at about 1,975 tok/s with either. 250 of 250 short greedy answers match between the two. Every reply was answer text. Peak memory 181.1 to 184.2 GiB. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, two fresh starts a setup, 12 Dec 2026.**
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2, DFlash2 (greedy, code) | TensorFold 1.4.2, DFlash2 (non-greedy, code) | TensorFold 1.4.2, DFlash2 (non-greedy, mixed text) | TensorFold 1.4.2, MTP drafts (greedy, code) | TensorFold 1.4.2, MTP drafts (non-greedy, code) | TensorFold 1.4.2, MTP drafts (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,975.3 tok/s<br>Decode: 79.7 tok/s | Prefill: 1,973.9 tok/s<br>Decode: 69.2 tok/s | Prefill: 1,970.1 tok/s<br>Decode: 67.1 tok/s | Prefill: 1,975.7 tok/s<br>Decode: 77.4 tok/s | Prefill: 1,973.7 tok/s<br>Decode: 72.3 tok/s | Prefill: 1,974.3 tok/s<br>Decode: 66.9 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 1,551.3 tok/s<br>**Decode: 85.5 tok/s** | not run | not run | Prefill: 1,553.5 tok/s<br>Decode: 78.9 tok/s | not run | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2, DFlash2 (greedy, code) | TensorFold 1.4.2, MTP drafts (greedy, code) |
+|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,974.3 tok/s<br>**Decode: 86.4 tok/s** | Prefill: 1,975.2 tok/s<br>Decode: 81.0 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 1,549.2 tok/s<br>Decode: 80.8 tok/s | Prefill: 1,546.9 tok/s<br>Decode: 82.8 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
+- **Bold** marks a setup that led the other by at least 1.05 times in at least 15 of 20 pairs. No bold means I call that cell level.
 
 ## The pair
 

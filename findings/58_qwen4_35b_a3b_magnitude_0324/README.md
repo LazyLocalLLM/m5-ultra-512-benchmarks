@@ -1,6 +1,6 @@
 # Finding 58. Qwen4-35B-A3B on Magnitude 0.3.24, 81.9 tok/s on mixed text and up to 162.2 on code
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Magnitude is an inference engine with its own model packs. Release 0.3.24 says its Metal path got faster on Apple Silicon. I timed its own Qwen4-35B-A3B pack on one Mac for one user. I could not start it the documented way, so read the label below before the numbers.
 

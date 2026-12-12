@@ -1,6 +1,6 @@
 # Finding 27. Eight settings on TensorFold 1.3.4, a version refresh
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.4 came out on 23 Nov 2026 at 04:53 SGT. Its notes say Qwen3.8 Flash Next decodes 2 to 5% faster on one stream on an M5 Ultra, with the same tokens. My lines for these builds came from 1.3.3, so I reran them on the new release at the same settings and on the same texts. Then I ran 1.3.4 and 1.3.3 back to back on one night for the two Qwen builds, and once more for Flash Next. DeepSeek V4.1 Flash ran the same way, from a source build of each tag.
 

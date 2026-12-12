@@ -1,6 +1,6 @@
 # Finding 3. DeepSeek V4.1 Flash on oMLX 0.8.0, max and median speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: People quote one speed for a model, but the number moves with how you ask. I ran DeepSeek V4.1 Flash on the new oMLX release two ways. Once the fast way, with no randomness and code to continue. Once the everyday way, with the model's own sampler on mixed text. Then I turned oMLX's draft knob to see how much more it gives.
 

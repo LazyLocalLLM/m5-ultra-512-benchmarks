@@ -1,6 +1,6 @@
 # Finding 55. Inkling 2 Mini on oMLX 0.8.5 against 0.8.4, same writing speed, prompt read 2 to 6% faster, same text
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oMLX 0.8.5 came out on 4 Dec 2026 at 10:23 SGT. I ran it against 0.8.4 on the same evening, on the same weights and the same prompts, two starts each, for the three Inkling 2 Mini setups on the summary page. It writes at the same speed, it reads the prompt a little faster, and its short greedy answers are the same words.
 

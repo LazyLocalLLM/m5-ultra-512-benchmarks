@@ -1,6 +1,6 @@
 # Finding 49. mlx-lm on MLX 0.32.5 against MLX 0.32.4, same writing speed, prompt read about 16% faster, 60 of 250 short answers differ
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: `mlx-lm` is Apple's reference server and the baseline of this repo. It runs on a library called MLX. MLX 0.32.5 came out on 25 Nov 2026 and my baseline was still on 0.32.4. I built a second copy of the same `mlx-lm` with only MLX changed, and ran both on one afternoon. Same build, same prompts, same settings. It wrote at the same speed. It read the prompt faster. Some answers changed wording. On 4 Dec 2026 the baseline moved to MLX 0.32.5.
 

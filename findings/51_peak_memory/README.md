@@ -1,6 +1,6 @@
 # Finding 51. Peak memory of every best setup, and which Mac Studio holds it
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: The summary says how fast each model runs on a 512 GB Mac Studio. It did not say how much memory each setup takes, so you could not tell whether a smaller Mac would hold it. I started each setup from cold, gave it one 4K prompt and recorded the most memory it used. The summary now shows that peak and the smallest Mac Studio that holds it with 16 GiB to spare.
 

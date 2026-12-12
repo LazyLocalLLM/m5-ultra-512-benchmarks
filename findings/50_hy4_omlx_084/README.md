@@ -1,6 +1,6 @@
 # Finding 50. Full Hy4 on one Mac with oMLX 0.8.4, 24.9 tok/s with its built-in drafts
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Hy4 is Tencent's largest open model, 770B weights with 49B used for each token. The oMLX author's 4-bit build is 420.9 GiB, so it needs a Mac with 512 GB. The build carries a small draft model, which oMLX runs as Lightning MTP. I ran it with the drafts on and with them off, on one morning.
 

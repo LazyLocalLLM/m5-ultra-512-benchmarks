@@ -1,6 +1,6 @@
 # Finding 34. MiniMax H3 video on mlx-serve 26.11.3, round two, the 4-bit pack and HyperFlow H3 Flash
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: mlx-serve's author packs MiniMax H3 at two sizes, 8-bit at 65.3 GiB and 4-bit at 38.3 GiB. A smaller pack is often faster on a Mac. This one was not. On an M5, mlx-serve does H3's heavy maths in 8-bit integers whichever pack it loads. With that switched off the two packs still took the same time. I also timed HyperFlow H3 Flash, a 6-step H3 built to start from a first and a last frame.
 

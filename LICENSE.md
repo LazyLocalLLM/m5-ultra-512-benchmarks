@@ -14,7 +14,7 @@ The full text is at https://creativecommons.org/licenses/by/4.0/legalcode
 
 Everything under `tools/`, and any other program in this repository, is under the MIT licence below.
 
-Copyright (c) 2026 Local LLM L-Plate (@LazyLocalLLM)
+Copyright (c) 2026 Loaf (@LazyLocalLLM)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

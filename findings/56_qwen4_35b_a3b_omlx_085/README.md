@@ -1,6 +1,6 @@
 # Finding 56. Qwen4-35B-A3B on oMLX 0.8.5, 192.2 tok/s on mixed text and up to 251.0 on code
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Qwen4-35B-A3B is a small, quick model. It holds 35 billion numbers and uses about 3 billion of them for each word. oMLX 0.8.5 is the first oMLX release that runs it. I timed it on one Mac for one user, then for up to 8 users at once.
 

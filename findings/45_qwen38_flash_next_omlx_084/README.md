@@ -1,6 +1,6 @@
 # Finding 45. Qwen3.8 Flash Next on oMLX 0.8.4 against 0.8.3, no change I can call
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: [Finding 44](../44_inkling2_mini_omlx_084) showed oMLX 0.8.4 writing Inkling 2 Mini much faster than 0.8.3. Qwen3.8 Flash Next ran in that job too, and its two start pairs disagreed, so I left it out. This is the rerun, three starts a release with a rest before each. The two releases write this model at the same speed.
 

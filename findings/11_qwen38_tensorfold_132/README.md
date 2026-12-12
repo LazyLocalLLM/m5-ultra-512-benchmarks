@@ -1,6 +1,6 @@
 # Finding 11. Three Qwen builds on TensorFold 1.3.2, a version refresh
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.2 came out on 21 Nov 2026 at 03:27 SGT. My lines for these three builds came from 1.3.0, so I reran them on the new release, one fresh server start a build, at the same settings and on the same texts. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

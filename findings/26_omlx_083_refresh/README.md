@@ -1,6 +1,6 @@
 # Finding 26. oMLX 0.8.3, Inkling 2 Mini faster and three models level
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oMLX 0.8.3 came out on 23 Nov 2026 at 02:23 SGT. Its notes call it an optimization release for Inkling 2 Mini and the Hy4 family. My rule is to run the newest stable release, so I reran the oMLX lines of [finding 16](../16_omlx_082_refresh) on it, with the same settings and the same texts. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

@@ -1,6 +1,6 @@
 # Finding 41. Inkling 2 Mini on Rapid-MLX 1.1.1, 1.3 times as fast as 1.1.0
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Rapid-MLX 1.1.1 came out on 24 Nov 2026 at 06:41 SGT. Its notes say Inkling 2 Mini decodes faster, from three changes that fuse small per-token steps into single Metal kernels. I ran 1.1.1 and 1.1.0 back to back on the same 4-bit weights, two starts each, on the same prompts.
 

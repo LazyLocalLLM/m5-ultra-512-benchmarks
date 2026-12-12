@@ -1,6 +1,6 @@
 # Finding 42. TensorFold 1.3.5 against 1.3.4 on four builds, no change I can call
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.5 came out on 25 Nov 2026. I ran it against the 1.3.4 program Homebrew kept, on the four TensorFold builds the summary page holds, both releases on one day. Same prompts, same settings. The speeds were the same within what two starts of one release differ by, and the answers matched.
 

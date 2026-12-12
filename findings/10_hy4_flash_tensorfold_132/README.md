@@ -1,6 +1,6 @@
 # Finding 10. Tencent Hy4-flash on TensorFold 1.3.2, max and median speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Hy4-flash is Tencent's new open model, released on 16 Nov 2026. TensorFold was the only engine I found that loaded it when I ran this. oMLX 0.8.1 loads it too, and that run is [finding 12](../12_hy4_flash_omlx_081). I ran its two MLX builds, with the engine's drafts on and off. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

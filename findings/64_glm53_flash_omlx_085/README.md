@@ -1,10 +1,32 @@
 # Finding 64. oMLX 0.8.5 writes level with 0.8.1 on GLM-5.3 Flash 4-bit and reads the prompt a little faster
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: The summary page still showed oMLX on GLM-5.3 Flash 4-bit from 21 Nov 2026, on release 0.8.1 with the Mac's fans left alone. oMLX 0.8.5 is the newest stable release. I ran both releases on the same day, on the same prompts, with the fans at maximum. Writing speed did not change that I can call. Reading the prompt is slightly faster. The oMLX lines on the page are now current.
 
 **oMLX 0.8.5 with its kernels wrote GLM-5.3 Flash 4-bit, the TensorFold pack, at 80.4 tok/s on mixed text with the model's own sampler and 83.0 to 89.1 tok/s on greedy code. Against 0.8.1 on the same day the middle pair ratios run 0.97 to 1.04 over six tests and 120 pairs, which I read as level. A cold 4K prompt read at 2,183.5 to 2,291.9 tok/s, 1.03 to 1.05 times 0.8.1. 250 of 250 short greedy answers match. Every timed reply was reasoning text on both releases, though the request switched thinking off. Peak memory 174.8 to 174.9 GiB. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, two fresh starts a release, 12 Dec 2026.**
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5 (greedy, code) | oMLX 0.8.5 (non-greedy, code) | oMLX 0.8.5 (non-greedy, mixed text) | oMLX 0.8.1 (greedy, code) | oMLX 0.8.1 (non-greedy, code) | oMLX 0.8.1 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 2,183.5 tok/s<br>Decode: 83.0 tok/s | Prefill: 2,250.1 tok/s<br>Decode: 81.4 tok/s | Prefill: 2,291.9 tok/s<br>Decode: 80.4 tok/s | Prefill: 2,162.4 tok/s<br>Decode: 82.4 tok/s | Prefill: 2,171.3 tok/s<br>Decode: 80.6 tok/s | Prefill: 2,233.5 tok/s<br>Decode: 83.8 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 1,370.3 tok/s<br>Decode: 87.8 tok/s | not run | not run | Prefill: 1,364.4 tok/s<br>Decode: 88.5 tok/s | not run | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5 (greedy, code) | oMLX 0.8.1 (greedy, code) |
+|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 2,241.9 tok/s<br>Decode: 85.1 tok/s | Prefill: 2,159.1 tok/s<br>Decode: 83.6 tok/s |
+| **1K** (`1,024`) `n = 10` | **Prefill: 1,449.3 tok/s**<br>Decode: 89.1 tok/s | Prefill: 1,357.3 tok/s<br>Decode: 85.7 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
+- **Bold** marks a setup that led the other by at least 1.05 times in at least 15 of 20 pairs. No bold means I call that cell level.
 
 ## The pair
 

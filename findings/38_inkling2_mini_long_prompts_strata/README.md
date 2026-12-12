@@ -1,6 +1,6 @@
 # Finding 38. Inkling 2 Mini on Strata 0.2.20, prompts up to 255K tokens
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: [Finding 30](../30_inkling2_mini_strata_0220) timed Inkling 2 Mini on Strata 0.2.20 with prompts of 1K and 4K tokens. This page gives it long prompts, from about 19K tokens up to 255,376, with Strata's DSpark drafter on and off. They are the same prompts as [finding 37](../37_inkling2_mini_long_prompts_mtplx) up to that length. Two things are timed. How long Strata takes to read the prompt, and how fast it writes after that.
 

@@ -1,6 +1,6 @@
 # Finding 20. Inkling 2 Mini on the mlx-serve 26.11.4 pre-release, max and median speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 22 Nov 2026 at 21:24 SGT with drafts off on the sampler and the text check, from a start at 21:16 SGT.
 

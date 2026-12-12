@@ -1,6 +1,6 @@
 # Finding 39. Inkling 2 Mini on MTPLX 2.13.3, the copy task 1.1 times as fast and new code level
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: MTPLX 2.13.3 came out on 24 Nov 2026 at 13:10 SGT. Its notes say code rewrites on Inkling 2 Mini now keep the speed of its copy lane, the path that writes text the model has already seen. Its author's post gives that lane's peak speed on another Mac. I ran 2.13.3 and 2.13.2 back to back on the Bare Speed pack, two starts each, on the same prompts.
 

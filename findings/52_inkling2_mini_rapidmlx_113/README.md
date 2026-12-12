@@ -1,6 +1,6 @@
 # Finding 52. Inkling 2 Mini on Rapid-MLX 1.1.3, 1.5 times as fast as 1.1.1
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Rapid-MLX 1.1.3 came out on 30 Nov 2026 at 07:29 SGT. Its notes say Inkling 2 Mini 4-bit decodes at 80 tok/s on an M5 Max, up from 56. I ran 1.1.3 and 1.1.1 back to back on the same 4-bit weights, two starts each, on the same prompts.
 

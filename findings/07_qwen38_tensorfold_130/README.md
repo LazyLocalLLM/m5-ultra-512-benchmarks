@@ -1,6 +1,6 @@
 # Finding 7. Qwen3.8 27B and Flash Next on TensorFold 1.3.0, pushing the max
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.0 came out on 20 Nov 2026. I ran the two Qwen builds it serves on this Mac the same day, asked three different things of each, and tried a few draft switches. For the 27B model I also ran Apple's own `mlx-lm` on the same weights, so there is a baseline to hold it against.
 

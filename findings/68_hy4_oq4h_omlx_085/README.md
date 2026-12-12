@@ -1,10 +1,32 @@
 # Finding 68. On full Hy4 oQ4h, oMLX 0.8.5 with drafts on wrote one token a reply. 0.8.4 wrote 18.0 tok/s
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oQ4h is the oMLX author's own pack of full Hy4, a 421 GiB model. The summary page showed it on oMLX 0.8.4. I went to refresh it on 0.8.5, the newest stable release, with both releases side by side. With drafting on, as the page runs it, 0.8.5 stopped every reply after one token on my Mac. With drafting off it wrote at the same speed as 0.8.4. So the page keeps 0.8.4 for this pack, now on max fans. It may be my setup, and I say below exactly what I ran.
 
 **On 12 and 13 Dec 2026, oMLX 0.8.5 with its kernels and Lightning MTP on answered every request on full Hy4 oQ4h with one token, 285 of 285 on one start and 34 of 34 on another. Its log printed "[compile] Attempting to compile a function with uncaptured inputs is not allowed" once a request. oMLX 0.8.4 with the same settings wrote 18.0 tok/s on mixed text and 20.9 to 24.3 tok/s on greedy code. With MTP off both releases wrote 12.8 tok/s on mixed text and were level on every test. Hy4-flash and the GLM-5.3 packs draft normally on 0.8.5 here, so I saw this on full Hy4 alone. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell.**
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt | oMLX 0.8.4, drafts on (greedy, code, `n = 10`) | oMLX 0.8.4, drafts on (non-greedy, mixed text, `n = 10`) | oMLX 0.8.5, drafts off (greedy, code, `n = 5`) | oMLX 0.8.5, drafts off (non-greedy, mixed text, `n = 5`) | oMLX 0.8.4, drafts off (greedy, code, `n = 5`) | oMLX 0.8.4, drafts off (non-greedy, mixed text, `n = 5`) |
+|---|---|---|---|---|---|---|
+| **4K** (`4,096`) | Prefill: 698.4 tok/s<br>Decode: 20.9 tok/s | Prefill: 680.3 tok/s<br>Decode: 18.0 tok/s | Prefill: 693.3 tok/s<br>Decode: 12.8 tok/s | Prefill: 677.7 tok/s<br>Decode: 12.8 tok/s | Prefill: 688.6 tok/s<br>Decode: 12.8 tok/s | Prefill: 669.2 tok/s<br>Decode: 12.8 tok/s |
+| **1K** (`1,024`) | Prefill: 461.6 tok/s<br>Decode: 23.6 tok/s | not run | Prefill: 456.4 tok/s<br>Decode: 13.6 tok/s | not run | Prefill: 446.2 tok/s<br>Decode: 13.6 tok/s | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.4, drafts on (greedy, code) |
+|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 677.6 tok/s<br>Decode: 22.6 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 408.4 tok/s<br>Decode: 24.3 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. The column names give the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
+- **oMLX 0.8.5 with drafts on has no column.** It wrote one token a reply, so it has no decode speed. The sections below show what it did.
 
 ## What each start did
 

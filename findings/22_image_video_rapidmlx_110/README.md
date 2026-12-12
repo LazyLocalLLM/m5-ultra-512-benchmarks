@@ -1,6 +1,6 @@
 # Finding 22. Qwen-Image 2.1 and MiniMax H3 video on Rapid-MLX 1.1.0, time per picture and per clip
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 23 Nov 2026 at 20:05 SGT. MiniMax H3 ran again on Rapid-MLX 1.1.0 beside mlx-serve 26.11.3, at 832 by 480, 1344 by 768 and a 10-second clip, in [finding 33](../33_minimax_h3_video_mlxserve_rapidmlx). The 832 by 480 clip took 116.6 s there, against 116.5 s here.
 

@@ -1,6 +1,6 @@
 # Finding 46. mlx-serve 26.11.4, faster on Inkling 2 Mini and DeepSeek V4.1 Flash
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: mlx-serve 26.11.4 came out on 27 Nov 2026 at 08:44 SGT. Its notes say Inkling 2 and DeepSeek V4.1 decode faster on M5 Macs. I ran it back to back with the release before it, on the same weights and the same prompts, two starts each. For Inkling 2 Mini the release before is the pre-release of [finding 20](../20_inkling2_mini_mlxserve_pre). For DeepSeek it is 26.11.3, as in [finding 8](../08_dsv41_mlxserve_26113).
 

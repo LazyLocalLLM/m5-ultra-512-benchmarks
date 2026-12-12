@@ -1,6 +1,6 @@
 # Finding 25. Qwen-Image 2.1 and its Turbo on mlx-serve 26.11.3, against Rapid-MLX 1.1.0
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: mlx-serve also makes pictures, from its author's own 8-bit packs. I timed it on the pictures of [finding 22](../22_image_video_rapidmlx_110), with the same prompt, size, steps and seed, and ran Rapid-MLX again in the same session. Each step of a picture runs the model once, or twice when guidance is on. The two engines decide that differently, so each pair below does the same passes a step on both.
 

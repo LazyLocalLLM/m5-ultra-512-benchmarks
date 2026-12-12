@@ -1,6 +1,6 @@
 # Apple M5 Ultra 512 GB, mlx-lm 0.32.2, Qwen3.8-27B 4-bit
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Results in this skill's format, for its authors to take if they wish. The full report and every raw row are one folder up, in [finding 32](../README.md).
 

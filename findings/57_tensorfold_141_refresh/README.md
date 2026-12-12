@@ -1,6 +1,6 @@
 # Finding 57. TensorFold 1.4.1 against 1.3.8, level on two builds and faster on Flash Next TFQ3
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.4.1 came out on 9 Dec 2026. I ran it against the 1.3.8 program Homebrew kept, on three TensorFold builds the summary page holds, both releases on one morning. Same prompts, same settings, fans at maximum. Two builds wrote at the same speed. The TFQ3 build wrote faster. All three gave the same answers.
 

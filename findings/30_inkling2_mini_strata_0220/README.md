@@ -1,6 +1,6 @@
 # Finding 30. Inkling 2 Mini on Strata 0.2.20, its drafter faster on greedy code and slower on the sampler
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 23 Nov 2026 at 13:49 SGT. llama.cpp's main-branch build b12642 could not load the same GGUF, so there is no same-file reference line. See the GGUF section.
 

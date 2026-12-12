@@ -1,6 +1,6 @@
 # Finding 31. Inkling 2 Mini on Ollama 0.40.17, its drafter 2.3 times as fast, with the thinking hidden
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 23 Nov 2026 at 16:25 SGT with one start at Ollama's default thinking. See that section.
 

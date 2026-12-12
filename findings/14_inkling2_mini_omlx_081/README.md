@@ -1,6 +1,6 @@
 # Finding 14. Inkling 2 Mini on oMLX 0.8.1, max and median speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Thinking Machines released Inkling 2 Mini on 21 Nov 2026. It is a small model that runs some of its layers three times for each token. oMLX 0.8.1 came out the same day and is the first oMLX release that loads it. I ran its two ready builds that afternoon, with the engine's drafts on and off. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

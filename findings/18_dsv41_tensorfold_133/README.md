@@ -1,6 +1,6 @@
 # Finding 18. DeepSeek V4.1 Flash on TensorFold 1.3.3, the release
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 23 Nov 2026 at 09:33 SGT. TensorFold 1.3.4 ran this model against 1.3.3 on one night, in [finding 27](../27_tensorfold_134_refresh). The speed and the text are the same. This page stays as the 1.3.3 record.
 

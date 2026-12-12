@@ -1,6 +1,6 @@
 # Finding 54. Amazon Ergo, 1.1 trillion parameters, runs on one M5 Ultra 512 GB
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Ergo is a very large open model from Amazon. TensorFold packed it into 426.4 GiB, which just fits in this Mac's memory. The engine that runs it is TensorFold code that is not in a release yet. It loads and answers, slowly.
 

@@ -1,6 +1,6 @@
 # Finding 12. Tencent Hy4-flash on oMLX 0.8.1, with thinking off and on
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oMLX 0.8.1 came out on 21 Nov 2026 at 09:17 SGT and is the first oMLX release that loads Hy4-flash. I ran it the same morning on the oMLX author's own 4-bit build. On this engine the thinking switch works, so the model can be timed while it writes a plain answer. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

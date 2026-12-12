@@ -1,6 +1,6 @@
 # Finding 35. MiniMax-H3-Image on mlx-serve 26.11.3, Rapid-MLX 1.1.0 and TensorFold 1.3.4, seconds per picture
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: MiniMax-H3-Image draws a picture from a sentence in 6 steps. Three engines on this Mac can run it. I timed each one drawing the same picture at three sizes, with the maker's settings, and checked every picture's size.
 

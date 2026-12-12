@@ -1,6 +1,6 @@
 # Finding 36. MiniMax H3 video on h3.c, antirez's engine in C and Metal, main at 8974cc05
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: h3.c is a MiniMax H3 engine written from scratch in C with Metal for Apple chips, by antirez. It reads the maker's own full-size files and, by its README, makes a video with sound from one command. I timed it at four of its settings, from its quickest to its slow reference, at two sizes.
 

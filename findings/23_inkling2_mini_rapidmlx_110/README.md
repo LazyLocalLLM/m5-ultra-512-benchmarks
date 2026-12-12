@@ -1,6 +1,6 @@
 # Finding 23. Inkling 2 Mini on Rapid-MLX 1.1.0, max and median speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Rapid-MLX 1.1.0 added Inkling 2 Mini to its catalog. Its catalog names the pack, mlx-community's 4-bit, and turns speculative decoding off for it. I served it by the catalog name with those settings. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

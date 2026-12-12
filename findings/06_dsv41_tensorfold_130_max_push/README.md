@@ -1,6 +1,6 @@
 # Finding 6. DeepSeek V4.1 Flash on TensorFold 1.3.0, pushing the max
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Finding 4 compared TensorFold 1.3.0 with the version before it. Here I tried six draft settings on 1.3.0 to see how high the top speed goes, and asked three different things of the default setup. The answer is that the defaults are already the top, and that what you ask moves the number far more than any switch.
 

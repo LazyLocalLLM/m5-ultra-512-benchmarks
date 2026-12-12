@@ -1,6 +1,6 @@
 # Finding 8. DeepSeek V4.1 Flash on mlx-serve 26.11.3, pushing the max
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: mlx-serve 26.11.3 came out on 20 Nov 2026. I ran DeepSeek V4.1 Flash on it the same day, with the new warm-up flag its help recommends for benchmarks. I asked three different things of it on two server starts, and I tried one pinned draft depth.
 

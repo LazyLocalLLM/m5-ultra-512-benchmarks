@@ -1,10 +1,31 @@
 # Finding 60. Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: I have my own engine build for the full GLM-5.3 model, published at [LazyLocalLLM/glm53-m5-ultra](https://github.com/LazyLocalLLM/glm53-m5-ultra). Until now it was only measured with its own scripts. Here it runs on the same harness, the same prompts and the same tests as every other engine on this page. It is my own work, so read it with that in mind. The rows are in this folder for anyone to check.
 
 **glm53-m5-ultra at profile opt-v8b wrote full GLM-5.3 4-bit at 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s, measured on older oMLX releases with stock fans, so that is not a like-for-like pair. The same-day pair with oMLX 0.8.5 is in [finding 63](../63_glm53_own_engine_vs_omlx_085). It read a cold 4K prompt at about 1,010 tok/s and peaked at 396.0 GiB of memory. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | glm53-m5-ultra opt-v8b (greedy, code) | glm53-m5-ultra opt-v8b (non-greedy, code) | glm53-m5-ultra opt-v8b (non-greedy, mixed text) |
+|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,010.0 tok/s<br>Decode: 47.6 tok/s | Prefill: 1,015.1 tok/s<br>Decode: 44.8 tok/s | Prefill: 999.7 tok/s<br>Decode: 39.0 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 721.7 tok/s<br>Decode: 50.9 tok/s | not run | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | glm53-m5-ultra opt-v8b (greedy, code) |
+|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,009.3 tok/s<br>Decode: 50.8 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 723.7 tok/s<br>Decode: 51.9 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
 
 ## The speeds
 

@@ -1,6 +1,6 @@
 # Finding 1. TensorFold with a draft model on Qwen3.8-27B 4-bit
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: A small draft model guesses the next few words and the big model checks them. When the guesses are right the big model writes much faster. I measured how much faster on one Mac.
 

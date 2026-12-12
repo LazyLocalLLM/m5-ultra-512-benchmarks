@@ -1,10 +1,32 @@
 # Finding 63. Full GLM-5.3 4-bit, my own engine and oMLX 0.8.5 on the same day
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: [Finding 60](../60_glm53_own_engine_optv8b) put my own GLM-5.3 engine on this bench and set it beside oMLX figures from three weeks earlier, taken on older releases with the fans left alone. That was not a fair pair. Here both engines run on one day, with the same weights, the same draft head, the same prompts, the same request and the fans at maximum. One of the two engines is mine, so read it with that in mind. Every row is in this folder for anyone to check.
 
 **On full GLM-5.3 4-bit with the Inferencer Labs draft head, my engine glm53-m5-ultra at profile opt-v8b wrote 39.5 tok/s on mixed text and 48.0 to 51.7 tok/s on greedy code. oMLX 0.8.5 with its kernels wrote 26.0 and 27.9 to 34.9 on the same prompts. Prompt by prompt my engine was faster in 120 of 120 pairs, and the middle pair ratios run 1.41 to 1.71 over six tests. It also read a cold 4K prompt at 997.5 to 1,022.2 tok/s against 670.8 to 709.8. The two engines did not run on equal settings in every respect. Mine is a profile tuned for this one model and was started with a context of 32,768. oMLX ran at its release defaults with drafts on, and its serve line takes no context setting. Four other oMLX draft settings, tried the same afternoon, did not beat its defaults. oMLX 0.8.5 is faster here than the older oMLX lines finding 60 showed. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, two fresh starts an engine, 12 Dec 2026.**
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | glm53-m5-ultra opt-v8b (greedy, code) | glm53-m5-ultra opt-v8b (non-greedy, code) | glm53-m5-ultra opt-v8b (non-greedy, mixed text) | oMLX 0.8.5 (greedy, code) | oMLX 0.8.5 (non-greedy, code) | oMLX 0.8.5 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | **Prefill: 1,014.7 tok/s**<br>**Decode: 48.0 tok/s** | **Prefill: 1,021.5 tok/s**<br>**Decode: 44.7 tok/s** | **Prefill: 1,002.3 tok/s**<br>**Decode: 39.5 tok/s** | Prefill: 709.5 tok/s<br>Decode: 27.9 tok/s | Prefill: 671.0 tok/s<br>Decode: 28.6 tok/s | Prefill: 673.6 tok/s<br>Decode: 26.0 tok/s |
+| **1K** (`1,024`) `n = 10` | **Prefill: 735.5 tok/s**<br>**Decode: 51.2 tok/s** | not run | not run | Prefill: 570.7 tok/s<br>Decode: 34.9 tok/s | not run | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | glm53-m5-ultra opt-v8b (greedy, code) | oMLX 0.8.5 (greedy, code) |
+|---|---|---|
+| **4K** (`4,096`) `n = 10` | **Prefill: 1,019.3 tok/s**<br>**Decode: 49.9 tok/s** | Prefill: 709.7 tok/s<br>Decode: 29.5 tok/s |
+| **1K** (`1,024`) `n = 10` | **Prefill: 734.8 tok/s**<br>**Decode: 51.7 tok/s** | Prefill: 571.4 tok/s<br>Decode: 34.3 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
+- **Bold** marks a setup that led the other by at least 1.05 times in at least 15 of 20 pairs. No bold means I call that cell level.
 
 ## The pair
 

@@ -1,6 +1,6 @@
 # Finding 5. DeepSeek V4.1 Flash on oMLX 0.8.0, pushing the max
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Finding 3 measured this model on oMLX at its default settings. Here I tried a few switches to see how high the top speed goes. I also asked three different things of the same setup, because the top speed depends more on what you ask than on any switch.
 

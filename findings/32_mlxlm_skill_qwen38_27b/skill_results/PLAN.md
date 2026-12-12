@@ -1,6 +1,6 @@
 # Plan, Apple M5 Ultra 512 GB, mlx-lm 0.32.2, Qwen3.8-27B 4-bit
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ## Question
 

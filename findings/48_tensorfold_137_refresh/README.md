@@ -1,6 +1,6 @@
 # Finding 48. TensorFold 1.3.7 against 1.3.5 on four builds, level on Qwen, GLM-5.3 Flash a little faster
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.7 came out on 28 Nov 2026. I ran it against the 1.3.5 program Homebrew kept, on four TensorFold builds the summary page holds, both releases on one morning. Same prompts, same settings. Three Qwen builds wrote at the same speed. GLM-5.3 Flash wrote a little faster on short replies. The answers matched.
 

@@ -1,6 +1,6 @@
 # Finding 28. Strata 0.2.20 on Qwen3.8 Flash Next IQ3_S, level with 0.2.19, and its saved draft table
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Strata 0.2.20 came out on 23 Nov 2026 at 07:20 SGT. [Finding 24](../24_qwen38_flash_next_strata_0219) measured 0.2.19 at 02:22 SGT, so I reran its lines on 0.2.20 and ran both releases back to back from 08:42 SGT. On the way I found a second thing. Strata saves a table of what each draft size costs on this Mac, learned from a setting's first requests, and every later start reads it. Which table a start reads moved its speed more than the release did.
 

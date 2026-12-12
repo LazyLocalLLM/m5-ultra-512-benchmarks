@@ -1,6 +1,6 @@
 # Finding 13. DeepSeek V4.1 Flash with 1 to 8 users on one Mac, mlx-serve 26.11.3
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Every finding before this one times one user. Here I asked what happens when 2, 4 or 8 people ask at once. I borrowed the test from a public write-up of two Mac Studios joined by cable, so that one Mac with 512 GB can be read against it. The questions are short and open, and the model thinks at its highest effort. With several users the engine's drafts hardly land, so those rows are close to plain decoding. With one user it kept about one drafted token a round.
 

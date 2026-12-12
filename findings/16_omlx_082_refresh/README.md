@@ -1,6 +1,6 @@
 # Finding 16. Five models on oMLX 0.8.2, a version refresh
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oMLX 0.8.2 came out on 21 Nov 2026 at 12:20 SGT. Its notes call it a hotfix for click positions on screenshots and say everything else is the same as 0.8.1. My rule is to run the newest stable release, so I reran my default oMLX lines on it. One fresh server start a setting, with the same settings and the same texts as before. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

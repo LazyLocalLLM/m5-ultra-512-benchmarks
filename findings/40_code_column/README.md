@@ -1,6 +1,6 @@
 # Finding 40. The code column, 17 models writing new code with their own sampler
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: The summary showed two speeds a model. Max is greedy decoding on code, the top speed. Median is the model's own sampler on mixed text, closer to daily use. Neither is how a coding agent runs, with the model's own sampler while it writes code. This adds that speed as a third column, for every model on this Mac's disk.
 

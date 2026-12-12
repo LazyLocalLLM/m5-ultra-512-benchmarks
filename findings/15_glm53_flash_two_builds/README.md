@@ -1,6 +1,6 @@
 # Finding 15. GLM-5.3 Flash, an all-4-bit build against a mixed 4-bit and 8-bit build
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: A model can be stored at 4 bits a weight everywhere, or with some parts kept at 8 bits. People ask whether the 8-bit parts buy quality, and whether they cost speed. Two public builds of GLM-5.3 Flash differ in just that way. I ran both on the same two engines, with the engines' drafts on and off, and I scored how well each build predicts the same fixed text.
 

@@ -1,6 +1,6 @@
 # Finding 44. Inkling 2 Mini on oMLX 0.8.4, 1.4 to 1.6 times as fast as 0.8.3
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: oMLX 0.8.4 came out on 26 Nov 2026 at 21:37 SGT. Its notes say Inkling 2 Mini got much faster, from new fused Metal kernels. I ran 0.8.4 and 0.8.3 back to back on the same weights, two starts each, on the same prompts, for three setups that sit on the summary page.
 

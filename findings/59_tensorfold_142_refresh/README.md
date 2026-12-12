@@ -1,6 +1,6 @@
 # Finding 59. TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.4.2 came out on 10 Dec 2026. I ran it against the older TensorFold program the summary page still showed for three builds, both releases on the same day. Same prompts, same settings, fans at maximum. On GLM-5.3 Flash the new release reads the prompt much faster, so the first word arrives sooner. Writing speed did not change on any of the three. All three gave the same answers.
 

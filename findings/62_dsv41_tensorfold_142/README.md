@@ -1,10 +1,32 @@
 # Finding 62. TensorFold 1.4.2 writes level with 1.3.4 on DeepSeek V4.1 Flash, the maker's own files
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: The summary page still showed DeepSeek V4.1 Flash on TensorFold 1.3.4, timed on 23 Nov 2026 with the Mac's fans left alone. TensorFold 1.4.2 came out on 10 Dec 2026. I ran both releases on the same day, on the same prompts, with the fans at maximum. Nothing changed that I can call. The line on the summary page moves to 1.4.2.
 
 **TensorFold 1.4.2 wrote DeepSeek V4.1 Flash 1017, the maker's own files, at 108.6 tok/s on greedy code and 73.4 tok/s on mixed text with its own sampler. Against 1.3.4 on the same day the middle pair ratios run 1.00 to 1.05 over six tests and 120 pairs, which I read as level. Reading a 4K prompt is level at about 1,170 tok/s, and a 64K prompt reads at 1,541.0 tok/s on 1.4.2. 250 of 250 short greedy answers match 1.3.4. No throttling in five starts. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.4.2 (non-greedy, code) | TensorFold 1.4.2 (non-greedy, mixed text) | TensorFold 1.3.4 (greedy, code) | TensorFold 1.3.4 (non-greedy, code) | TensorFold 1.3.4 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,169.3 tok/s<br>Decode: 102.0 tok/s | Prefill: 1,170.1 tok/s<br>Decode: 94.5 tok/s | Prefill: 1,169.6 tok/s<br>Decode: 72.0 tok/s | Prefill: 1,172.1 tok/s<br>Decode: 94.9 tok/s | Prefill: 1,173.0 tok/s<br>Decode: 87.7 tok/s | Prefill: 1,172.2 tok/s<br>Decode: 71.8 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 745.3 tok/s<br>Decode: 100.6 tok/s | not run | not run | Prefill: 744.3 tok/s<br>Decode: 101.9 tok/s | not run | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.4.2 (greedy, code) | TensorFold 1.3.4 (greedy, code) |
+|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,171.6 tok/s<br>Decode: 108.9 tok/s | Prefill: 1,173.6 tok/s<br>Decode: 102.3 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 746.6 tok/s<br>Decode: 102.8 tok/s | Prefill: 744.6 tok/s<br>Decode: 103.2 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
+- No cell is bold, because neither setup led the other by 1.05 times in 15 of 20 pairs.
 
 ## Both releases, the same day
 

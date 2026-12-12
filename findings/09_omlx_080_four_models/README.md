@@ -1,6 +1,6 @@
 # Finding 9. Four more models on oMLX 0.8.0, max and median speed
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: My older lines for these four models came from oMLX 0.7.3 or from an unreleased commit. I reran them on oMLX 0.8.0, the latest stable release when these ran. oMLX 0.8.1 came out on 21 Nov 2026 at 09:17 SGT, after the last run here, and I have not run it yet. Each model gets two figures. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.
 

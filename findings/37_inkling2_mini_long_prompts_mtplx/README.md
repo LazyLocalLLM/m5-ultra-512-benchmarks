@@ -1,6 +1,6 @@
 # Finding 37. Inkling 2 Mini on MTPLX 2.13.2, prompts near 1M tokens
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 24 Nov 2026 at 12:32 SGT with a link to finding 38, the same prompts on Strata.
 

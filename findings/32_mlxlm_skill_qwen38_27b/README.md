@@ -1,6 +1,6 @@
 # Finding 32. mlx-lm 0.32.2 on Qwen3.8-27B 4-bit, the inference-optimisation skill's levers
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: The [inference-optimisation skill](https://github.com/sybil-solutions/inference-optimisation-skill) is a method for making a model server faster. Work out the ceiling, change one thing at a time, and check each change against a control before and after. I ran it on `mlx-lm`, Apple's own reference server and this bench's baseline, with Qwen3.8-27B 4-bit on an M5 Ultra 512 GB. I used my own harness for the numbers, and the skill's script once as a cross-check.
 

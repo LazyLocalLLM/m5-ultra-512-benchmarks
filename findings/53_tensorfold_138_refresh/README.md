@@ -1,6 +1,6 @@
 # Finding 53. TensorFold 1.3.8 against 1.3.7 on four builds, level
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: TensorFold 1.3.8 came out on 2 Dec 2026. I ran it against the 1.3.7 program Homebrew kept, on four TensorFold builds the summary page holds, both releases on one morning. Same prompts, same settings, fans at maximum. The two releases wrote at the same speed and gave the same answers.
 

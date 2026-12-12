@@ -1,6 +1,6 @@
 # Finding 33. MiniMax H3 video on mlx-serve 26.11.3 and Rapid-MLX 1.1.0, seconds per clip
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: MiniMax H3 makes a short video with sound from a sentence. Two engines on this Mac serve it. mlx-serve runs its author's 8-bit pack, and Rapid-MLX runs the maker's own full-precision weights. I timed each one making the same clips, at the sizes and lengths other people use when they time H3, and checked each clip's frames and size.
 

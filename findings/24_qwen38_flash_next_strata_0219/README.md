@@ -1,6 +1,6 @@
 # Finding 24. Qwen3.8 Flash Next IQ3_S on Strata 0.2.19, MTP on and off, against llama.cpp on the same files
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 Updated on 23 Nov 2026 at 11:04 SGT. The second start of setup's config, 173.8 against the first's 183.3, came from Strata's saved draft table. The first start wrote it and the second read it. [Finding 28](../28_qwen38_flash_next_strata_0220) shows this, and finds Strata 0.2.20 level with 0.2.19. This page stays as the 0.2.19 record.
 

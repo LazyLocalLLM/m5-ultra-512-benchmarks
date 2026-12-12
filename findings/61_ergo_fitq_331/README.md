@@ -1,12 +1,33 @@
 # Finding 61. Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac, 31.1 tok/s on mixed text and up to 51.8 on code
 
-By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
+By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
 ELI5: Amazon Ergo is a 1.1 trillion parameter model. Its own files are too big for a 512 GB Mac. botdevhq squeezed it to 426 GiB in a format called FITQ and wrote an engine that reads it. I ran that pack on that engine, on the same harness and prompts as every other model on this page. It is the first of several Ergo packs I am putting through the same tests.
 
 **The FITQ 3.31 bpw pack of Amazon Ergo wrote 31.1 tok/s with the model's own sampler on mixed text and 43.9 to 51.8 tok/s on greedy code, the middle of 10 runs over two starts, on botdevhq's fork of TensorFold's mlx_tf with the DSpark drafter. It read a 4K prompt at about 1,220 tok/s and peaked at 443.0 GiB of memory. Its author publishes a KL divergence of 0.0137 against Amazon's MXFP8 files. Four of 40 greedy code replies ended early with a tool-call finish, and the GPU was throttled for about 3% of each long start with the fans at maximum. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell, 12 Dec 2026.**
 
 ![Bars of writing speed in tokens per second for Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac Studio M5 Ultra 512 GB, thinking off, the middle of 10 runs a bar. Mixed text 31.1. New code with the model's own sampler 44.3. Greedy code at a 1K prompt 43.9 and at 4K 45.2. Greedy code with replies up to 2,048 tokens, 45.4 at 1K and 51.8 at 4K.](chart_write.png)
+
+## Prefill and decode at a glance
+
+ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Ergo FITQ 3.31 bpw (greedy, code) | Ergo FITQ 3.31 bpw (non-greedy, code) | Ergo FITQ 3.31 bpw (non-greedy, mixed text) |
+|---|---|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,227.7 tok/s<br>Decode: 45.2 tok/s | Prefill: 1,224.4 tok/s<br>Decode: 44.3 tok/s | Prefill: 1,216.0 tok/s<br>Decode: 31.1 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 956.6 tok/s<br>Decode: 43.9 tok/s | not run | not run |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Ergo FITQ 3.31 bpw (greedy, code) |
+|---|---|
+| **4K** (`4,096`) `n = 10` | Prefill: 1,221.6 tok/s<br>Decode: 51.8 tok/s |
+| **1K** (`1,024`) `n = 10` | Prefill: 955.8 tok/s<br>Decode: 45.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
 
 ## Decode and prefill
 
