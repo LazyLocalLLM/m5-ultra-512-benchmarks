@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 16:26 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 17:56 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 33 models, 583 setups and 61 findings.
-- **Newest finding.** Finding 64, 12 Dec 2026. [oMLX 0.8.5 writes level with 0.8.1 on GLM-5.3 Flash 4-bit and reads the prompt a little faster](findings/64_glm53_flash_omlx_085).
+- **Coverage.** 33 models, 589 setups and 62 findings.
+- **Newest finding.** Finding 65, 12 Dec 2026. [oMLX 0.8.5 writes level with 0.8.3 on GLM-5.3 Flash oQ4e and reads the prompt 1.07 to 1.10 times as fast](findings/65_glm53_flash_oq4e_omlx_085).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -84,7 +84,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [4-bit](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP) | none | **106.5** | **84.7** | **93.7** | **2,344.0**, 4K mixed prompt, on oMLX 0.8.5 with its kernels | **177.8**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.4.2 | [59](findings/59_tensorfold_142_refresh), [64](findings/64_glm53_flash_omlx_085), [51](findings/51_peak_memory) |
-| [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | none | **84.9** | **70.1** |  | **2,173.5**, 4K mixed prompt, on oMLX 0.8.3 with its kernels | not measured yet |  | answer for max, reasoning for median | stock fans | TensorFold 1.3.4 for max, oMLX 0.8.3 with its kernels for median | [27](findings/27_tensorfold_134_refresh), [26](findings/26_omlx_083_refresh) |
+| [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | none | **84.9** | **67.7** | **68.4** | **2,343.7**, 4K mixed prompt, on oMLX 0.8.5 with its kernels | **177.9** | 256 GB | answer for max, reasoning for median | stock fans for max, max fans for median, max fans for code | TensorFold 1.3.4 for max, oMLX 0.8.5 with its kernels for median | [27](findings/27_tensorfold_134_refresh), [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | none | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | oMLX 0.7.3 with its kernels | [2](findings/02_ten_models_4k_to_1m) |
 
 #### DeepSeek V4.1 Flash 1017
@@ -771,25 +771,29 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>GLM-5.3 Flash, oQ4e</b>, 34 setups</summary>
+<summary><b>GLM-5.3 Flash, oQ4e</b>, 40 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
 | max | TensorFold 1.3.4, MTP drafts, thinking off, a build made for another engine, stock fans | greedy, temperature 0 | 4K code | 2,048 | 84.9 | 75.7 to 99.6 | 5 | 2026-11-23 | `785a47562751` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.3, MTP drafts, thinking off, a build made for another engine, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 84.8 | 80.4 to 85.9 | 5 | 2026-11-22 | `0d05d0d3d24c` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.2, MTP drafts, thinking off, a build made for another engine, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 82.9 | 77.1 to 89.2 | 5 | 2026-11-21 | `787aea383796` | [15](findings/15_glm53_flash_two_builds) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reply is reasoning text, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 81.3 | 79.9 to 83.8 | 5 | 2026-12-12 | `c0a84399a0f1` | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | max | TensorFold 1.3.3, MTP drafts, thinking off, a build made for another engine, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 81.2 | 76.6 to 83.6 | 5 | 2026-11-22 | `0d05d0d3d24c` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.2, MTP drafts, thinking off, a build made for another engine, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 80.7 | 74.5 to 84.5 | 5 | 2026-11-21 | `787aea383796` | [15](findings/15_glm53_flash_two_builds) |
 | max | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 80.2 | 68.4 to 87.6 | 5 | 2026-11-21 | `8f12a00bcc4f` | [9](findings/09_omlx_080_four_models) |
 | max | oMLX 0.8.1 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 78.7 | 73.7 to 86.2 | 5 | 2026-11-21 | `421e19a82f36` | [15](findings/15_glm53_flash_two_builds) |
 | max | TensorFold 1.3.4, MTP drafts, thinking off, a build made for another engine, stock fans | greedy, temperature 0 | 1K code | 2,048 | 78.3 | 77.3 to 85.3 | 5 | 2026-11-23 | `785a47562751` | [27](findings/27_tensorfold_134_refresh) |
-| max | oMLX 0.8.3 with its kernels, MTP on, default depth, reply is reasoning text, stock fans | greedy, temperature 0 | 1K code | 2,048 | 77.4 | 71.2 to 82.5 | 5 | 2026-11-23 | `42c428b2af1f` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.3 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 77.4 | 71.2 to 82.5 | 5 | 2026-11-23 | `42c428b2af1f` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reply is reasoning text, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 76.4 | 70.7 to 81.3 | 5 | 2026-12-12 | `c0a84399a0f1` | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | max | oMLX 0.8.2 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 76.0 | 72.9 to 78.8 | 5 | 2026-11-21 | `34ae658e42ba` | [16](findings/16_omlx_082_refresh) |
 | max | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 74.7 | 68.9 to 81.3 | 5 | 2026-11-21 | `8f12a00bcc4f` | [9](findings/09_omlx_080_four_models) |
 | max | oMLX 0.8.2 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 73.9 | 69.3 to 81.1 | 5 | 2026-11-21 | `34ae658e42ba` | [16](findings/16_omlx_082_refresh) |
-| max | oMLX 0.8.3 with its kernels, MTP on, default depth, reply is reasoning text, stock fans | greedy, temperature 0 | 4K code | 2,048 | 73.6 | 66.3 to 77.4 | 5 | 2026-11-23 | `42c428b2af1f` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.3 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 73.6 | 66.3 to 77.4 | 5 | 2026-11-23 | `42c428b2af1f` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reply is reasoning text, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 73.5 | 70.7 to 82.6 | 5 | 2026-12-12 | `c0a84399a0f1` | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | max | oMLX 0.8.1 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 73.4 | 66.6 to 77.3 | 5 | 2026-11-21 | `421e19a82f36` | [15](findings/15_glm53_flash_two_builds) |
 | max | oMLX 0.8.0 with its kernels, MTP on, fixed depth 4, reply is reasoning text, stock fans | greedy, temperature 0 | 1K code | 2,048 | 71.7 | 66.4 to 80.9 | 5 | 2026-11-21 | `605e0068ff28` | [9](findings/09_omlx_080_four_models) |
+| max | oMLX 0.8.5 with its kernels, MTP on, default depth, reply is reasoning text, same-day start b, max fans | greedy, temperature 0 | 4K code | 512 | 70.5 | 66.4 to 79.1 | 5 | 2026-12-12 | `c0a84399a0f1` | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | max | oMLX 0.8.0 with its kernels, MTP on, fixed depth 4, reply is reasoning text, stock fans | greedy, temperature 0 | 4K code | 2,048 | 68.9 | 62.1 to 74.9 | 5 | 2026-11-21 | `605e0068ff28` | [9](findings/09_omlx_080_four_models) |
 | max | oMLX 0.8.1 with its kernels, MTP off, reply is reasoning text, stock fans | greedy, temperature 0 | 1K code | 512 | 51.7 | 51.0 to 51.8 | 5 | 2026-11-21 | `9ab8740acc17` | [15](findings/15_glm53_flash_two_builds) |
 | max | TensorFold 1.3.2, no drafts, thinking off, a build made for another engine, stock fans | greedy, temperature 0 | 1K code | 512 | 50.9 | 50.5 to 51.0 | 5 | 2026-11-21 | `06d0073eb3e8` | [15](findings/15_glm53_flash_two_builds) |
@@ -802,13 +806,15 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | counting toy | TensorFold 1.3.3, MTP drafts, thinking off, a build made for another engine, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 94.4 | 87.7 to 95.9 | 5 | 2026-11-22 | `0d05d0d3d24c` | [19](findings/19_tensorfold_133_refresh) |
 | counting toy | TensorFold 1.3.4, MTP drafts, thinking off, a build made for another engine, stock fans | greedy, temperature 0 | 1K code | 512 | 91.3 | 81.5 to 97.6 | 5 | 2026-11-23 | `785a47562751` | [27](findings/27_tensorfold_134_refresh) |
 | median | oMLX 0.8.2 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 70.9 | 64.9 to 73.7 | 5 | 2026-11-21 | `34ae658e42ba` | [16](findings/16_omlx_082_refresh) |
-| median | oMLX 0.8.3 with its kernels, MTP on, default depth, reply is reasoning text, stock fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 70.1 | 69.6 to 73.4 | 5 | 2026-11-23 | `42c428b2af1f` | [26](findings/26_omlx_083_refresh) |
+| median | oMLX 0.8.3 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 70.1 | 69.6 to 73.4 | 5 | 2026-11-23 | `42c428b2af1f` | [26](findings/26_omlx_083_refresh) |
 | median | oMLX 0.8.1 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 69.7 | 66.9 to 73.3 | 5 | 2026-11-21 | `421e19a82f36` | [15](findings/15_glm53_flash_two_builds) |
 | median | oMLX 0.7.3 with its kernels, MTP on, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 68.8 | 61.0 to 76.1 | 5 | 2026-11-17 | `8453ec3a372d` | [2](findings/02_ten_models_4k_to_1m) |
 | median | oMLX 0.8.0 with its kernels, MTP on, default depth, reply is reasoning text, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 67.8 | 63.2 to 72.2 | 5 | 2026-11-21 | `8f12a00bcc4f` | [9](findings/09_omlx_080_four_models) |
+| median | oMLX 0.8.5 with its kernels, MTP on, default depth, reply is reasoning text, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 67.7 | 66.3 to 87.9 | 5 | 2026-12-12 | `c0a84399a0f1` | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | median | TensorFold 1.3.2, MTP drafts, thinking off, a build made for another engine, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 67.5 | 64.3 to 70.0 | 5 | 2026-11-21 | `787aea383796` | [15](findings/15_glm53_flash_two_builds) |
 | median | TensorFold 1.3.4, MTP drafts, thinking off, a build made for another engine, stock fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 65.9 | 63.2 to 66.3 | 5 | 2026-11-23 | `785a47562751` | [27](findings/27_tensorfold_134_refresh) |
 | median | TensorFold 1.3.3, MTP drafts, thinking off, a build made for another engine, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 64.9 | 64.2 to 69.7 | 5 | 2026-11-22 | `0d05d0d3d24c` | [19](findings/19_tensorfold_133_refresh) |
+| code, own sampler | oMLX 0.8.5 with its kernels, MTP on, default depth, reply is reasoning text, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 68.4 | 65.8 to 77.7 | 5 | 2026-12-12 | `c0a84399a0f1` | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 
 </details>
 
@@ -1067,6 +1073,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 65. [oMLX 0.8.5 writes level with 0.8.3 on GLM-5.3 Flash oQ4e and reads the prompt 1.07 to 1.10 times as fast](findings/65_glm53_flash_oq4e_omlx_085)
+
+Runs of 12 Dec 2026. oMLX 0.8.5 with its kernels on GLM-5.3 Flash oQ4e, the oMLX author's own pack, beside 0.8.3 on the same day. It wrote 67.5 tok/s on mixed text and 71.7 to 80.8 on greedy code. Middle pair ratios 0.99 to 1.08 over six tests and 120 pairs, which I read as level. A cold 4K prompt read at 2,258.8 to 2,340.9 tok/s, 1.07 to 1.08 times 0.8.3, and a 1K prompt 1.10 times. 250 of 250 short greedy answers match. Every timed reply was reasoning text on both releases. Peak memory 177.9 to 178.4 GiB. The oMLX lines for this pack move from 0.8.3 on stock fans to 0.8.5 on max fans. Max fans, one user, 12 Dec 2026.
 
 ### 64. [oMLX 0.8.5 writes level with 0.8.1 on GLM-5.3 Flash 4-bit and reads the prompt a little faster](findings/64_glm53_flash_omlx_085)
 
