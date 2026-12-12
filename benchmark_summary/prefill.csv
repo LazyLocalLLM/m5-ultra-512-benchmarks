@@ -116,11 +116,14 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Hy4-flash, 8-bit",TensorFold/Hy4-flash-MLX-8bit-MTP,,1129.1,1118.9,1161.7,5,1,code,4096,TensorFold 1.3.2,2026-11-21,10_hy4_flash_tensorfold_132,b8e543b952e1
 "Hy4-flash, 8-bit",TensorFold/Hy4-flash-MLX-8bit-MTP,,1130.0,1088.1,1142.1,5,1,mixed,4096,TensorFold 1.3.2,2026-11-21,10_hy4_flash_tensorfold_132,b8e543b952e1
 "Hy4-flash, 8-bit",TensorFold/Hy4-flash-MLX-8bit-MTP,,1075.5,887.3,1147.4,10,2,mixed,4096,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,998afef57c31 bfcced24637c
+"Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,1756.1,1729.6,2331.6,10,1,code,1024,oMLX 0.8.5 with its kernels,2026-12-12,67_hy4_flash_oq4h_omlx_085,d96075cdbc19
 "Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,1554.8,1527.5,2071.5,20,1,code,1024,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,0d2a17ccad56
 "Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,1097.5,915.7,1287.3,40,3,code,1024,oMLX 0.8.1 with its kernels,2026-11-21,12_hy4_flash_omlx_081,0404d67792d9 7a70518485cc 7b6ccfb9c907
+"Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,2484.3,2383.6,2557.8,15,1,code,4096,oMLX 0.8.5 with its kernels,2026-12-12,67_hy4_flash_oq4h_omlx_085,d96075cdbc19
 "Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,2250.9,1980.3,2318.5,20,1,code,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,0d2a17ccad56
 "Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,1525.9,1412.3,1552.1,40,3,code,4096,oMLX 0.8.1 with its kernels,2026-11-21,12_hy4_flash_omlx_081,0404d67792d9 7a70518485cc 7b6ccfb9c907
-"Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,yes,2302.3,2052.8,2320.6,5,1,mixed,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,0d2a17ccad56
+"Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,yes,2555.5,2372.5,2575.2,5,1,mixed,4096,oMLX 0.8.5 with its kernels,2026-12-12,67_hy4_flash_oq4h_omlx_085,d96075cdbc19
+"Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,2302.3,2052.8,2320.6,5,1,mixed,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,0d2a17ccad56
 "Hy4-flash, oQ4h",Jundot/Hy4-flash-oQ4h-mtp,,1498.1,1451.9,1530.1,15,3,mixed,4096,oMLX 0.8.1 with its kernels,2026-11-21,12_hy4_flash_omlx_081,0404d67792d9 7a70518485cc 7b6ccfb9c907
 "Inkling 2 Mini, oQ4e",mlx-community/Inkling-2-Mini-oQ4e-mtp,,3279.7,3104.5,3997.6,10,2,code,1024,oMLX 0.8.5 with its kernels,2026-12-04,55_inkling2_mini_omlx_085,05d34324be38 f8844d1d2069
 "Inkling 2 Mini, oQ4e",mlx-community/Inkling-2-Mini-oQ4e-mtp,,2151.1,2074.3,2529.9,10,1,code,1024,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,1e9d52ecfc69

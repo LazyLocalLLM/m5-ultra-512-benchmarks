@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 19:25 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 20:37 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 34 models, 619 setups and 65 findings.
-- **Newest finding.** Finding 66, 12 Dec 2026. [TensorFold 1.4.2 on GLM-5.3 Flash oQ4e, the pack's own drafts beside the DFlash2 draft model](findings/66_glm53_flash_oq4e_tensorfold_142).
+- **Coverage.** 34 models, 625 setups and 66 findings.
+- **Newest finding.** Finding 67, 12 Dec 2026. [oMLX 0.8.5 is 1.08 to 1.14 times as fast as 0.8.3 on Hy4-flash oQ4h, and its greedy answers changed](findings/67_hy4_flash_oq4h_omlx_085).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -103,7 +103,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 | Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | oMLX 0.8.3 with its kernels for max, oMLX 0.8.1 with its kernels for median | none | **76.2** | **54.0** |  | **2,302.3**, 4K mixed prompt | not measured yet |  | answer for max, reasoning for median | stock fans | [26](findings/26_omlx_083_refresh), [12](findings/12_hy4_flash_omlx_081) |
+| [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | oMLX 0.8.5 with its kernels | none | **86.9** | **59.7** | **75.5** | **2,555.5**, 4K mixed prompt | **128.2** | 256 GB | answer | max fans | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 | [4-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP) | TensorFold 1.3.4 for max, TensorFold 1.4.2 for code | none | **79.0** | **51.6** | **47.6** | **1,658.6**, 1K code prompt | **121.0**, weights on disk, on TensorFold 1.3.7 | 256 GB | reasoning | stock fans for max, stock fans for median, max fans for code | [27](findings/27_tensorfold_134_refresh), [59](findings/59_tensorfold_142_refresh), [51](findings/51_peak_memory) |
 | [8-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-8bit-MTP) | TensorFold 1.3.3 | none | **55.2** | **44.8** |  | **1,235.8**, 1K code prompt | not measured yet |  | reasoning | stock fans | [19](findings/19_tensorfold_133_refresh) |
 
@@ -926,16 +926,20 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>Hy4-flash, oQ4h</b>, 24 setups</summary>
+<summary><b>Hy4-flash, oQ4h</b>, 30 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.5 with its kernels, Lightning MTP on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 86.9 | 77.5 to 88.4 | 5 | 2026-12-12 | `d96075cdbc19` | [67](findings/67_hy4_flash_oq4h_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, Lightning MTP on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 82.8 | 80.4 to 86.0 | 5 | 2026-12-12 | `d96075cdbc19` | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 | max | oMLX 0.8.2 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 76.8 | 72.5 to 78.4 | 5 | 2026-11-21 | `fab79618854c` | [16](findings/16_omlx_082_refresh) |
-| max | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 76.2 | 67.5 to 78.5 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 76.2 | 67.5 to 78.5 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
 | max | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 75.6 | 72.7 to 76.8 | 5 | 2026-11-21 | `61f1f5a70d04` | [12](findings/12_hy4_flash_omlx_081) |
 | max | oMLX 0.8.2 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 75.1 | 68.0 to 79.3 | 5 | 2026-11-21 | `fab79618854c` | [16](findings/16_omlx_082_refresh) |
+| max | oMLX 0.8.5 with its kernels, Lightning MTP on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 512 | 74.1 | 65.0 to 77.3 | 5 | 2026-12-12 | `d96075cdbc19` | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 | max | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 73.5 | 67.0 to 78.6 | 5 | 2026-11-21 | `61f1f5a70d04` | [12](findings/12_hy4_flash_omlx_081) |
-| max | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 72.4 | 56.1 to 78.8 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 72.4 | 56.1 to 78.8 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
+| max | oMLX 0.8.5 with its kernels, Lightning MTP on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 72.4 | 70.1 to 80.6 | 5 | 2026-12-12 | `d96075cdbc19` | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 | max | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, no thinking setting, reply is reasoning text, stock fans | greedy, temperature 0 | 4K code | 2,048 | 54.4 | 50.0 to 57.8 | 5 | 2026-11-21 | `7b6ccfb9c907` | [12](findings/12_hy4_flash_omlx_081) |
 | max | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, no thinking setting, reply is reasoning text, stock fans | greedy, temperature 0 | 1K code | 2,048 | 53.8 | 52.7 to 56.4 | 5 | 2026-11-21 | `7b6ccfb9c907` | [12](findings/12_hy4_flash_omlx_081) |
 | max | oMLX 0.8.1 with its kernels, Lightning MTP off, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 35.5 | 35.4 to 35.5 | 5 | 2026-11-21 | `7a70518485cc` | [12](findings/12_hy4_flash_omlx_081) |
@@ -948,12 +952,14 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | counting toy | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 4K code | 512 | 92.6 | 91.9 to 92.7 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
 | counting toy | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 512 | 92.0 | 91.3 to 92.0 | 5 | 2026-11-21 | `61f1f5a70d04` | [12](findings/12_hy4_flash_omlx_081) |
 | counting toy | oMLX 0.8.2 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 512 | 91.5 | 91.3 to 92.1 | 5 | 2026-11-21 | `fab79618854c` | [16](findings/16_omlx_082_refresh) |
+| median | oMLX 0.8.5 with its kernels, Lightning MTP on, default depth, thinking off, same-day start b, max fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 59.7 | 53.0 to 60.6 | 5 | 2026-12-12 | `d96075cdbc19` | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 | median | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, no thinking setting, reply is reasoning text, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 54.0 | 50.4 to 57.9 | 5 | 2026-11-21 | `7b6ccfb9c907` | [12](findings/12_hy4_flash_omlx_081) |
 | median | oMLX 0.8.1 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 53.7 | 50.8 to 57.5 | 5 | 2026-11-21 | `61f1f5a70d04` | [12](findings/12_hy4_flash_omlx_081) |
 | median | oMLX 0.8.2 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 52.1 | 48.2 to 55.8 | 5 | 2026-11-21 | `fab79618854c` | [16](findings/16_omlx_082_refresh) |
-| median | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 49.8 | 48.4 to 55.2 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
+| median | oMLX 0.8.3 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 49.8 | 48.4 to 55.2 | 5 | 2026-11-23 | `0d2a17ccad56` | [26](findings/26_omlx_083_refresh) |
 | median | oMLX 0.8.1 with its kernels, Lightning MTP off, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 35.5 | 35.5 to 35.6 | 5 | 2026-11-21 | `7a70518485cc` | [12](findings/12_hy4_flash_omlx_081) |
 | median | oMLX 0.8.1 with its kernels, Lightning MTP off, no thinking setting, reply is reasoning text, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 35.5 | 35.4 to 35.6 | 5 | 2026-11-21 | `0404d67792d9` | [12](findings/12_hy4_flash_omlx_081) |
+| code, own sampler | oMLX 0.8.5 with its kernels, Lightning MTP on, default depth, thinking off, same-day start b, max fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 75.5 | 69.6 to 84.9 | 5 | 2026-12-12 | `d96075cdbc19` | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 
 </details>
 
@@ -1117,6 +1123,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 67. [oMLX 0.8.5 is 1.08 to 1.14 times as fast as 0.8.3 on Hy4-flash oQ4h, and its greedy answers changed](findings/67_hy4_flash_oq4h_omlx_085)
+
+Runs of 12 Dec 2026. oMLX 0.8.5 with its kernels on Hy4-flash oQ4h, the oMLX author's own pack, beside 0.8.3 on the same day. It wrote 56.7 tok/s on mixed text and 72.1 to 85.6 on greedy code, faster in 111 of 120 pairs, middle pair ratios 1.08 to 1.14 over six tests. A cold 4K prompt read at 2,479.3 to 2,552.6 tok/s, 1.10 to 1.11 times 0.8.3. The text changed between releases. Each release repeats its own answers, and the two agree on 15 of 50 fixed short prompts. Every reply was answer text. Peak memory 128.2 to 128.3 GiB. Max fans, one user, 12 Dec 2026.
 
 ### 66. [TensorFold 1.4.2 on GLM-5.3 Flash oQ4e, the pack's own drafts beside the DFlash2 draft model](findings/66_glm53_flash_oq4e_tensorfold_142)
 

@@ -23,3 +23,4 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "GLM-5.3 Flash, oQ4e",184.2,22.5,4096,131072,TensorFold 1.4.2,2026-12-12,1e9a5a0881f3,66_glm53_flash_oq4e_tensorfold_142,measured
 "Ergo, FITQ 3.31 bpw",443.0,42.5,4096,131072,"botdevhq mlx_tf fork at f9a2bd71",2026-12-12,45592387ed7c,61_ergo_fitq_331,measured
 "GLM-5.3, 4-bit, draft head joined here",402.7,27.3,4096,131072,oMLX 0.8.5 with its kernels,2026-12-12,8a0f1472e26e,63_glm53_own_engine_vs_omlx_085,measured
+"Hy4-flash, oQ4h",128.2,26.7,4096,131072,oMLX 0.8.5 with its kernels,2026-12-12,d96075cdbc19,67_hy4_flash_oq4h_omlx_085,measured
