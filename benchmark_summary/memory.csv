@@ -14,7 +14,7 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "Inkling 2 Mini, 4-bit",21.4,33.7,4096,131072,Rapid-MLX 1.1.1,2026-12-01,a3c0fb4c1589,51_peak_memory,measured
 "GLM-5.3 Flash, 4-bit",177.8,33.8,4096,131072,TensorFold 1.3.7,2026-12-01,fa1f0ef5c029,51_peak_memory,measured
 "Hy4-flash, 4-bit",121.0,35.6,4096,131072,TensorFold 1.3.7,2026-12-01,6059e76954f9,51_peak_memory,weights
-"Hy4, oQ4h",422.4,34.9,4096,131072,oMLX 0.8.4 with its kernels,2026-12-01,cd413dbb4919,51_peak_memory,measured
+"Hy4, oQ4h",427.9,19.5,4096,131072,oMLX 0.8.4 with its kernels,2026-12-13,7b97f8298ca7,68_hy4_oq4h_omlx_085,measured
 "DeepSeek V4.1 Flash 1017, maker's files",475.3,38.6,4096,131072,TensorFold 1.4.2,2026-12-12,8c19d2dc7672,62_dsv41_tensorfold_142,weights
 "GLM-5.3, 4-bit",397.5,30.4,4096,131072,oMLX 0.8.3 with its kernels,2026-12-01,ca8d4a1cab71,51_peak_memory,measured
 "GLM-5.3, 4-bit, draft head joined here",396.2,27.4,4096,32768,"glm53-m5-ultra opt-v8b, my own engine",2026-12-12,4f6b39ae20bc,63_glm53_own_engine_vs_omlx_085,measured

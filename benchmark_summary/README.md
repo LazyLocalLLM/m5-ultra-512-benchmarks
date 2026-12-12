@@ -4,7 +4,7 @@ By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) fo
 
 ELI5: One page with the best speed I have measured for each model on one Mac Studio M5 Ultra 512 GB. Every line links to the finding folder that holds the report and the raw rows.
 
-Updated 12 Dec 2026 20:37 SGT. Max, median and code are decode speed in tok/s for one user, how fast the reply is written. Prefill is prompt-reading speed in tok/s.
+Updated 13 Dec 2026 02:32 SGT. Max, median and code are decode speed in tok/s for one user, how fast the reply is written. Prefill is prompt-reading speed in tok/s.
 
 ## Three decode speeds per model
 
@@ -120,7 +120,7 @@ ELI5: The fastest setup I found for each model on each engine, one line each. Mo
 
 | Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Max setup | Median decode tok/s, own sampler, mixed text | Median setup | Code decode tok/s, own sampler, new code | Code setup | Prefill tok/s, cold prompt | Prefill setup | Peak memory GiB, 4K prompt | Suits Mac Studio | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | oMLX 0.8.4 with its kernels | none | **24.8** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans. 1K prompt, code, replies up to 2,048 tokens, 5 runs, 2026-11-30 | **18.0** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans. 4K prompt, mixed, replies up to 512 tokens, 5 runs, 2026-11-30 | **20.2** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-11-30 | **654.9** | oMLX 0.8.4 with its kernels. 4K mixed prompt, 5 requests over 1 run, 2026-11-30 | **422.4** | 512 GB | [50](../findings/50_hy4_omlx_084), [51](../findings/51_peak_memory) |
+| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | oMLX 0.8.4 with its kernels | none | **24.4** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans. 1K prompt, code, replies up to 2,048 tokens, 5 runs, 2026-12-13 | **18.0** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans. 4K prompt, mixed, replies up to 512 tokens, 5 runs, 2026-12-13 | **21.3** | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans. 4K prompt, code, replies up to 512 tokens, 5 runs, 2026-12-13 | **684.0** | oMLX 0.8.4 with its kernels. 4K code prompt, 20 requests over 2 runs, 2026-12-13 | **427.9** | 512 GB | [68](../findings/68_hy4_oq4h_omlx_085) |
 
 
 ## Ceiling on easy text
@@ -832,12 +832,21 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | Ergo, TFQ Balanced | max | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | greedy, temperature 0 | 4K code | 512 | 6.0 | 5.9 to 6.2 | 5 | 2026-12-04 | `acc642d11f08` | [54](../findings/54_ergo_tensorfold_main) |
 | Ergo, TFQ Balanced | median | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | temperature 1.0, top-p 0.99 | 4K mixed | 512 | 5.9 | 5.8 to 5.9 | 5 | 2026-12-04 | `acc642d11f08` | [54](../findings/54_ergo_tensorfold_main) |
 | Ergo, TFQ Balanced | code, own sampler | TensorFold mlx_tf, main at fabe4c2f, not in a release yet, no drafts, thinking off, chat format by a small proxy, start a, max fans | temperature 1.0, top-p 0.99 | 4K code | 512 | 5.8 | 5.8 to 6.1 | 5 | 2026-12-04 | `acc642d11f08` | [54](../findings/54_ergo_tensorfold_main) |
-| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
-| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 24.4 | 23.4 to 26.2 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 1K code | 512 | 23.5 | 21.4 to 25.0 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.6 to 24.1 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 4K code | 512 | 20.6 | 19.0 to 22.6 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | max | oMLX 0.8.5 with its kernels, drafts off, thinking off. Drafts on wrote one token a reply on this release, max fans | greedy, temperature 0 | 1K code | 512 | 13.6 | 13.1 to 13.7 | 5 | 2026-12-13 | `ff5663184e8f` | [68](../findings/68_hy4_oq4h_omlx_085) |
 | Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 13.2 | 12.8 to 13.2 | 5 | 2026-11-30 | `bb4874202131` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | max | oMLX 0.8.5 with its kernels, drafts off, thinking off. Drafts on wrote one token a reply on this release, max fans | greedy, temperature 0 | 4K code | 512 | 12.8 | 12.8 to 12.8 | 5 | 2026-12-13 | `ff5663184e8f` | [68](../findings/68_hy4_oq4h_omlx_085) |
 | Hy4, oQ4h | max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 12.7 | 12.7 to 12.7 | 5 | 2026-11-30 | `bb4874202131` | [50](../findings/50_hy4_omlx_084) |
-| Hy4, oQ4h | median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
-| Hy4, oQ4h | code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 17.6 to 18.3 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
+| Hy4, oQ4h | median | oMLX 0.8.5 with its kernels, drafts off, thinking off. Drafts on wrote one token a reply on this release, max fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 12.8 | 12.8 to 12.8 | 5 | 2026-12-13 | `ff5663184e8f` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 21.3 | 19.7 to 23.3 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](../findings/68_hy4_oq4h_omlx_085) |
+| Hy4, oQ4h | code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](../findings/50_hy4_omlx_084) |
 
 ## Check it yourself
 

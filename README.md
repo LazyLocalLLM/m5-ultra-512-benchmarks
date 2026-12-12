@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 20:37 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026 02:32 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 34 models, 625 setups and 66 findings.
-- **Newest finding.** Finding 67, 12 Dec 2026. [oMLX 0.8.5 is 1.08 to 1.14 times as fast as 0.8.3 on Hy4-flash oQ4h, and its greedy answers changed](findings/67_hy4_flash_oq4h_omlx_085).
+- **Coverage.** 34 models, 634 setups and 67 findings.
+- **Newest finding.** Finding 68, 12 and 13 Dec 2026. [On full Hy4 oQ4h, oMLX 0.8.5 with drafts on wrote one token a reply. 0.8.4 wrote 18.0 tok/s](findings/68_hy4_oq4h_omlx_085).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -132,7 +132,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 | Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | oMLX 0.8.4 with its kernels | none | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | **422.4** | 512 GB | answer | stock fans | [50](findings/50_hy4_omlx_084), [51](findings/51_peak_memory) |
+| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | oMLX 0.8.4 with its kernels | none | **24.4** | **18.0** | **21.3** | **684.0**, 4K code prompt | **427.9** | 512 GB | answer | max fans | [68](findings/68_hy4_oq4h_omlx_085) |
 
 
 ### Ceiling on easy text
@@ -1107,22 +1107,35 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>Hy4, oQ4h</b>, 6 setups</summary>
+<summary><b>Hy4, oQ4h</b>, 15 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
-| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
-| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 24.8 | 24.0 to 26.1 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 24.4 | 23.4 to 26.2 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](findings/68_hy4_oq4h_omlx_085) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 1K code | 512 | 23.5 | 21.4 to 25.0 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](findings/68_hy4_oq4h_omlx_085) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.5 to 23.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 22.5 | 20.6 to 24.1 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](findings/68_hy4_oq4h_omlx_085) |
+| max | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | greedy, temperature 0 | 4K code | 512 | 20.6 | 19.0 to 22.6 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](findings/68_hy4_oq4h_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, drafts off, thinking off. Drafts on wrote one token a reply on this release, max fans | greedy, temperature 0 | 1K code | 512 | 13.6 | 13.1 to 13.7 | 5 | 2026-12-13 | `ff5663184e8f` | [68](findings/68_hy4_oq4h_omlx_085) |
 | max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 13.2 | 12.8 to 13.2 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
+| max | oMLX 0.8.5 with its kernels, drafts off, thinking off. Drafts on wrote one token a reply on this release, max fans | greedy, temperature 0 | 4K code | 512 | 12.8 | 12.8 to 12.8 | 5 | 2026-12-13 | `ff5663184e8f` | [68](findings/68_hy4_oq4h_omlx_085) |
 | max | oMLX 0.8.4 with its kernels, drafts off, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 12.7 | 12.7 to 12.7 | 5 | 2026-11-30 | `bb4874202131` | [50](findings/50_hy4_omlx_084) |
-| median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
-| code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 17.6 to 18.3 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](findings/68_hy4_oq4h_omlx_085) |
+| median | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 18.0 | 16.5 to 19.4 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
+| median | oMLX 0.8.5 with its kernels, drafts off, thinking off. Drafts on wrote one token a reply on this release, max fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 12.8 | 12.8 to 12.8 | 5 | 2026-12-13 | `ff5663184e8f` | [68](findings/68_hy4_oq4h_omlx_085) |
+| code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, same-night start b, max fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 21.3 | 19.7 to 23.3 | 5 | 2026-12-13 | `7b97f8298ca7` | [68](findings/68_hy4_oq4h_omlx_085) |
+| code, own sampler | oMLX 0.8.4 with its kernels, Lightning MTP on, default depth, thinking off, stock fans, older release | temperature 0.9, top-p 1.0 | 4K code | 512 | 20.2 | 18.6 to 21.7 | 5 | 2026-11-30 | `30eefa4e2a53` | [50](findings/50_hy4_omlx_084) |
 
 </details>
 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 68. [On full Hy4 oQ4h, oMLX 0.8.5 with drafts on wrote one token a reply. 0.8.4 wrote 18.0 tok/s](findings/68_hy4_oq4h_omlx_085)
+
+Runs of 12 and 13 Dec 2026. oMLX 0.8.5 and 0.8.4 with their kernels on full Hy4 oQ4h, the oMLX author's own pack, side by side. With Lightning MTP on, 0.8.5 answered every request with one token, 285 of 285 on one start and 34 of 34 on another, and its log printed "[compile] Attempting to compile a function with uncaptured inputs is not allowed" once a request. 0.8.4 with the same settings wrote 18.0 tok/s on mixed text and 20.9 to 24.3 on greedy code. With MTP off both wrote 12.8 tok/s and were level. Hy4-flash and the GLM-5.3 packs draft normally on 0.8.5 here. The page keeps 0.8.4 for this pack, now on max fans. Peak memory 427.9 GiB. Max fans, one user, 12 and 13 Dec 2026.
 
 ### 67. [oMLX 0.8.5 is 1.08 to 1.14 times as fast as 0.8.3 on Hy4-flash oQ4h, and its greedy answers changed](findings/67_hy4_flash_oq4h_omlx_085)
 
