@@ -2,9 +2,9 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
-ELI5: oQ4e-mtp is a 4-bit pack of DeepSeek V4.1 Flash made for oMLX, 402.4 GiB, so it needs a Mac with 512 GB. The summary page still showed it on oMLX 0.8.0 from 20 Nov 2026, with the Mac's fans left alone. oMLX 0.8.5 is the newest stable release. I ran both releases on the same morning, on the same prompts, with the fans at maximum. The new release writes faster on every test. Its first token arrives a little later, and its text on my fixed short prompts is different.
+ELI5: oQ4e-mtp is a 4-bit pack of DeepSeek V4.1 Flash made for oMLX, 402.4 GiB, so it needs a Mac with 512 GB. The summary page still showed it on oMLX 0.8.0 from 20 Nov 2026, with the Mac's fans left alone. oMLX 0.8.5 is the newest stable release. I ran both releases on the same morning, on the same prompts, with the fans at maximum. The new release writes faster on every test. Its first token arrives a little later, and its text on my fixed short prompts is different. Then I ran the new release alone at 32K and 128K prompts. It writes about as fast there as at 4K.
 
-**oMLX 0.8.5 with its kernels wrote DeepSeek V4.1 Flash oQ4e-mtp at 59.9 tok/s on mixed text with the model's own sampler and 74.4 to 83.7 tok/s on greedy code. Against 0.8.0 on the same morning it was faster in 105 of 120 pairs, with middle pair ratios of 1.05 to 1.09 over six tests. Prefill went the other way. A cold 1K prompt read at 1,048.9 tok/s against 1,294.6, which is a first token at 0.82 s against 0.66 s. A cold 4K prompt read at 2,752.1 to 2,882.7 tok/s against 2,946.8 to 3,063.5. The text changed between the releases. Each release gave the same answer to a fixed prompt five times out of five, but the two agreed on only 1 of 50 prompts. Every reply was answer text. Peak memory 403.4 to 405.6 GiB. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, two fresh starts a release, 13 Dec 2026.**
+**oMLX 0.8.5 with its kernels wrote DeepSeek V4.1 Flash oQ4e-mtp at 59.9 tok/s on mixed text with the model's own sampler and 74.4 to 83.7 tok/s on greedy code. Against 0.8.0 on the same morning it was faster in 105 of 120 pairs, with middle pair ratios of 1.05 to 1.09 over six tests. Prefill went the other way. A cold 1K prompt read at 1,048.9 tok/s against 1,294.6, which is a first token at 0.82 s against 0.66 s. A cold 4K prompt read at 2,752.1 to 2,882.7 tok/s against 2,946.8 to 3,063.5. The text changed between the releases. Each release gave the same answer to a fixed prompt five times out of five, but the two agreed on only 1 of 50 prompts. Every reply was answer text. At a cold 128K prompt 0.8.5 still wrote 75.1 tok/s on greedy code and 59.3 on mixed text, and read the prompt at about 4,040 tok/s, a first token at 31.1 s. Peak memory 403.4 to 405.6 GiB in the pair and 411.8 GiB at 128K. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, two fresh starts a release, 13 Dec 2026.**
 
 ## Prefill and decode at a glance
 
@@ -27,6 +27,33 @@ Replies of up to 2,048 tokens.
 - Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
 - Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
 - **Bold** marks a setup that led the other by at least 1.05 times in at least 15 of 20 pairs. No bold means I call that cell level.
+
+## 4K, 32K and 128K prompts
+
+ELI5: The same three tests at three prompt sizes, to see whether the speed holds when the prompt is long. This is 0.8.5 alone, one fresh start for each size. 0.8.0 was not run at these sizes.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5 (greedy, code) | oMLX 0.8.5 (non-greedy, code) | oMLX 0.8.5 (non-greedy, mixed text) |
+|---|---|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 2,901.1 tok/s<br>Decode: 75.8 tok/s | Prefill: 3,207.4 tok/s<br>Decode: 73.4 tok/s | Prefill: 3,218.1 tok/s<br>Decode: 62.8 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 4,030.0 tok/s<br>Decode: 76.3 tok/s | Prefill: 4,009.1 tok/s<br>Decode: 74.8 tok/s | Prefill: 3,980.0 tok/s<br>Decode: 58.1 tok/s |
+| **128K** (`131,072`) `n = 5` | Prefill: 4,043.7 tok/s<br>Decode: 75.1 tok/s | Prefill: 4,040.2 tok/s<br>Decode: 68.2 tok/s | Prefill: 4,025.3 tok/s<br>Decode: 59.3 tok/s |
+
+- Each figure is the middle of 5 timed runs from one start. Greedy is temperature 0. Non-greedy is the model's own sampler. No cell is bold, because there is one setup.
+- **Decode holds at a long prompt.** Greedy code wrote 75.8, 76.3 and 75.1 tok/s at 4K, 32K and 128K. Mixed text wrote 62.8, 58.1 and 59.3. New code with the own sampler wrote 73.4, 74.8 and 68.2.
+- **Read those as level, not as a trend.** One start differs from another by up to 1.07 times on this pack, and each size here is one start.
+- **Prefill is about 4,000 tok/s at 32K and 128K.** The first token of a cold 32K prompt came at 7.9 s, and of a cold 128K prompt at 31.1 to 32.0 s. Every timed run counted 0 cached tokens.
+- **The prompts are near their target, not on it.** The server counted 3,356 to 4,660 tokens at 4K, 27,097 to 39,419 at 32K and 124,149 to 135,894 at 128K. Each prefill figure uses its own request's count.
+- **Memory barely moved with the prompt.** Peak less the use before the start was 409.2 GiB at 4K, 412.7 at 32K and 411.8 at 128K.
+- **The 4K row agrees with the pair below.** 75.8, 73.4 and 62.8 here against 74.4, 71.5 and 59.9 there, which is inside one start's spread.
+- **A download of another pack ran beside these three starts.** The 4K agreement says it did not slow them. No disk copy ran beside them.
+- **Every row is good.** 54 of 54 speed rows, which is 45 timed runs and 9 warm-ups. Every reply ran to its 512-token limit.
+
+### A fixed draft depth of 5
+
+- **It did not beat the default on 0.8.5.** With `mtp_fixed_depth` at 5, greedy code with replies up to 2,048 tokens wrote 79.4 tok/s at a 1K prompt and 75.8 at 4K, the middle of 5 runs from one start. The default depth wrote 83.7 and 81.8 on the same morning, the middle of 10.
+- The page's 86.2 tok/s for this pack is 0.8.0 at a fixed depth of 5 on 20 Nov 2026, in [finding 5](../05_dsv41_omlx_080_max_push). I did not rerun that 0.8.0 setup today. Run `1b9deadb1492`, 11 of 11 rows good.
 
 ## The pair
 
@@ -129,7 +156,7 @@ ELI5: Memory used while the model is loaded and answering, less what the Mac use
 
 - **The default-depth oMLX lines for this pack move from 0.8.0 on stock fans to 0.8.5 on max fans.** They use the latest 0.8.5 start, run `9890b8a3a521`. It wrote 62.3 tok/s on mixed text, 69.2 on new code with the own sampler, and 75.6 to 84.0 on the four greedy code tests.
 - **Median moves from 57.9 to 62.3 tok/s.**
-- **Max stays at 86.2 tok/s, an 0.8.0 line.** That line is 0.8.0 at a fixed draft depth of 5, from 20 Nov 2026 on stock fans, in [finding 5](../05_dsv41_omlx_080_max_push). 0.8.5 at the default depth reached 84.0. I have not run the fixed depth on 0.8.5 yet, so the row names both releases.
+- **Max stays at 86.2 tok/s, an 0.8.0 line.** That line is 0.8.0 at a fixed draft depth of 5, from 20 Nov 2026 on stock fans, in [finding 5](../05_dsv41_omlx_080_max_push). 0.8.5 at the default depth reached 84.0, and 79.4 at a fixed depth of 5. So the row names both releases.
 - **The prefill cell now reads 2,968.5 tok/s at a 4K code prompt on 0.8.5.** It read 3,758.0 at a 32K code prompt on 0.8.0. Those are different prompt sizes, so the two are not a comparison.
 - **The code and memory cells are new** for this pack.
 
@@ -142,9 +169,10 @@ ELI5: Memory used while the model is loaded and answering, less what the Mac use
 - **Requests.** One user, streamed, thinking switched off in the request. Greedy, temperature 0, for four code tests. The model's own sampler, temperature 1.0 and top-p 1.0, for mixed text and for new code. 5 timed runs a cell after a warm-up. A random session line goes ahead of each timed prompt, so every prompt is read cold. The identity prompts carry a fixed line instead, so they are the same every time.
 - **Network** closed for the engine while it ran.
 - **Fans** held at maximum from before the first start to the end. A sensor log read no throttling in any of the four starts.
-- **Times.** 13 Dec 2026, 05:12 to 06:11 SGT. The pack's download had ended before the job. No copy, download or compile of mine ran beside it. Light work of mine did, a text tool, a page build and a push of pages.
+- **Times.** The pair, 13 Dec 2026, 05:12 to 06:11 SGT. The long prompts and the fixed depth, 07:06 to 07:44 SGT, beside a download of another pack, with the context label at 196,608.
+- **During the pair.** The pack's download had ended before the job. No copy, download or compile of mine ran beside it. Light work of mine did, a text tool, a page build and a push of pages.
 - **Something else used the GPU between starts.** Before three of the four starts the GPU read 72 to 82% busy once, with no server of mine running. Each start then waited about three minutes for three quiet readings. I do not know what used it.
-- **Runs.** 0.8.5, start a `95776132d110` and start b `9890b8a3a521`. 0.8.0, start a `75f71b331f98` and start b `5d0ae5033ee1`.
+- **Runs.** 0.8.5, start a `95776132d110` and start b `9890b8a3a521`. 0.8.0, start a `75f71b331f98` and start b `5d0ae5033ee1`. Long prompts on 0.8.5, 128K `adcc4957fb98`, 32K `64c950cd5818`, 4K `02203b78d679`. Fixed depth `1b9deadb1492`.
 
 ## How I measured
 
@@ -156,7 +184,7 @@ ELI5: Memory used while the model is loaded and answering, less what the Mac use
 
 ## Check it yourself
 
-- `rows.csv` holds every speed request of the 4 runs, warm-ups marked. `runs.csv` holds each run's engine, build and settings. The identity replies are not in `rows.csv`.
+- `rows.csv` holds every speed request of the 8 runs, warm-ups marked. `runs.csv` holds each run's engine, build and settings. The identity replies are not in `rows.csv`.
 - From the top of the repository, `python3 tools/summarize.py findings/69_dsv41_oq4e_omlx_085` prints the median and range of each run.
 
 ## What I did not verify
@@ -166,8 +194,9 @@ ELI5: Memory used while the model is loaded and answering, less what the Mac use
 - Which release's answers are closer to the original model, or more often right.
 - Whether the GPU use between starts or my light work beside the job touched any timed run. The sensor log read no throttling, and the lead holds on both 0.8.5 starts.
 - Releases 0.8.1 to 0.8.4 on this pack. This is 0.8.5 against 0.8.0.
-- A fixed draft depth on 0.8.5. The page's fastest line for this pack is 0.8.0 at a fixed depth of 5.
-- Prompts over 4K and more than one user. A run at 32K and 128K prompts is next.
+- 0.8.0 at 32K and 128K prompts, and 0.8.0 at a fixed depth of 5 today. The long rows are 0.8.5 alone.
+- A second start at each long prompt size. Each is 5 runs from one start.
+- More than one user.
 
 ## Credit
 

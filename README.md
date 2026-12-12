@@ -8,7 +8,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026, 06:20 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026, 07:51 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
@@ -1141,7 +1141,7 @@ ELI5: Each finding is one question, one run of an hour or two, and one report. N
 
 ### 69. [oMLX 0.8.5 writes 1.05 to 1.09 times as fast as 0.8.0 on DeepSeek V4.1 Flash oQ4e, and its first token comes later](findings/69_dsv41_oq4e_omlx_085)
 
-Runs of 13 Dec 2026. oMLX 0.8.5 with its kernels on DeepSeek V4.1 Flash 1017 oQ4e-mtp, beside 0.8.0 on the same morning. It wrote 59.9 tok/s on mixed text and 74.4 to 83.7 on greedy code, faster in 105 of 120 pairs, middle pair ratios 1.05 to 1.09 over six tests. Its first token came later, 0.82 s against 0.66 s at a cold 1K prompt and 0.03 to 0.08 s later at 4K. The text changed between releases. Each release repeats its own answers, and the two agree on 1 of 50 fixed short prompts. Every reply was answer text. Peak memory 403.4 to 405.6 GiB. Max fans, one user, 13 Dec 2026.
+Runs of 13 Dec 2026. oMLX 0.8.5 with its kernels on DeepSeek V4.1 Flash 1017 oQ4e-mtp, beside 0.8.0 on the same morning. It wrote 59.9 tok/s on mixed text and 74.4 to 83.7 on greedy code, faster in 105 of 120 pairs, middle pair ratios 1.05 to 1.09 over six tests. Its first token came later, 0.82 s against 0.66 s at a cold 1K prompt and 0.03 to 0.08 s later at 4K. The text changed between releases. Each release repeats its own answers, and the two agree on 1 of 50 fixed short prompts. Every reply was answer text. At a cold 128K prompt 0.8.5 still wrote 75.1 tok/s on greedy code and read the prompt at about 4,040 tok/s. Peak memory 403.4 to 405.6 GiB. Max fans, one user, 13 Dec 2026.
 
 ### 68. [On full Hy4 oQ4h, oMLX 0.8.5 with drafts on wrote one token a reply. 0.8.4 wrote 18.0 tok/s](findings/68_hy4_oq4h_omlx_085)
 
