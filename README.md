@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 10 Dec 2026 17:56 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 08:04 SGT. Decode speed in tok/s, one user, one Mac.
 
-- **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 318.6 tok/s on TensorFold 1.4.1. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
-- **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 145.4.
+- **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
+- **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 33 models, 552 setups and 57 findings.
-- **Newest finding.** Finding 58, 10 Dec 2026. [Qwen4-35B-A3B on Magnitude 0.3.24, 81.9 tok/s on mixed text and up to 162.2 on code](findings/58_qwen4_35b_a3b_magnitude_0324).
+- **Coverage.** 33 models, 565 setups and 58 findings.
+- **Newest finding.** Finding 59, 10 and 12 Dec 2026. [TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds](findings/59_tensorfold_142_refresh).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -38,94 +38,95 @@ The exact setup behind each figure is one click away, under "Every setup measure
 - **Suits Mac Studio** is the smallest Mac Studio, 96 GB, 256 GB or 512 GB, whose memory holds the peak plus 16 GiB for macOS. I worked it out from the peak on my 512 GB Mac and have not run it on a smaller one. Longer prompts need more. Some engines keep caches when memory is free, so a peak can be more than the model needs. A stock Mac lets the GPU use about three quarters of its memory, so a close fit may need that limit raised, as I did on mine.
 - **Weights on disk.** Some engines keep only part of the weights in memory and read the rest from disk as they run, which their own logs state. The measure leaves files read from disk out, so for those lines the cell shows the weights' size on disk instead and says "weights on disk".
 - **Fans.** "max fans" means a fan tool held both fans at maximum, 3,625 rpm, from the server start to the last timed request. "stock fans" means macOS ran the fans as it does out of the box. On stock fans macOS can lower the GPU's speed during long heavy work, so a stock-fan figure can read lower in a long test or a warm room.
+- **Quality.** A faster pack can be a less faithful one, so each row shows the KL divergence its author publishes for that pack, with what the author measured against. Lower is closer to the original model. The figures are the authors' own and I have not measured them. Authors measure against different references and on different text, and the cell says which, so read two figures as one scale only where those match. "none" means the pack's page gives no KL figure. "original weights" means the row is the model maker's own files, the reference itself.
 
 #### Qwen4 35B-A3B
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | **252.7** | **207.5** | **212.7** | **10,389.5**, 32K mixed prompt | not measured yet |  | answer for max, reasoning for median | max fans | oMLX 0.8.5 with its kernels | [56](findings/56_qwen4_35b_a3b_omlx_085) |
-| [NVFP4 GGUF](https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF) | **160.6** | **82.1** | **114.3** | **5,039.3**, 4K code prompt | not measured yet |  | answer | max fans | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | none | **252.7** | **207.5** | **212.7** | **10,389.5**, 32K mixed prompt | not measured yet |  | answer for max, reasoning for median | max fans | oMLX 0.8.5 with its kernels | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| [NVFP4 GGUF](https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF) | none | **160.6** | **82.1** | **114.3** | **5,039.3**, 4K code prompt | not measured yet |  | answer | max fans | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
 
 #### Qwen3.8 Flash Next
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP) | **229.8** | **157.9** | **191.9** | **4,063.1**, 4K code prompt, on TensorFold 1.3.4 | **125.4**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.4.1 | [57](findings/57_tensorfold_141_refresh), [27](findings/27_tensorfold_134_refresh), [51](findings/51_peak_memory) |
-| [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | **196.4** | **126.0** |  | **2,884.2**, 4K code prompt | not measured yet |  | answer | stock fans | Strata 0.2.20 | [28](findings/28_qwen38_flash_next_strata_0220) |
-| [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | **198.5** | **124.2** | **183.4** | **3,809.7**, 4K code prompt, on TensorFold 1.3.5 | **107.0**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.4.1 | [57](findings/57_tensorfold_141_refresh), [43](findings/43_tensorfold_135_tfq3), [51](findings/51_peak_memory) |
-| [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | not measured yet |  | answer | stock fans | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
-| [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **54.5** | **34.3** | **45.7** | **3,233.3**, 4K code prompt | not measured yet |  | answer | stock fans | oMLX 0.8.3 with its kernels for max, oMLX 0.8.4 with its kernels for median | [26](findings/26_omlx_083_refresh), [45](findings/45_qwen38_flash_next_omlx_084) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP) | none | **229.8** | **157.9** | **191.9** | **4,063.1**, 4K code prompt, on TensorFold 1.3.4 | **125.4**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.4.1 | [57](findings/57_tensorfold_141_refresh), [27](findings/27_tensorfold_134_refresh), [51](findings/51_peak_memory) |
+| [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | none | **196.4** | **126.0** |  | **2,884.2**, 4K code prompt | not measured yet |  | answer | stock fans | Strata 0.2.20 | [28](findings/28_qwen38_flash_next_strata_0220) |
+| [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | none | **198.5** | **124.2** | **183.4** | **3,809.7**, 4K code prompt, on TensorFold 1.3.5 | **107.0**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.4.1 | [57](findings/57_tensorfold_141_refresh), [43](findings/43_tensorfold_135_tfq3), [51](findings/51_peak_memory) |
+| [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | none | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | not measured yet |  | answer | stock fans | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
+| [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | original weights | **54.5** | **34.3** | **45.7** | **3,233.3**, 4K code prompt | not measured yet |  | answer | stock fans | oMLX 0.8.3 with its kernels for max, oMLX 0.8.4 with its kernels for median | [26](findings/26_omlx_083_refresh), [45](findings/45_qwen38_flash_next_omlx_084) |
 
 #### Qwen3.8 27B
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit) | **318.6** | **145.4** | **221.7** | **2,153.5**, 4K mixed prompt, on mlx-lm 0.32.2 on MLX 0.32.5 | **65.1**, on TensorFold 1.3.7 | 96 GB | answer | max fans | TensorFold 1.4.1 | [57](findings/57_tensorfold_141_refresh), [49](findings/49_mlxlm_on_mlx_0325), [51](findings/51_peak_memory) |
-| [full](https://huggingface.co/mlx-community/Qwen3.8-27B-bf16) | **6.9** | **7.1** |  | **1,885.2**, 4K code prompt | not measured yet |  | answer | stock fans | mlx-serve 26.11.3 | [8](findings/08_dsv41_mlxserve_26113) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [4-bit](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit) | none | **323.2** | **140.4** | **215.1** | **2,153.5**, 4K mixed prompt, on mlx-lm 0.32.2 on MLX 0.32.5 | **65.1**, on TensorFold 1.3.7 | 96 GB | answer | max fans | TensorFold 1.4.2 | [59](findings/59_tensorfold_142_refresh), [49](findings/49_mlxlm_on_mlx_0325), [51](findings/51_peak_memory) |
+| [full](https://huggingface.co/mlx-community/Qwen3.8-27B-bf16) | original weights | **6.9** | **7.1** |  | **1,885.2**, 4K code prompt | not measured yet |  | answer | stock fans | mlx-serve 26.11.3 | [8](findings/08_dsv41_mlxserve_26113) |
 
 #### Inkling 2 Mini
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [Bare Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) | **154.8** | **127.0** | **125.4** | **4,684.1**, 4K code prompt | **20.9** | 96 GB | reasoning | stock fans | MTPLX 2.13.3 | [39](findings/39_inkling2_mini_mtplx_2133), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [oQ3e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp) | **175.3** | **126.7** | **129.6** | **4,807.8**, 4K code prompt | **19.0**, on oMLX 0.8.4 with its kernels | 96 GB | reasoning | max fans | oMLX 0.8.5 with its kernels | [55](findings/55_inkling2_mini_omlx_085), [51](findings/51_peak_memory) |
-| [oQ4e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) | **161.9** | **123.8** | **133.8** | **5,113.4**, 4K code prompt | **21.9**, on oMLX 0.8.4 with its kernels | 96 GB | reasoning | max fans | oMLX 0.8.5 with its kernels | [55](findings/55_inkling2_mini_omlx_085), [51](findings/51_peak_memory) |
-| [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | **152.0** | **113.0** | **127.2** | **4,675.6**, 4K code prompt | **25.0** | 96 GB | reasoning | stock fans | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | **23.6** | 96 GB | reasoning | stock fans | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114), [51](findings/51_peak_memory) |
-| [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | **133.8** | **105.6** | **118.9** | **4,675.6**, 4K code prompt | **25.3** | 96 GB | reasoning | stock fans | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | **70.8** | **70.6** | **74.7** | **3,420.9**, 4K code prompt | **21.4**, on Rapid-MLX 1.1.1 | 96 GB | reasoning | stock fans | Rapid-MLX 1.1.3 | [52](findings/52_inkling2_mini_rapidmlx_113), [51](findings/51_peak_memory) |
-| [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | stock fans | Ollama 0.40.17 | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | **23.0** | 96 GB | answer | stock fans | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | **39.3** | 96 GB | answer | stock fans | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Bare Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) | [0.0297](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) against the maker's release, 256 tokens | **154.8** | **127.0** | **125.4** | **4,684.1**, 4K code prompt | **20.9** | 96 GB | reasoning | stock fans | MTPLX 2.13.3 | [39](findings/39_inkling2_mini_mtplx_2133), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [oQ3e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp) | none | **175.3** | **126.7** | **129.6** | **4,807.8**, 4K code prompt | **19.0**, on oMLX 0.8.4 with its kernels | 96 GB | reasoning | max fans | oMLX 0.8.5 with its kernels | [55](findings/55_inkling2_mini_omlx_085), [51](findings/51_peak_memory) |
+| [oQ4e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) | none | **161.9** | **123.8** | **133.8** | **5,113.4**, 4K code prompt | **21.9**, on oMLX 0.8.4 with its kernels | 96 GB | reasoning | max fans | oMLX 0.8.5 with its kernels | [55](findings/55_inkling2_mini_omlx_085), [51](findings/51_peak_memory) |
+| [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | [0.0195](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) against the maker's release, 256 tokens | **152.0** | **113.0** | **127.2** | **4,675.6**, 4K code prompt | **25.0** | 96 GB | reasoning | stock fans | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | [0.0040](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) against the maker's release, 7,318 tokens | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | **23.6** | 96 GB | reasoning | stock fans | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114), [51](findings/51_peak_memory) |
+| [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | none. Its card calls it the original weights unchanged | **133.8** | **105.6** | **118.9** | **4,675.6**, 4K code prompt | **25.3** | 96 GB | reasoning | stock fans | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | none | **70.8** | **70.6** | **74.7** | **3,420.9**, 4K code prompt | **21.4**, on Rapid-MLX 1.1.1 | 96 GB | reasoning | stock fans | Rapid-MLX 1.1.3 | [52](findings/52_inkling2_mini_rapidmlx_113), [51](findings/51_peak_memory) |
+| [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | original weights | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | stock fans | Ollama 0.40.17 | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | [0.0000](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) against the original weights. The card gives no token count | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | **23.0** | 96 GB | answer | stock fans | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | none. Its card uses this pack as the reference for its other packs | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | **39.3** | 96 GB | answer | stock fans | Strata 0.2.20 | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
 #### GLM-5.3 Flash
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [4-bit](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP) | **104.2** | **81.9** | **89.0** | **2,234.3**, 4K mixed prompt, on oMLX 0.8.1 with its kernels | **177.8**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.3.8 | [53](findings/53_tensorfold_138_refresh), [15](findings/15_glm53_flash_two_builds), [51](findings/51_peak_memory) |
-| [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | **84.9** | **70.1** |  | **2,173.5**, 4K mixed prompt, on oMLX 0.8.3 with its kernels | not measured yet |  | answer for max, reasoning for median | stock fans | TensorFold 1.3.4 for max, oMLX 0.8.3 with its kernels for median | [27](findings/27_tensorfold_134_refresh), [26](findings/26_omlx_083_refresh) |
-| [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | oMLX 0.7.3 with its kernels | [2](findings/02_ten_models_4k_to_1m) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [4-bit](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP) | none | **106.5** | **84.7** | **93.7** | **2,234.3**, 4K mixed prompt, on oMLX 0.8.1 with its kernels | **177.8**, on TensorFold 1.3.7 | 256 GB | answer | max fans | TensorFold 1.4.2 | [59](findings/59_tensorfold_142_refresh), [15](findings/15_glm53_flash_two_builds), [51](findings/51_peak_memory) |
+| [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | none | **84.9** | **70.1** |  | **2,173.5**, 4K mixed prompt, on oMLX 0.8.3 with its kernels | not measured yet |  | answer for max, reasoning for median | stock fans | TensorFold 1.3.4 for max, oMLX 0.8.3 with its kernels for median | [27](findings/27_tensorfold_134_refresh), [26](findings/26_omlx_083_refresh) |
+| [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | none | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | oMLX 0.7.3 with its kernels | [2](findings/02_ten_models_4k_to_1m) |
 
 #### DeepSeek V4.1 Flash 1017
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | **105.7** | **69.9** | **90.9** | **1,514.3**, 64K code prompt | **475.3**, weights on disk | 512 GB | answer | stock fans | TensorFold 1.3.4 | [27](findings/27_tensorfold_134_refresh), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | not measured yet |  | answer | stock fans | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
-| [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | not measured yet |  | answer | stock fans | oMLX 0.8.0 with its kernels | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | original weights | **105.7** | **69.9** | **90.9** | **1,514.3**, 64K code prompt | **475.3**, weights on disk | 512 GB | answer | stock fans | TensorFold 1.3.4 | [27](findings/27_tensorfold_134_refresh), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | none. Its card calls it a bit-exact repack of the original | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | not measured yet |  | answer | stock fans | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
+| [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | none | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | not measured yet |  | answer | stock fans | oMLX 0.8.0 with its kernels | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
 
 #### Hy4-flash
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | **76.2** | **54.0** |  | **2,302.3**, 4K mixed prompt | not measured yet |  | answer for max, reasoning for median | stock fans | oMLX 0.8.3 with its kernels for max, oMLX 0.8.1 with its kernels for median | [26](findings/26_omlx_083_refresh), [12](findings/12_hy4_flash_omlx_081) |
-| [4-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP) | **79.0** | **51.6** | **46.7** | **1,658.6**, 1K code prompt | **121.0**, weights on disk, on TensorFold 1.3.7 | 256 GB | reasoning | stock fans | TensorFold 1.3.4 for max, TensorFold 1.3.5 for code | [27](findings/27_tensorfold_134_refresh), [42](findings/42_tensorfold_135_refresh), [51](findings/51_peak_memory) |
-| [8-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-8bit-MTP) | **55.2** | **44.8** |  | **1,235.8**, 1K code prompt | not measured yet |  | reasoning | stock fans | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | none | **76.2** | **54.0** |  | **2,302.3**, 4K mixed prompt | not measured yet |  | answer for max, reasoning for median | stock fans | oMLX 0.8.3 with its kernels for max, oMLX 0.8.1 with its kernels for median | [26](findings/26_omlx_083_refresh), [12](findings/12_hy4_flash_omlx_081) |
+| [4-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP) | none | **79.0** | **51.6** | **47.6** | **1,658.6**, 1K code prompt | **121.0**, weights on disk, on TensorFold 1.3.7 | 256 GB | reasoning | stock fans for max, stock fans for median, max fans for code | TensorFold 1.3.4 for max, TensorFold 1.4.2 for code | [27](findings/27_tensorfold_134_refresh), [59](findings/59_tensorfold_142_refresh), [51](findings/51_peak_memory) |
+| [8-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-8bit-MTP) | none | **55.2** | **44.8** |  | **1,235.8**, 1K code prompt | not measured yet |  | reasoning | stock fans | TensorFold 1.3.3 | [19](findings/19_tensorfold_133_refresh) |
 
 #### Inkling 2 Small
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [Inkling 2 Small](https://huggingface.co/mlx-community/Inkling-2-Small-oQ4e) | **52.7** | **41.3** |  | **1,259.3**, 4K code prompt | not measured yet |  | mostly reasoning | stock fans | oMLX 0.8.2 with its kernels | [16](findings/16_omlx_082_refresh) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Inkling 2 Small](https://huggingface.co/mlx-community/Inkling-2-Small-oQ4e) | none | **52.7** | **41.3** |  | **1,259.3**, 4K code prompt | not measured yet |  | mostly reasoning | stock fans | oMLX 0.8.2 with its kernels | [16](findings/16_omlx_082_refresh) |
 
 #### GLM-5.3
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | oMLX 0.8.0 with its kernels | [9](findings/09_omlx_080_four_models) |
-| [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | **397.5** | 512 GB | reasoning | stock fans | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [4-bit, draft head joined here](https://huggingface.co/mlx-community/GLM-5.3-4bit) | none | **23.4** | **25.0** |  | **646.9**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | oMLX 0.8.0 with its kernels | [9](findings/09_omlx_080_four_models) |
+| [4-bit](https://huggingface.co/mlx-community/GLM-5.3-4bit) | none | **24.6** | **24.5** | **24.4** | **648.4**, 4K code prompt, on oMLX 0.8.3 with its kernels | **397.5** | 512 GB | reasoning | stock fans | oMLX 0.8.0 with its kernels for max, oMLX 0.8.3 with its kernels for code | [9](findings/09_omlx_080_four_models), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
 #### Hy4
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | **422.4** | 512 GB | answer | stock fans | oMLX 0.8.4 with its kernels | [50](findings/50_hy4_omlx_084), [51](findings/51_peak_memory) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [oQ4h](https://huggingface.co/Jundot/Hy4-oQ4h-mtp) | none | **24.8** | **18.0** | **20.2** | **654.9**, 4K mixed prompt | **422.4** | 512 GB | answer | stock fans | oMLX 0.8.4 with its kernels | [50](findings/50_hy4_omlx_084), [51](findings/51_peak_memory) |
 
 #### Ergo
 
-| Weights | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [TFQ Balanced](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) | **6.1** | **5.9** | **5.8** | **28.4**, 4K mixed prompt | not measured yet |  | answer | max fans | TensorFold mlx_tf, main at fabe4c2f | [54](findings/54_ergo_tensorfold_main) |
+| Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [TFQ Balanced](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) | [0.0304](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) against BF16, 65,472 tokens. From the card of the build I ran. The page now holds a newer build | **6.1** | **5.9** | **5.8** | **28.4**, 4K mixed prompt | not measured yet |  | answer | max fans | TensorFold mlx_tf, main at fabe4c2f | [54](findings/54_ergo_tensorfold_main) |
 
 
 ### Ceiling on easy text
@@ -424,7 +425,7 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>Qwen3.8 27B, 4-bit</b>, 50 setups</summary>
+<summary><b>Qwen3.8 27B, 4-bit</b>, 55 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -434,18 +435,21 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | max | TensorFold 1.3.2, DFlash2 drafter (z-lab), defaults, second start, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 328.9 | 301.3 to 349.7 | 5 | 2026-11-21 | `ab1caacd2961` | [11](findings/11_qwen38_tensorfold_132) |
 | max | TensorFold 1.3.5, DFlash2 drafter (z-lab), defaults, same-night start b, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 325.7 | 272.0 to 355.2 | 5 | 2026-11-26 | `2b0a3fd3c45a` | [42](findings/42_tensorfold_135_refresh) |
 | max | TensorFold 1.3.4, DFlash2 drafter (z-lab), defaults, standard-block start, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 323.4 | 264.2 to 347.6 | 5 | 2026-11-23 | `52b0c20da4cb` | [27](findings/27_tensorfold_134_refresh) |
-| max | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 318.6 | 276.4 to 338.4 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
+| max | TensorFold 1.4.2, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 323.2 | 270.2 to 330.6 | 5 | 2026-12-10 | `89a0572ebd90` | [59](findings/59_tensorfold_142_refresh) |
+| max | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | greedy, temperature 0 | 1K code | 2,048 | 318.6 | 276.4 to 338.4 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
 | max | TensorFold 1.3.3, DFlash2 drafter (z-lab), defaults, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 315.3 | 286.3 to 366.3 | 5 | 2026-11-22 | `6a8e3b10559e` | [19](findings/19_tensorfold_133_refresh) |
-| max | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 284.3 | 236.2 to 308.9 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
+| max | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | greedy, temperature 0 | 4K code | 2,048 | 284.3 | 236.2 to 308.9 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
+| max | TensorFold 1.4.2, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 274.1 | 231.0 to 298.8 | 5 | 2026-12-10 | `89a0572ebd90` | [59](findings/59_tensorfold_142_refresh) |
 | max | TensorFold 1.3.3, DFlash2 drafter (z-lab), defaults, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 264.7 | 225.1 to 300.3 | 5 | 2026-11-22 | `6a8e3b10559e` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.7, DFlash2 drafter (z-lab), defaults, same-day start b, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 257.0 | 223.9 to 292.3 | 5 | 2026-11-30 | `ea2b6afc0c4d` | [48](findings/48_tensorfold_137_refresh) |
 | max | TensorFold 1.3.0, DFlash2 drafter (z-lab), defaults, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 250.8 | 217.1 to 332.2 | 5 | 2026-11-20 | `f2d856e22771` | [7](findings/07_qwen38_tensorfold_130) |
 | max | TensorFold 1.3.5, DFlash2 drafter (z-lab), defaults, same-night start b, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 249.5 | 227.8 to 285.4 | 5 | 2026-11-26 | `2b0a3fd3c45a` | [42](findings/42_tensorfold_135_refresh) |
 | max | TensorFold 1.3.3, DFlash2 drafter (z-lab), defaults, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 247.7 | 203.6 to 302.4 | 5 | 2026-11-22 | `6a8e3b10559e` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.4, DFlash2 drafter (z-lab), defaults, standard-block start, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 246.9 | 212.7 to 299.7 | 5 | 2026-11-23 | `52b0c20da4cb` | [27](findings/27_tensorfold_134_refresh) |
-| max | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 245.0 | 219.4 to 284.5 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
+| max | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | greedy, temperature 0 | 1K code | 512 | 245.0 | 219.4 to 284.5 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
 | max | TensorFold 1.3.2, DFlash2 drafter (z-lab), defaults, second start, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 243.6 | 225.6 to 274.1 | 5 | 2026-11-21 | `ab1caacd2961` | [11](findings/11_qwen38_tensorfold_132) |
 | max | TensorFold 1.3.5, DFlash2 drafter (z-lab), defaults, same-night start b, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 243.3 | 227.3 to 285.6 | 5 | 2026-11-26 | `2b0a3fd3c45a` | [42](findings/42_tensorfold_135_refresh) |
+| max | TensorFold 1.4.2, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 241.9 | 222.4 to 298.2 | 5 | 2026-12-10 | `89a0572ebd90` | [59](findings/59_tensorfold_142_refresh) |
 | max | TensorFold 1.3.2, DFlash2 drafter (z-lab), defaults, second start, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 241.6 | 223.4 to 298.6 | 5 | 2026-11-21 | `ab1caacd2961` | [11](findings/11_qwen38_tensorfold_132) |
 | max | TensorFold 1.3.7, DFlash2 drafter (z-lab), defaults, same-day start b, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 238.0 | 189.0 to 279.0 | 5 | 2026-11-30 | `ea2b6afc0c4d` | [48](findings/48_tensorfold_137_refresh) |
 | max | TensorFold 1.3.8, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | greedy, temperature 0 | 1K code | 512 | 237.6 | 223.4 to 310.4 | 5 | 2026-12-03 | `efba76f30dc3` | [53](findings/53_tensorfold_138_refresh) |
@@ -466,15 +470,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | TensorFold 1.3.0, DFlash2 drafter (z-lab), defaults, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 148.2 | 128.2 to 178.6 | 5 | 2026-11-20 | `f2d856e22771` | [7](findings/07_qwen38_tensorfold_130) |
 | median | TensorFold 1.3.8, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 146.4 | 136.8 to 164.9 | 5 | 2026-12-03 | `efba76f30dc3` | [53](findings/53_tensorfold_138_refresh) |
 | median | TensorFold 1.2.7, DFlash2 drafter (z-lab), stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 1K mixed | 512 | 145.7 | 138.4 to 182.9 | 5 | 2026-11-13 | `f6775745e273` | [1](findings/01_tensorfold_qwen38-27b_4bit) |
-| median | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 145.4 | 135.9 to 182.8 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
+| median | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 145.4 | 135.9 to 182.8 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
 | median | TensorFold 1.3.7, DFlash2 drafter (z-lab), defaults, same-day start b, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 140.4 | 138.3 to 165.4 | 5 | 2026-11-30 | `ea2b6afc0c4d` | [48](findings/48_tensorfold_137_refresh) |
+| median | TensorFold 1.4.2, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 140.4 | 124.0 to 146.4 | 5 | 2026-12-10 | `89a0572ebd90` | [59](findings/59_tensorfold_142_refresh) |
 | median | TensorFold 1.2.7, no draft model, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 1K mixed | 512 | 48.7 | 48.6 to 48.7 | 5 | 2026-11-13 | `eabffb505d52` | [1](findings/01_tensorfold_qwen38-27b_4bit) |
 | median | mlx-lm 0.32.2 on MLX 0.32.5, defaults, the baseline, max fans | temperature 0.7, top-p 0.8, top-k 20 | 1K mixed | 512 | 44.8 | 44.5 to 44.8 | 5 | 2026-12-04 | `b85da2db8798` | [49](findings/49_mlxlm_on_mlx_0325) |
 | median | mlx-lm 0.32.2, defaults, the baseline, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 1K mixed | 512 | 44.5 | 44.4 to 44.5 | 5 | 2026-11-13 | `3ad3a150c4d0` | [1](findings/01_tensorfold_qwen38-27b_4bit) |
 | median | mlx-lm 0.32.2 on MLX 0.32.5, defaults, the baseline, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 44.0 | 43.6 to 44.1 | 5 | 2026-12-04 | `b85da2db8798` | [49](findings/49_mlxlm_on_mlx_0325) |
 | median | mlx-lm 0.32.2, defaults, the baseline, 20 Nov run, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 43.6 | 43.6 to 43.7 | 5 | 2026-11-20 | `0c5446c7acc1` | [7](findings/07_qwen38_tensorfold_130) |
-| code, own sampler | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 221.7 | 176.5 to 237.3 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
+| code, own sampler | TensorFold 1.4.1, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 221.7 | 176.5 to 237.3 | 5 | 2026-12-09 | `93cfc3308d91` | [57](findings/57_tensorfold_141_refresh) |
 | code, own sampler | TensorFold 1.3.8, DFlash2 drafter (z-lab), defaults, same-day start b, max fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 216.8 | 164.2 to 267.0 | 5 | 2026-12-03 | `efba76f30dc3` | [53](findings/53_tensorfold_138_refresh) |
+| code, own sampler | TensorFold 1.4.2, DFlash2 drafter (z-lab), defaults, same-day start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 215.1 | 169.2 to 263.2 | 5 | 2026-12-10 | `89a0572ebd90` | [59](findings/59_tensorfold_142_refresh) |
 | code, own sampler | TensorFold 1.3.7, DFlash2 drafter (z-lab), defaults, same-day start b, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 210.3 | 195.9 to 251.1 | 5 | 2026-11-30 | `ea2b6afc0c4d` | [48](findings/48_tensorfold_137_refresh) |
 | code, own sampler | TensorFold 1.3.5, DFlash2 drafter (z-lab), defaults, same-night start b, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 204.4 | 190.0 to 286.2 | 5 | 2026-11-26 | `2b0a3fd3c45a` | [42](findings/42_tensorfold_135_refresh) |
 | code, own sampler | TensorFold 1.3.4, DFlash2 drafter (z-lab), defaults, stock fans, older release | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 196.2 | 189.3 to 265.1 | 5 | 2026-11-25 | `dddd7122c281` | [40](findings/40_code_column) |
@@ -706,13 +712,15 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>GLM-5.3 Flash, 4-bit</b>, 41 setups</summary>
+<summary><b>GLM-5.3 Flash, 4-bit</b>, 45 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
+| max | TensorFold 1.4.2, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 106.5 | 102.3 to 116.3 | 5 | 2026-12-10 | `3758e0412a99` | [59](findings/59_tensorfold_142_refresh) |
 | max | TensorFold 1.3.4, DFlash2 draft model (incoai), thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 104.7 | 100.5 to 111.8 | 5 | 2026-11-23 | `2820399df996` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.4, DFlash2 draft model (incoai), thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 104.2 | 101.8 to 112.3 | 5 | 2026-11-23 | `2820399df996` | [27](findings/27_tensorfold_134_refresh) |
-| max | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 104.2 | 98.5 to 112.9 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
+| max | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans, older release | greedy, temperature 0 | 1K code | 2,048 | 104.2 | 98.5 to 112.9 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
+| max | TensorFold 1.4.2, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 104.2 | 96.6 to 111.5 | 5 | 2026-12-10 | `3758e0412a99` | [59](findings/59_tensorfold_142_refresh) |
 | max | TensorFold 1.3.3, MTP drafts, thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 102.8 | 97.3 to 107.2 | 5 | 2026-11-22 | `3a880091476a` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.4, MTP drafts, thinking off, stock fans | greedy, temperature 0 | 1K code | 2,048 | 102.5 | 97.9 to 104.8 | 5 | 2026-11-23 | `5d827a9f83a1` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.5, DFlash2 draft model (incoai), thinking off, same-night start b, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 102.3 | 97.0 to 108.5 | 5 | 2026-11-26 | `f3a0f5cee6a0` | [42](findings/42_tensorfold_135_refresh) |
@@ -721,7 +729,7 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | max | TensorFold 1.3.3, DFlash2 draft model (incoai), thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 101.6 | 97.8 to 107.8 | 5 | 2026-11-22 | `1e3c46e52f5f` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.2, MTP drafts, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 101.4 | 99.6 to 104.4 | 5 | 2026-11-21 | `33ba6147e087` | [15](findings/15_glm53_flash_two_builds) |
 | max | TensorFold 1.3.3, DFlash2 draft model (incoai), thinking off, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 101.4 | 100.6 to 108.7 | 5 | 2026-11-22 | `1e3c46e52f5f` | [19](findings/19_tensorfold_133_refresh) |
-| max | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 100.6 | 91.1 to 108.2 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
+| max | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans, older release | greedy, temperature 0 | 4K code | 2,048 | 100.6 | 91.1 to 108.2 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
 | max | TensorFold 1.3.7, DFlash2 draft model (incoai), thinking off, same-day start b, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 99.7 | 92.9 to 102.9 | 5 | 2026-11-30 | `5e2f924abfad` | [48](findings/48_tensorfold_137_refresh) |
 | max | TensorFold 1.3.4, MTP drafts, thinking off, stock fans | greedy, temperature 0 | 4K code | 2,048 | 99.5 | 94.7 to 105.7 | 5 | 2026-11-23 | `5d827a9f83a1` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.7, DFlash2 draft model (incoai), thinking off, same-day start b, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 97.2 | 93.5 to 112.3 | 5 | 2026-11-30 | `5e2f924abfad` | [48](findings/48_tensorfold_137_refresh) |
@@ -739,17 +747,19 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | counting toy | TensorFold 1.3.2, MTP drafts, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 105.6 | 98.0 to 107.6 | 5 | 2026-11-21 | `33ba6147e087` | [15](findings/15_glm53_flash_two_builds) |
 | counting toy | TensorFold 1.3.3, MTP drafts, thinking off, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 102.3 | 99.4 to 111.0 | 5 | 2026-11-22 | `3a880091476a` | [19](findings/19_tensorfold_133_refresh) |
 | median | TensorFold 1.3.4, DFlash2 draft model (incoai), thinking off, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 85.9 | 83.9 to 86.2 | 5 | 2026-11-23 | `2820399df996` | [27](findings/27_tensorfold_134_refresh) |
+| median | TensorFold 1.4.2, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 84.7 | 79.4 to 86.8 | 5 | 2026-12-10 | `3758e0412a99` | [59](findings/59_tensorfold_142_refresh) |
 | median | TensorFold 1.3.3, DFlash2 draft model (incoai), thinking off, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 84.2 | 83.6 to 85.4 | 5 | 2026-11-22 | `1e3c46e52f5f` | [19](findings/19_tensorfold_133_refresh) |
 | median | TensorFold 1.3.5, DFlash2 draft model (incoai), thinking off, same-night start b, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 83.2 | 72.9 to 91.6 | 5 | 2026-11-26 | `f3a0f5cee6a0` | [42](findings/42_tensorfold_135_refresh) |
 | median | TensorFold 1.3.7, DFlash2 draft model (incoai), thinking off, same-day start b, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 82.1 | 81.9 to 88.8 | 5 | 2026-11-30 | `5e2f924abfad` | [48](findings/48_tensorfold_137_refresh) |
-| median | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 81.9 | 72.2 to 85.4 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
+| median | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 81.9 | 72.2 to 85.4 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
 | median | TensorFold 1.3.2, MTP drafts, thinking off, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 80.9 | 79.2 to 85.4 | 5 | 2026-11-21 | `33ba6147e087` | [15](findings/15_glm53_flash_two_builds) |
 | median | TensorFold 1.3.3, MTP drafts, thinking off, stock fans, older release | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 79.8 | 72.6 to 89.0 | 5 | 2026-11-22 | `3a880091476a` | [19](findings/19_tensorfold_133_refresh) |
 | median | TensorFold 1.3.4, MTP drafts, thinking off, stock fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 78.5 | 70.8 to 86.4 | 5 | 2026-11-23 | `5d827a9f83a1` | [27](findings/27_tensorfold_134_refresh) |
 | median | oMLX 0.8.1 with its kernels, MTP on, default depth, reply is reasoning text, stock fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 76.8 | 68.9 to 78.3 | 5 | 2026-11-21 | `4f9da10c3691` | [15](findings/15_glm53_flash_two_builds) |
 | code, own sampler | TensorFold 1.3.5, DFlash2 draft model (incoai), thinking off, same-night start b, stock fans, older release | temperature 1.0, top-p 0.95 | 4K code | 512 | 93.7 | 87.0 to 98.4 | 5 | 2026-11-26 | `f3a0f5cee6a0` | [42](findings/42_tensorfold_135_refresh) |
+| code, own sampler | TensorFold 1.4.2, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 93.7 | 87.7 to 98.4 | 5 | 2026-12-10 | `3758e0412a99` | [59](findings/59_tensorfold_142_refresh) |
 | code, own sampler | TensorFold 1.3.7, DFlash2 draft model (incoai), thinking off, same-day start b, stock fans, older release | temperature 1.0, top-p 0.95 | 4K code | 512 | 90.9 | 90.2 to 98.4 | 5 | 2026-11-30 | `5e2f924abfad` | [48](findings/48_tensorfold_137_refresh) |
-| code, own sampler | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 89.0 | 84.5 to 93.4 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
+| code, own sampler | TensorFold 1.3.8, DFlash2 draft model (incoai), thinking off, same-day start b, max fans, older release | temperature 1.0, top-p 0.95 | 4K code | 512 | 89.0 | 84.5 to 93.4 | 5 | 2026-12-03 | `2cf642c4040f` | [53](findings/53_tensorfold_138_refresh) |
 | code, own sampler | TensorFold 1.3.4, DFlash2 draft model (incoai), thinking off, stock fans, older release | temperature 1.0, top-p 0.95 | 4K code | 512 | 87.6 | 84.7 to 98.7 | 5 | 2026-11-25 | `df9d5aad61a8` | [40](findings/40_code_column) |
 
 </details>
@@ -913,7 +923,7 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>Hy4-flash, 4-bit</b>, 26 setups</summary>
+<summary><b>Hy4-flash, 4-bit</b>, 30 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -923,12 +933,14 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | max | TensorFold 1.3.4, DFly2 drafts on, TF_HY4_DRAFT_BITS=8 (a switch from the source), thinking on, reply is reasoning text, stock fans | greedy, temperature 0 | 4K code | 2,048 | 72.1 | 62.4 to 78.8 | 5 | 2026-11-23 | `0263bc06d9cf` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.2, DFly2 drafts on, TF_HY4_DRAFT_BITS=8 (a switch from the source), thinking on, reply is reasoning text, second start, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 71.5 | 67.4 to 85.9 | 5 | 2026-11-21 | `b09695c3eab1` | [10](findings/10_hy4_flash_tensorfold_132) |
 | max | TensorFold 1.3.2, DFly2 drafts on, TF_HY4_DRAFT_BITS=8 (a switch from the source), thinking on, reply is reasoning text, second start, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 70.7 | 61.1 to 77.4 | 5 | 2026-11-21 | `b09695c3eab1` | [10](findings/10_hy4_flash_tensorfold_132) |
+| max | TensorFold 1.4.2, DFly2 drafts on, thinking on, reply is reasoning text, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 66.3 | 59.5 to 94.8 | 5 | 2026-12-12 | `416cf503a138` | [59](findings/59_tensorfold_142_refresh) |
 | max | TensorFold 1.3.2, DFly2 drafts on, thinking on, reply is reasoning text, third start, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 64.6 | 56.4 to 78.8 | 5 | 2026-11-21 | `5498d94e70db` | [10](findings/10_hy4_flash_tensorfold_132) |
 | max | TensorFold 1.3.3, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 63.8 | 56.8 to 64.6 | 5 | 2026-11-22 | `9e3d9e5dce53` | [19](findings/19_tensorfold_133_refresh) |
 | max | TensorFold 1.3.4, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 63.8 | 59.9 to 93.4 | 5 | 2026-11-23 | `3523a0e3371d` | [27](findings/27_tensorfold_134_refresh) |
-| max | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans | greedy, temperature 0 | 4K code | 2,048 | 63.2 | 53.4 to 93.9 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
+| max | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 63.2 | 53.4 to 93.9 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
 | max | TensorFold 1.3.3, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 61.8 | 57.3 to 73.0 | 5 | 2026-11-22 | `9e3d9e5dce53` | [19](findings/19_tensorfold_133_refresh) |
-| max | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans | greedy, temperature 0 | 1K code | 2,048 | 60.5 | 55.6 to 79.7 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
+| max | TensorFold 1.4.2, DFly2 drafts on, thinking on, reply is reasoning text, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 60.7 | 56.7 to 65.2 | 5 | 2026-12-12 | `416cf503a138` | [59](findings/59_tensorfold_142_refresh) |
+| max | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 60.5 | 55.6 to 79.7 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
 | max | TensorFold 1.3.2, DFly2 drafts on, thinking on, reply is reasoning text, third start, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 60.4 | 56.9 to 65.9 | 5 | 2026-11-21 | `5498d94e70db` | [10](findings/10_hy4_flash_tensorfold_132) |
 | max | TensorFold 1.3.4, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 60.2 | 53.5 to 62.4 | 5 | 2026-11-23 | `3523a0e3371d` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.2, drafts off, thinking on, reply is reasoning text, 512-token replies, stock fans | greedy, temperature 0 | 1K code | 512 | 43.0 | 41.1 to 43.0 | 5 | 2026-11-21 | `df5b641735e6` | [10](findings/10_hy4_flash_tensorfold_132) |
@@ -938,11 +950,13 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | TensorFold 1.3.2, DFly2 drafts on, thinking on, reply is reasoning text, third start, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 51.3 | 44.0 to 70.4 | 5 | 2026-11-21 | `5498d94e70db` | [10](findings/10_hy4_flash_tensorfold_132) |
 | median | TensorFold 1.3.2, DFly2 drafts on, TF_HY4_DRAFT_BITS=8 (a switch from the source), thinking on, reply is reasoning text, second start, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 51.0 | 49.4 to 59.1 | 5 | 2026-11-21 | `b09695c3eab1` | [10](findings/10_hy4_flash_tensorfold_132) |
 | median | TensorFold 1.3.4, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 48.0 | 44.0 to 84.0 | 5 | 2026-11-23 | `3523a0e3371d` | [27](findings/27_tensorfold_134_refresh) |
-| median | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 46.6 | 39.9 to 56.5 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
+| median | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 46.6 | 39.9 to 56.5 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
+| median | TensorFold 1.4.2, DFly2 drafts on, thinking on, reply is reasoning text, same-day start b, max fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 45.0 | 44.5 to 45.9 | 5 | 2026-12-12 | `416cf503a138` | [59](findings/59_tensorfold_142_refresh) |
 | median | TensorFold 1.3.3, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 44.2 | 43.3 to 71.6 | 5 | 2026-11-22 | `9e3d9e5dce53` | [19](findings/19_tensorfold_133_refresh) |
 | median | TensorFold 1.3.2, drafts off, thinking on, reply is reasoning text, stock fans | temperature 0.9, top-p 1.0 | 4K mixed | 512 | 41.3 | 41.1 to 41.4 | 5 | 2026-11-21 | `df5b641735e6` | [10](findings/10_hy4_flash_tensorfold_132) |
 | code, own sampler | TensorFold 1.3.4, DFly2 drafts on, thinking on, reply is reasoning text, stock fans, older release | temperature 0.9, top-p 1.0 | 4K code | 512 | 47.6 | 44.4 to 52.7 | 5 | 2026-11-25 | `9e81bf39a949` | [40](findings/40_code_column) |
-| code, own sampler | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 46.7 | 43.6 to 50.7 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
+| code, own sampler | TensorFold 1.4.2, DFly2 drafts on, thinking on, reply is reasoning text, same-day start b, max fans | temperature 0.9, top-p 1.0 | 4K code | 512 | 47.6 | 45.6 to 54.1 | 5 | 2026-12-12 | `416cf503a138` | [59](findings/59_tensorfold_142_refresh) |
+| code, own sampler | TensorFold 1.3.5, DFly2 drafts on, thinking on, reply is reasoning text, same-night start b, stock fans, older release | temperature 0.9, top-p 1.0 | 4K code | 512 | 46.7 | 43.6 to 50.7 | 5 | 2026-11-26 | `163b98382a23` | [42](findings/42_tensorfold_135_refresh) |
 
 </details>
 
@@ -1035,6 +1049,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 59. [TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds](findings/59_tensorfold_142_refresh)
+
+Runs of 10 and 12 Dec 2026. TensorFold 1.4.2 against the release each summary line held, run new, old, old, new at max fans. On GLM-5.3 Flash 4-bit it read a cold 4K prompt at 2,034.0 tok/s against 1,159.4 on 1.3.8, 1.41 to 1.75 times as fast, 80 of 80 pairs. Writing speed showed no change I can call on GLM-5.3 Flash, Qwen3.8 27B or Hy4-flash, with one Hy4-flash test of six at 0.94 beside a disk copy of mine. 750 of 750 short greedy answers match. The summary moves the three builds to 1.4.2 and gains a quality column.
 
 ### 58. [Qwen4-35B-A3B on Magnitude 0.3.24, 81.9 tok/s on mixed text and up to 162.2 on code](findings/58_qwen4_35b_a3b_magnitude_0324)
 

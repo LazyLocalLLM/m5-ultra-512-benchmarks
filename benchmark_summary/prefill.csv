@@ -30,15 +30,15 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,833.0,748.6,1025.1,20,1,code
 Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,yes,1259.3,1182.1,1307.9,20,1,code,4096,oMLX 0.8.2 with its kernels,2026-11-21,16_omlx_082_refresh,fd37c30fd993
 Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mixed,4096,oMLX 0.8.2 with its kernels,2026-11-21,16_omlx_082_refresh,fd37c30fd993
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1896.6,1631.0,2059.0,10,1,code,1024,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
-"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1792.2,1744.5,1881.9,10,1,code,1024,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,93cfc3308d91
+"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1773.2,1726.2,1874.3,10,1,code,1024,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,89a0572ebd90
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1771.6,1648.5,1868.2,20,1,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,9466f37f6182
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1977.3,1777.8,2008.1,5,1,mixed,1024,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,2128.1,2058.3,2173.5,15,1,code,4096,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
-"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1884.9,1881.7,1887.6,15,1,code,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,93cfc3308d91
+"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1867.5,1851.0,1877.6,15,1,code,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,89a0572ebd90
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1749.1,1633.2,1876.1,25,1,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,9466f37f6182
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,yes,2153.5,2127.1,2167.0,5,1,mixed,4096,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
-"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1878.6,1873.4,1880.8,5,1,mixed,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,93cfc3308d91
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1867.1,1864.3,1873.1,5,1,mixed,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,9466f37f6182
+"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1853.2,1821.1,1873.2,5,1,mixed,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,89a0572ebd90
 "Qwen3.8 27B, full",mlx-community/Qwen3.8-27B-bf16,,1726.0,1625.9,1911.3,5,1,code,1024,mlx-serve 26.11.3,2026-11-20,08_dsv41_mlxserve_26113,8594b4fe926a
 "Qwen3.8 27B, full",mlx-community/Qwen3.8-27B-bf16,yes,1885.2,1883.9,1892.4,5,1,code,4096,mlx-serve 26.11.3,2026-11-20,08_dsv41_mlxserve_26113,8594b4fe926a
 "Qwen3.8 27B, full",mlx-community/Qwen3.8-27B-bf16,,1873.1,1864.1,1888.9,10,2,mixed,4096,mlx-serve 26.11.3,2026-11-21,08_dsv41_mlxserve_26113,5619fdacb103 8594b4fe926a
@@ -79,25 +79,25 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "DeepSeek V4.1 Flash 1017, maker's files",deepseek-ai/DeepSeek-V4.1-Flash-1017,,1371.1,1341.2,1451.9,10,1,code,32768,TensorFold 1.3.0,2026-11-20,04_dsv41_tensorfold_130,778e5c808b88
 "DeepSeek V4.1 Flash 1017, maker's files",deepseek-ai/DeepSeek-V4.1-Flash-1017,yes,1514.3,1503.4,1545.1,5,1,code,65536,TensorFold 1.3.4,2026-11-25,40_code_column,35a1123068ce
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1638.7,1610.5,1978.1,5,1,code,1024,TensorFold 1.3.2,2026-11-21,15_glm53_flash_two_builds,3b571bd4b948
+"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1603.2,1566.9,1919.3,10,1,code,1024,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,3758e0412a99
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1351.3,1265.1,1820.9,25,2,code,1024,oMLX 0.8.1 with its kernels,2026-11-21,15_glm53_flash_two_builds,4f9da10c3691 5727fcf18ffb
-"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1144.4,1104.7,1325.3,10,1,code,1024,TensorFold 1.3.8,2026-12-03,53_tensorfold_138_refresh,2cf642c4040f
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1138.3,1050.7,1339.2,20,1,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,5d827a9f83a1
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2157.2,1979.2,2282.1,25,2,code,4096,oMLX 0.8.1 with its kernels,2026-11-21,15_glm53_flash_two_builds,4f9da10c3691 5727fcf18ffb
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2095.4,2093.7,2101.8,5,1,code,4096,TensorFold 1.3.2,2026-11-21,15_glm53_flash_two_builds,3b571bd4b948
+"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2034.7,2024.8,2041.4,15,1,code,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,3758e0412a99
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1158.5,1101.9,1317.4,20,1,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,5d827a9f83a1
-"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1145.0,1138.9,1298.3,15,1,code,4096,TensorFold 1.3.8,2026-12-03,53_tensorfold_138_refresh,2cf642c4040f
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,yes,2234.3,2033.9,2248.7,5,1,mixed,4096,oMLX 0.8.1 with its kernels,2026-11-21,15_glm53_flash_two_builds,4f9da10c3691
+"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2034.4,2033.4,2044.3,5,1,mixed,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,3758e0412a99
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1160.2,1157.4,1166.4,5,1,mixed,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,5d827a9f83a1
-"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1140.3,1139.2,1146.8,5,1,mixed,4096,TensorFold 1.3.8,2026-12-03,53_tensorfold_138_refresh,2cf642c4040f
 "Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1665.1,1647.4,1726.5,5,1,code,1024,TensorFold 1.3.2,2026-11-21,10_hy4_flash_tensorfold_132,df5b641735e6
 "Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,yes,1658.6,1628.2,1728.9,10,1,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,0263bc06d9cf
-"Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1643.4,1608.2,1710.4,10,1,code,1024,TensorFold 1.3.5,2026-11-26,42_tensorfold_135_refresh,163b98382a23
+"Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1438.4,1382.2,1548.5,10,1,code,1024,TensorFold 1.4.2,2026-12-12,59_tensorfold_142_refresh,416cf503a138
 "Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1426.6,1413.3,1489.8,10,1,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,0263bc06d9cf
-"Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1422.4,1410.5,1484.9,15,1,code,4096,TensorFold 1.3.5,2026-11-26,42_tensorfold_135_refresh,163b98382a23
 "Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1421.8,1416.4,1478.1,5,1,code,4096,TensorFold 1.3.2,2026-11-21,10_hy4_flash_tensorfold_132,df5b641735e6
+"Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1386.1,990.0,1436.1,15,1,code,4096,TensorFold 1.4.2,2026-12-12,59_tensorfold_142_refresh,416cf503a138
 "Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1436.9,1390.5,1446.9,5,1,mixed,4096,TensorFold 1.3.2,2026-11-21,10_hy4_flash_tensorfold_132,df5b641735e6
 "Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1436.4,1394.2,1445.8,5,1,mixed,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,0263bc06d9cf
-"Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1431.7,1389.1,1441.4,5,1,mixed,4096,TensorFold 1.3.5,2026-11-26,42_tensorfold_135_refresh,163b98382a23
+"Hy4-flash, 4-bit",TensorFold/Hy4-flash-MLX-4bit-MTP,,1392.1,1357.3,1401.4,5,1,mixed,4096,TensorFold 1.4.2,2026-12-12,59_tensorfold_142_refresh,416cf503a138
 "Hy4-flash, 8-bit",TensorFold/Hy4-flash-MLX-8bit-MTP,,1239.3,1213.5,1295.7,5,1,code,1024,TensorFold 1.3.2,2026-11-21,10_hy4_flash_tensorfold_132,b8e543b952e1
 "Hy4-flash, 8-bit",TensorFold/Hy4-flash-MLX-8bit-MTP,yes,1235.8,1079.0,1307.0,20,2,code,1024,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,998afef57c31 bfcced24637c
 "Hy4-flash, 8-bit",TensorFold/Hy4-flash-MLX-8bit-MTP,,1130.7,1041.7,1177.1,20,2,code,4096,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,998afef57c31 bfcced24637c
