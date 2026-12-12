@@ -8,7 +8,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 12:56 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 15:28 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
@@ -1068,7 +1068,7 @@ Runs of 12 Dec 2026. TensorFold 1.4.2 against 1.3.4 on DeepSeek V4.1 Flash 1017,
 
 ### 60. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b)
 
-Runs of 12 Dec 2026. My own engine for full GLM-5.3 4-bit, glm53-m5-ultra at profile opt-v8b, on the same harness as every other engine here. It wrote 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s on older oMLX releases with stock fans, so not like for like. Long greedy replies differed between the two starts. Peak memory 396.0 GiB. Max fans, one user, 12 Dec 2026.
+Runs of 12 Dec 2026. My own engine for full GLM-5.3 4-bit, glm53-m5-ultra at profile opt-v8b, on the same harness as every other engine here. It wrote 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s on older oMLX releases with stock fans, so not like for like. Peak memory 396.0 GiB. Max fans, one user, 12 Dec 2026.
 
 ### 59. [TensorFold 1.4.2 reads GLM-5.3 Flash prompts 1.75 times as fast, and writes level on three builds](findings/59_tensorfold_142_refresh)
 

@@ -66,7 +66,7 @@ ELI5: Speed says nothing about whether a compressed pack still answers like the 
 ELI5: The harness's identity test, 250 short greedy replies on the first start of each release, compared text for text.
 
 - **250 of 250 the same** as 1.3.4 on the same day. Run `032c39bf17f1` against `04c55e285469`.
-- **Long greedy replies differ in length between starts of one release.** With replies up to 2,048 tokens, two starts of the same release wrote the same number of tokens only where both replies hit the 2,048 cap. No reply that ended on its own matched in length across two starts, on either release, at 1K or at 4K. I keep timings and lengths, not the text of timed replies, so I did not see where they part.
+- **Long greedy replies differ in length between starts of one release.** With replies up to 2,048 tokens, two starts of the same release wrote the same number of tokens only where both replies hit the 2,048 cap. No reply that ended on its own matched in length across two starts, on either release, at 1K or at 4K. That is expected and says nothing about either release. My harness puts a random session line ahead of every timed prompt, so two starts never get the same input. The 250 identity prompts above are fixed, which is why they can be compared text for text.
 
 ## Memory
 

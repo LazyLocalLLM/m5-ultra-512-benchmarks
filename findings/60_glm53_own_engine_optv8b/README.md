@@ -4,7 +4,7 @@ By Local LLM L-Plate. Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) fo
 
 ELI5: I have my own engine build for the full GLM-5.3 model, published at [LazyLocalLLM/glm53-m5-ultra](https://github.com/LazyLocalLLM/glm53-m5-ultra). Until now it was only measured with its own scripts. Here it runs on the same harness, the same prompts and the same tests as every other engine on this page. It is my own work, so read it with that in mind. The rows are in this folder for anyone to check.
 
-**glm53-m5-ultra at profile opt-v8b wrote full GLM-5.3 4-bit at 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s, measured on older oMLX releases with stock fans, so that is not a like-for-like pair. Long greedy replies were not the same length on the two starts, 0 of 10 pairs. It read a cold 4K prompt at about 1,010 tok/s and peaked at 396.0 GiB of memory. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**
+**glm53-m5-ultra at profile opt-v8b wrote full GLM-5.3 4-bit at 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s, measured on older oMLX releases with stock fans, so that is not a like-for-like pair. It read a cold 4K prompt at about 1,010 tok/s and peaked at 396.0 GiB of memory. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**
 
 ## The speeds
 
@@ -71,19 +71,20 @@ ELI5: Speed says nothing about whether the answers are still right. I show what 
 - **The two test scores** are from [the repository's README](https://github.com/LazyLocalLLM/glm53-m5-ultra), where the differences are reported as not significant. I did not rerun either test for this finding.
 - **The repository also has KL tables** for its draft checking, in `benchmarks/verifier-kl.md`. I did not tie one of its rows to this profile, so I give no KL figure for the engine.
 
-## Did the text change
+## Reply lengths
 
-ELI5: With greedy decoding the same prompt should give the same reply every time. I asked the same prompts on two fresh starts and compared the reply lengths.
+ELI5: I compared how long the greedy replies ran on the two starts. An earlier version of this section read too much into that. It is corrected here.
 
 | Greedy test | Start a, tokens written | Start b, tokens written | Same length |
 |---|---|---|---|
 | Code, 1K prompt, limit 2,048 | 1,115, 2,048, 1,776, 1,212, 1,409 | 1,201, 1,492, 1,347, 1,026, 1,333 | 0 of 5 |
 | Code, 4K prompt, limit 2,048 | 818, 1,577, 942, 1,758, 1,276 | 1,172, 1,637, 1,092, 2,048, 1,282 | 0 of 5 |
 
-- **Long greedy replies did not repeat between starts,** 0 of 10 pairs of equal length. So the engine's greedy output is not the same from one start to the next at these lengths.
-- **The 512-token tests** all ran to the limit on both starts, so their lengths say nothing either way.
-- **This voids no speed here.** There is no release-against-release ratio in this finding. It does mean a long-reply speed is the speed of whatever text that start wrote.
-- **Short answers were not compared between starts.** The 250-question identity test ran on start a only.
+- **Correction, 12 Dec 2026.** This section first said the engine's greedy output "is not the same from one start to the next". The data does not show that. My harness puts a random session line ahead of every timed prompt, so that no cache can answer it. The two starts never received the same input, and greedy replies of different lengths are what that gives.
+- **What the table shows.** Long replies mostly ended by themselves, at different lengths on the two starts, 0 of 10 pairs equal.
+- **The 512-token tests** all ran to the limit on both starts.
+- **A long-reply speed is the speed of whatever text that start wrote.** There is no release-against-release ratio in this finding.
+- **Repeatability was not tested.** The 250-question identity test does send fixed prompts, and it ran on start a only.
 
 ## Memory
 
