@@ -25,8 +25,24 @@ ELI5: Six tests, each run five times on each of two fresh server starts with thi
 - **Thinking on,** one start. 35.6 tok/s on mixed text and 31.8 on new code with the model's own sampler. Every one of those 512-token replies was reasoning text.
 - **One row read 145.0 tok/s by my clock** and 43.7 by the engine's own count. The reply reached my client in a burst. It does not move the middle value.
 - **Two starts differ.** Start b's 1K test with long replies reads 38.0 because two of its five replies were 56 and 94 tokens long. Short replies time poorly, so read that cell with the lengths below.
-- **Reading the prompt.** A 4K prompt read at 1,216.0 to 1,227.7 tok/s, about 3.9 s to the first token. A 1K prompt read at about 956 tok/s, about 1.1 s.
-- **Not always a cold read.** This engine keeps prompt state between requests. A probe request reported 62 of 63 prompt tokens as cached. My timed prompts differ from one another, but any shared opening may have been reused.
+- **Prefill, the speed of reading the prompt,** has its own section next.
+
+## Reading the prompt, prefill
+
+ELI5: Before it writes, an engine reads the prompt. Prefill is how fast it does that. I work it out from the time to the first token.
+
+| Prompt | Start a | Start b | Start c, thinking on | First token |
+|---|---|---|---|---|
+| 4K, code | 1,231.2 | 1,217.6 | 1,224.7 | about 3.8 to 3.9 s |
+| 4K, mixed text | 1,221.0 | 1,211.0 | 1,214.3 | about 3.9 s |
+| 1K, code | 951.1 | 961.4 | not run | about 1.1 s |
+
+- Figures are tok/s, the middle of each start's timed runs at that prompt size, 15 runs for 4K code on starts a and b, 10 for 1K code, 5 for the rest.
+- **Method.** The prompt's tokens over the time to the first token. A 4K prompt here is about 4,630 tokens, so 4,634 tokens in 3.88 s is 4,634 / 3.88 = 1,194 tok/s on one run.
+- **The summary page shows 1,224.3 tok/s** for this pack, at a 4K code prompt. That is the middle of 19 runs on the two starts the page's lines use, start b and start c.
+- **About 1,220 tok/s at 4K and about 956 at 1K.** A longer prompt read faster for each token here, as on most engines on the page.
+- **Not always a cold read.** This engine keeps prompt state between requests. A probe request reported 62 of 63 prompt tokens as cached. My timed prompts differ from one another, and each carries a random first line, but a shared opening can still be reused. On start a every timed row reported 43 to 45 reused tokens. On starts b and c all but one row reported none. That is at most 45 tokens out of about 4,630, under 1%. The page's prefill figure leaves out any row that reused more than 16.
+- **Long prompts were not run.** Nothing here above 4K, so this finding says nothing about reading at 32K or 64K.
 
 ## Did the text change
 
