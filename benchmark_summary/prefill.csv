@@ -14,10 +14,11 @@ model,weights,shown,read_tps,low,high,requests,runs,text,prompt_target,engine,da
 "GLM-5.3, 4-bit, draft head joined here","mlx-community/GLM-5.3-4bit with the inferencerlabs/GLM-5.3-MTP-MLX head joined on this Mac, not a download",yes,1018.5,1011.3,1028.3,15,1,code,4096,"glm53-m5-ultra opt-v8b, my own engine",2026-12-12,60_glm53_own_engine_optv8b,c926ac236aae
 "GLM-5.3, 4-bit, draft head joined here","mlx-community/GLM-5.3-4bit with the inferencerlabs/GLM-5.3-MTP-MLX head joined on this Mac, not a download",,542.5,514.2,666.9,10,1,code,4096,oMLX 0.8.0 with its kernels,2026-11-21,09_omlx_080_four_models,1cdf9099760b
 "GLM-5.3, 4-bit, draft head joined here","mlx-community/GLM-5.3-4bit with the inferencerlabs/GLM-5.3-MTP-MLX head joined on this Mac, not a download",,1004.0,997.3,1009.1,5,1,mixed,4096,"glm53-m5-ultra opt-v8b, my own engine",2026-12-12,60_glm53_own_engine_optv8b,c926ac236aae
-"GLM-5.3, 4-bit, draft head joined here","mlx-community/GLM-5.3-4bit with the inferencerlabs/GLM-5.3-MTP-MLX head joined on this Mac, not a download",,646.9,636.6,654.2,5,1,mixed,4096,oMLX 0.8.0 with its kernels,2026-11-21,09_omlx_080_four_models,1cdf9099760b
+"GLM-5.3, 4-bit, draft head joined here","mlx-community/GLM-5.3-4bit with the inferencerlabs/GLM-5.3-MTP-MLX head joined on this Mac, not a download",yes,646.9,636.6,654.2,5,1,mixed,4096,oMLX 0.8.0 with its kernels,2026-11-21,09_omlx_080_four_models,1cdf9099760b
 "GLM-5.3, 4-bit, draft head joined here","mlx-community/GLM-5.3-4bit with the inferencerlabs/GLM-5.3-MTP-MLX head joined on this Mac, not a download",,502.7,501.2,503.0,10,1,code,16384,oMLX 0.8.0 with its kernels,2026-11-21,09_omlx_080_four_models,1cdf9099760b
 "GLM-5.3 Flash, 6-bit",Jundot/GLM-5.3-Flash-oQ6e-mtp,yes,1858.8,1644.8,1863.3,5,1,mixed,4096,oMLX 0.7.3 with its kernels,2026-11-17,02_ten_models_4k_to_1m,2b64d54e7e5c
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1601.5,1558.8,1943.5,5,1,code,1024,TensorFold 1.3.2,2026-11-21,15_glm53_flash_two_builds,06d0073eb3e8
+"GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1549.5,1503.9,1865.8,20,2,code,1024,TensorFold 1.4.2,2026-12-12,66_glm53_flash_oq4e_tensorfold_142,1e9a5a0881f3 bfdbf6842585
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1438.8,1400.0,1715.2,20,1,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,785a47562751
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1437.5,1332.8,1941.0,10,1,code,1024,oMLX 0.8.5 with its kernels,2026-12-12,65_glm53_flash_oq4e_omlx_085,c0a84399a0f1
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1309.5,1239.7,1684.4,5,1,code,1024,oMLX 0.8.1 with its kernels,2026-11-21,15_glm53_flash_two_builds,9ab8740acc17
@@ -26,8 +27,10 @@ model,weights,shown,read_tps,low,high,requests,runs,text,prompt_target,engine,da
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,2116.6,1965.1,2217.9,5,1,code,4096,oMLX 0.8.1 with its kernels,2026-11-21,15_glm53_flash_two_builds,9ab8740acc17
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,2060.7,2058.4,2066.8,5,1,code,4096,TensorFold 1.3.2,2026-11-21,15_glm53_flash_two_builds,06d0073eb3e8
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1995.9,1804.0,2182.4,20,1,code,4096,oMLX 0.8.0 with its kernels,2026-11-21,09_omlx_080_four_models,605e0068ff28
+"GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,yes,1975.0,1954.5,1980.5,30,2,code,4096,TensorFold 1.4.2,2026-12-12,66_glm53_flash_oq4e_tensorfold_142,1e9a5a0881f3 bfdbf6842585
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1406.6,1399.7,1644.5,20,1,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,785a47562751
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,yes,2343.7,2137.5,2347.3,5,1,mixed,4096,oMLX 0.8.5 with its kernels,2026-12-12,65_glm53_flash_oq4e_omlx_085,c0a84399a0f1
+"GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1970.3,1940.9,1982.9,10,2,mixed,4096,TensorFold 1.4.2,2026-12-12,66_glm53_flash_oq4e_tensorfold_142,1e9a5a0881f3 bfdbf6842585
 "GLM-5.3 Flash, oQ4e",Jundot/GLM-5.3-Flash-oQ4e-mtp,,1403.6,1399.2,1408.1,5,1,mixed,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,785a47562751
 Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,833.0,748.6,1025.1,20,1,code,1024,oMLX 0.8.2 with its kernels,2026-11-21,16_omlx_082_refresh,fd37c30fd993
 Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,yes,1259.3,1182.1,1307.9,20,1,code,4096,oMLX 0.8.2 with its kernels,2026-11-21,16_omlx_082_refresh,fd37c30fd993
@@ -37,7 +40,7 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1771.6,1648.5,1868.2,20,1,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,9466f37f6182
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1977.3,1777.8,2008.1,5,1,mixed,1024,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,2128.1,2058.3,2173.5,15,1,code,4096,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
-"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1867.5,1851.0,1877.6,15,1,code,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,89a0572ebd90
+"Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,yes,1867.5,1851.0,1877.6,15,1,code,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,89a0572ebd90
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1749.1,1633.2,1876.1,25,1,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,9466f37f6182
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,yes,2153.5,2127.1,2167.0,5,1,mixed,4096,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-04,49_mlxlm_on_mlx_0325,b85da2db8798
 "Qwen3.8 27B, 4-bit",TensorFold/Qwen3.8-27B-MLX-4bit,,1867.1,1864.3,1873.1,5,1,mixed,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,9466f37f6182
@@ -48,19 +51,19 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,2817.8,2664.0,3468.2,10,1,code,1024,TensorFold 1.3.5,2026-11-26,42_tensorfold_135_refresh,dd04a3121fd2
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,2813.5,2626.9,3470.5,30,2,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,8d40d469c26c dd4ddf3cf8cd
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,2401.2,1246.7,2833.1,10,1,code,1024,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,716bdf201b72
-"Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,yes,4063.1,3905.7,4150.9,35,2,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,8d40d469c26c dd4ddf3cf8cd
+"Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,4063.1,3905.7,4150.9,35,2,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,8d40d469c26c dd4ddf3cf8cd
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,4054.9,3912.6,4137.2,15,1,code,4096,TensorFold 1.3.5,2026-11-26,42_tensorfold_135_refresh,dd04a3121fd2
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,3628.1,2593.3,3914.5,15,1,code,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,716bdf201b72
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,4040.1,4015.5,4143.3,5,1,mixed,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,8d40d469c26c
 "Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,4035.0,4012.1,4122.3,5,1,mixed,4096,TensorFold 1.3.5,2026-11-26,42_tensorfold_135_refresh,dd04a3121fd2
-"Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,,3725.9,3581.5,4086.6,5,1,mixed,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,716bdf201b72
+"Qwen3.8 Flash Next, 4-bit",TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP,yes,3725.9,3581.5,4086.6,5,1,mixed,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,716bdf201b72
 "Qwen3.8 Flash Next, 6-bit",TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP,,2470.3,2209.0,3239.2,20,1,code,1024,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,e4b66d27e9cb
 "Qwen3.8 Flash Next, 6-bit",TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP,,3703.3,3524.2,3931.4,25,1,code,4096,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,e4b66d27e9cb
 "Qwen3.8 Flash Next, 6-bit",TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP,yes,3841.0,3805.9,3916.3,5,1,mixed,4096,TensorFold 1.3.3,2026-11-22,19_tensorfold_133_refresh,e4b66d27e9cb
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,1561.1,1380.5,2484.7,5,1,code,1024,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,1497.5,1289.4,2342.1,30,2,code,1024,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
-"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3291.0,2997.7,3424.7,10,1,code,4096,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
-"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,yes,3233.3,3005.9,3336.4,30,2,code,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
+"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,yes,3291.0,2997.7,3424.7,10,1,code,4096,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
+"Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3233.3,3005.9,3336.4,30,2,code,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3159.0,3127.6,3308.9,5,1,mixed,4096,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3033.0,2985.2,3190.5,10,2,mixed,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
 "DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1256.7,690.9,2066.8,55,5,code,1024,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,526b05fc2a44 7ece67645192 800dd0f8839c b1703d1d52b6 c15a39cf630a
@@ -93,7 +96,7 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2265.5,2081.5,2358.3,15,1,code,4096,oMLX 0.8.5 with its kernels,2026-12-12,64_glm53_flash_omlx_085,1659698636e6
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2095.4,2093.7,2101.8,5,1,code,4096,TensorFold 1.3.2,2026-11-21,15_glm53_flash_two_builds,3b571bd4b948
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2083.1,2025.1,2282.1,5,1,code,4096,oMLX 0.8.1 with its kernels,2026-11-21,15_glm53_flash_two_builds,5727fcf18ffb
-"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2034.7,2024.8,2041.4,15,1,code,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,3758e0412a99
+"GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,yes,2034.7,2024.8,2041.4,15,1,code,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,3758e0412a99
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,1158.5,1101.9,1317.4,20,1,code,4096,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,5d827a9f83a1
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,yes,2344.0,2132.4,2375.3,5,1,mixed,4096,oMLX 0.8.5 with its kernels,2026-12-12,64_glm53_flash_omlx_085,1659698636e6
 "GLM-5.3 Flash, 4-bit",TensorFold/GLM-5.3-Flash-MLX-4bit-MTP,,2034.4,2033.4,2044.3,5,1,mixed,4096,TensorFold 1.4.2,2026-12-10,59_tensorfold_142_refresh,3758e0412a99
@@ -141,15 +144,15 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Inkling 2 Mini, Bare Speed",Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed,,4565.1,4512.4,4597.2,5,1,mixed,4096,MTPLX 2.13.3,2026-11-24,39_inkling2_mini_mtplx_2133,c879c4240423
 "Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,2946.7,2634.4,3498.2,10,1,code,1024,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,db1ba3d496e1
 "Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,2866.4,2575.7,3386.9,10,1,code,1024,MTPLX 2.13.1,2026-11-22,21_inkling2_mini_mtplx_213,0f6c20468d28
-"Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,4710.3,4481.9,4840.8,5,1,code,4096,MTPLX 2.13.3,2026-11-25,40_code_column,661a9c7f093c
-"Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,yes,4675.6,4183.9,4871.5,10,1,code,4096,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,db1ba3d496e1
+"Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,yes,4710.3,4481.9,4840.8,5,1,code,4096,MTPLX 2.13.3,2026-11-25,40_code_column,661a9c7f093c
+"Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,4675.6,4183.9,4871.5,10,1,code,4096,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,db1ba3d496e1
 "Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,4629.8,4196.4,4804.5,10,1,code,4096,MTPLX 2.13.1,2026-11-22,21_inkling2_mini_mtplx_213,0f6c20468d28
 "Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,4603.5,4393.7,4795.8,5,1,mixed,4096,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,db1ba3d496e1
 "Inkling 2 Mini, Optimized Speed",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed,,4587.0,4543.6,4800.1,5,1,mixed,4096,MTPLX 2.13.1,2026-11-22,21_inkling2_mini_mtplx_213,0f6c20468d28
 "Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,2729.1,2029.7,3456.8,10,1,code,1024,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,7ea5b8ae2d9e
 "Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,2581.7,2038.6,3351.2,10,1,code,1024,MTPLX 2.13.1,2026-11-22,21_inkling2_mini_mtplx_213,a28a0a8eae9d
-"Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,4676.9,4224.2,4886.7,5,1,code,4096,MTPLX 2.13.3,2026-11-25,40_code_column,c03f2fecccd4
-"Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,yes,4675.6,4231.6,4885.3,10,1,code,4096,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,7ea5b8ae2d9e
+"Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,yes,4676.9,4224.2,4886.7,5,1,code,4096,MTPLX 2.13.3,2026-11-25,40_code_column,c03f2fecccd4
+"Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,4675.6,4231.6,4885.3,10,1,code,4096,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,7ea5b8ae2d9e
 "Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,4567.4,4214.8,4842.7,10,1,code,4096,MTPLX 2.13.1,2026-11-22,21_inkling2_mini_mtplx_213,a28a0a8eae9d
 "Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,4591.0,4543.3,5085.4,5,1,mixed,4096,MTPLX 2.13.2,2026-11-23,29_inkling2_mini_mtplx_2132,7ea5b8ae2d9e
 "Inkling 2 Mini, Optimized Quality",Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality,,4590.4,4125.4,4715.6,5,1,mixed,4096,MTPLX 2.13.1,2026-11-22,21_inkling2_mini_mtplx_213,a28a0a8eae9d
@@ -159,7 +162,7 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,,2157.3,1775.0,3203.2,50,4,code,1024,Strata 0.2.20,2026-11-23,28_qwen38_flash_next_strata_0220,651e54639f7c 88b41d226df3 8b55935c332e dc88686985f3
 "Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,,1364.1,1287.5,1437.7,10,1,code,1024,llama.cpp b12359,2026-11-23,24_qwen38_flash_next_strata_0219,37c6f64892e9
 "Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,yes,2884.2,2410.1,3200.9,50,4,code,4096,Strata 0.2.20,2026-11-23,28_qwen38_flash_next_strata_0220,651e54639f7c 88b41d226df3 8b55935c332e dc88686985f3
-"Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,,1403.2,1383.0,1434.3,10,1,code,4096,llama.cpp b12359,2026-11-23,24_qwen38_flash_next_strata_0219,37c6f64892e9
+"Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,yes,1403.2,1383.0,1434.3,10,1,code,4096,llama.cpp b12359,2026-11-23,24_qwen38_flash_next_strata_0219,37c6f64892e9
 "Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,,2867.0,2655.3,3124.6,10,2,mixed,4096,Strata 0.2.20,2026-11-23,28_qwen38_flash_next_strata_0220,651e54639f7c 8b55935c332e
 "Qwen3.8 Flash Next, IQ3_S",ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF,,1369.6,1352.3,1388.0,5,1,mixed,4096,llama.cpp b12359,2026-11-23,24_qwen38_flash_next_strata_0219,37c6f64892e9
 "Inkling 2 Mini, SQ-20",strata-engine/Inkling-2-Mini-Strata,,2994.9,2930.9,3259.3,30,2,code,1024,Strata 0.2.20,2026-11-23,30_inkling2_mini_strata_0220,43be61155ecd acb7355827b4
@@ -173,8 +176,8 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Inkling 2 Mini, maker's release",thinkingmachines/Inkling-2-Mini,,2116.4,2098.6,2123.1,5,1,mixed,4096,Ollama 0.40.17,2026-11-23,31_inkling2_mini_ollama_04017,b5f573f87f3c
 "Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,,2701.1,2565.7,3399.3,10,1,code,1024,TensorFold 1.3.5,2026-11-26,43_tensorfold_135_tfq3,e76b38f9a661
 "Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,,1897.0,1030.9,2791.7,10,1,code,1024,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,4856f1a2d317
-"Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,yes,3809.7,3688.1,3868.1,15,1,code,4096,TensorFold 1.3.5,2026-11-26,43_tensorfold_135_tfq3,e76b38f9a661
-"Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,,3488.1,2550.3,3931.8,15,1,code,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,4856f1a2d317
+"Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,,3809.7,3688.1,3868.1,15,1,code,4096,TensorFold 1.3.5,2026-11-26,43_tensorfold_135_tfq3,e76b38f9a661
+"Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,yes,3488.1,2550.3,3931.8,15,1,code,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,4856f1a2d317
 "Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,,3772.5,3752.1,3840.7,5,1,mixed,4096,TensorFold 1.3.5,2026-11-26,43_tensorfold_135_tfq3,e76b38f9a661
 "Qwen3.8 Flash Next, TFQ3",TensorFold/Qwen3.8-Flash-Next-TFQ3,,3429.7,3400.6,3799.9,5,1,mixed,4096,TensorFold 1.4.1,2026-12-09,57_tensorfold_141_refresh,4856f1a2d317
 "Hy4, oQ4h",Jundot/Hy4-oQ4h-mtp,,399.5,354.3,530.0,10,2,code,1024,oMLX 0.8.4 with its kernels,2026-11-30,50_hy4_omlx_084,30eefa4e2a53 bb4874202131
