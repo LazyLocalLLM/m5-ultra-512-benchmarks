@@ -66,12 +66,12 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3233.3,3005.9,3336.4,30,2,code,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3159.0,3127.6,3308.9,5,1,mixed,4096,oMLX 0.8.4 with its kernels,2026-11-28,45_qwen38_flash_next_omlx_084,ff8a68057a08
 "Qwen3.8 Flash Next, full",Qwen/Qwen3.8-Flash-Next,,3033.0,2985.2,3190.5,10,2,mixed,4096,oMLX 0.8.3 with its kernels,2026-11-23,26_omlx_083_refresh,780bb9bba309 e741a35f57d5
-"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1256.7,690.9,2066.8,55,5,code,1024,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,526b05fc2a44 7ece67645192 800dd0f8839c b1703d1d52b6 c15a39cf630a
-"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1385.7,847.2,1403.8,5,1,mixed,1024,oMLX 0.8.0 with its kernels,2026-11-20,03_dsv41_omlx_080,800dd0f8839c
-"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1019.7,924.0,1360.4,5,1,prose,1024,oMLX 0.8.0 with its kernels,2026-11-20,03_dsv41_omlx_080,800dd0f8839c
-"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,2822.7,2069.5,3253.4,55,5,code,4096,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,526b05fc2a44 7ece67645192 800dd0f8839c b1703d1d52b6 c15a39cf630a
-"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,2907.2,2396.0,3057.4,15,3,mixed,4096,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,800dd0f8839c c15a39cf630a cfff183a181f
-"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,yes,3758.0,3529.9,3887.6,10,1,code,32768,oMLX 0.8.0 with its kernels,2026-11-20,03_dsv41_omlx_080,800dd0f8839c
+"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1263.5,921.0,2066.8,40,3,code,1024,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,526b05fc2a44 b1703d1d52b6 c15a39cf630a
+"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,1117.3,986.7,2169.1,10,1,code,1024,oMLX 0.8.5 with its kernels,2026-12-13,69_dsv41_oq4e_omlx_085,9890b8a3a521
+"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,yes,2968.5,2534.8,3376.6,15,1,code,4096,oMLX 0.8.5 with its kernels,2026-12-13,69_dsv41_oq4e_omlx_085,9890b8a3a521
+"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,2894.9,2462.8,3253.4,40,3,code,4096,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,526b05fc2a44 b1703d1d52b6 c15a39cf630a
+"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,2738.1,2716.4,2866.3,5,1,mixed,4096,oMLX 0.8.5 with its kernels,2026-12-13,69_dsv41_oq4e_omlx_085,9890b8a3a521
+"DeepSeek V4.1 Flash 1017, oQ4e-mtp",mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp,,2734.4,2614.9,2986.9,5,1,mixed,4096,oMLX 0.8.0 with its kernels,2026-11-20,05_dsv41_omlx_080_max_push,c15a39cf630a
 "DeepSeek V4.1 Flash 1017, maker's files",deepseek-ai/DeepSeek-V4.1-Flash-1017,,746.1,716.9,898.0,10,1,code,1024,TensorFold 1.4.2,2026-12-12,62_dsv41_tensorfold_142,8c19d2dc7672
 "DeepSeek V4.1 Flash 1017, maker's files",deepseek-ai/DeepSeek-V4.1-Flash-1017,,725.9,667.7,856.2,30,2,code,1024,TensorFold 1.3.0,2026-11-20,06_dsv41_tensorfold_130_max_push,778e5c808b88 dd80ad7aa9fa
 "DeepSeek V4.1 Flash 1017, maker's files",deepseek-ai/DeepSeek-V4.1-Flash-1017,,684.9,618.3,897.0,20,1,code,1024,TensorFold 1.3.4,2026-11-23,27_tensorfold_134_refresh,33d0baeed473

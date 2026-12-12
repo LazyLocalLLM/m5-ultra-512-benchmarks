@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026 05:32 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026, 06:20 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 34 models, 634 setups and 67 findings.
-- **Newest finding.** Finding 68, 12 and 13 Dec 2026. [On full Hy4 oQ4h, oMLX 0.8.5 with drafts on wrote one token a reply. 0.8.4 wrote 18.0 tok/s](findings/68_hy4_oq4h_omlx_085).
+- **Coverage.** 34 models, 640 setups and 68 findings.
+- **Newest finding.** Finding 69, 13 Dec 2026. [oMLX 0.8.5 writes 1.05 to 1.09 times as fast as 0.8.0 on DeepSeek V4.1 Flash oQ4e, and its first token comes later](findings/69_dsv41_oq4e_omlx_085).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -97,7 +97,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | TensorFold 1.4.2 | original weights | **108.6** | **73.4** | **92.8** | **1,541.0**, 64K code prompt | **475.3**, weights on disk | 512 GB | answer | max fans | [62](findings/62_dsv41_tensorfold_142) |
 | [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | mlx-serve 26.11.4 | none. Its card calls it a bit-exact repack of the original | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | not measured yet |  | answer | stock fans | [46](findings/46_mlxserve_26114) |
-| [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | oMLX 0.8.0 with its kernels | none | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | not measured yet |  | answer | stock fans | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
+| [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | oMLX 0.8.0 with its kernels for max, oMLX 0.8.5 with its kernels for median | none | **86.2** | **62.3** | **69.2** | **2,968.5**, 4K code prompt, on oMLX 0.8.5 with its kernels | **405.6** | 512 GB | answer | stock fans for max, max fans for median, max fans for code | [5](findings/05_dsv41_omlx_080_max_push), [69](findings/69_dsv41_oq4e_omlx_085) |
 
 #### Hy4-flash
 
@@ -907,21 +907,27 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>DeepSeek V4.1 Flash 1017, oQ4e-mtp</b>, 11 setups</summary>
+<summary><b>DeepSeek V4.1 Flash 1017, oQ4e-mtp</b>, 17 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
 | max | oMLX 0.8.0 with its kernels, MTP drafts on, fixed depth 5, stock fans | greedy, temperature 0 | 4K code | 2,048 | 86.2 | 73.8 to 86.8 | 5 | 2026-11-20 | `c15a39cf630a` | [5](findings/05_dsv41_omlx_080_max_push) |
 | max | oMLX 0.8.0 with its kernels, MTP drafts on, fixed depth 5, stock fans | greedy, temperature 0 | 1K code | 2,048 | 84.4 | 78.2 to 85.5 | 5 | 2026-11-20 | `c15a39cf630a` | [5](findings/05_dsv41_omlx_080_max_push) |
-| max | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans | greedy, temperature 0 | 1K code | 2,048 | 77.2 | 72.5 to 78.7 | 5 | 2026-11-20 | `7ece67645192` | [5](findings/05_dsv41_omlx_080_max_push) |
-| max | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans | greedy, temperature 0 | 1K code | 512 | 71.2 | 65.7 to 73.1 | 5 | 2026-11-20 | `800dd0f8839c` | [3](findings/03_dsv41_omlx_080) |
-| max | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans | greedy, temperature 0 | 1K code | 128 | 58.2 | 52.4 to 60.1 | 5 | 2026-11-20 | `800dd0f8839c` | [3](findings/03_dsv41_omlx_080) |
+| max | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 84.0 | 80.0 to 86.1 | 5 | 2026-12-13 | `9890b8a3a521` | [69](findings/69_dsv41_oq4e_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 82.6 | 78.8 to 89.3 | 5 | 2026-12-13 | `9890b8a3a521` | [69](findings/69_dsv41_oq4e_omlx_085) |
+| max | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 79.1 | 70.3 to 81.3 | 5 | 2026-12-13 | `9890b8a3a521` | [69](findings/69_dsv41_oq4e_omlx_085) |
+| max | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 77.2 | 72.5 to 78.7 | 5 | 2026-11-20 | `7ece67645192` | [5](findings/05_dsv41_omlx_080_max_push) |
+| max | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 512 | 75.6 | 70.4 to 82.3 | 5 | 2026-12-13 | `9890b8a3a521` | [69](findings/69_dsv41_oq4e_omlx_085) |
+| max | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 71.2 | 65.7 to 73.1 | 5 | 2026-11-20 | `800dd0f8839c` | [3](findings/03_dsv41_omlx_080) |
+| max | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans, older release | greedy, temperature 0 | 1K code | 128 | 58.2 | 52.4 to 60.1 | 5 | 2026-11-20 | `800dd0f8839c` | [3](findings/03_dsv41_omlx_080) |
 | counting toy | oMLX 0.8.0 with its kernels, MTP drafts on, fixed depth 5, stock fans | greedy, temperature 0 | 4K code | 512 | 114.0 | 113.7 to 114.3 | 5 | 2026-11-20 | `b1703d1d52b6` | [5](findings/05_dsv41_omlx_080_max_push) |
 | counting toy | oMLX 0.8.0 with its kernels, MTP drafts on, fixed depth 5, stock fans | greedy, temperature 0 | 1K code | 512 | 113.0 | 111.9 to 114.0 | 5 | 2026-11-20 | `b1703d1d52b6` | [5](findings/05_dsv41_omlx_080_max_push) |
 | counting toy | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans | greedy, temperature 0 | 4K code | 512 | 90.6 | 90.4 to 90.8 | 5 | 2026-11-20 | `526b05fc2a44` | [5](findings/05_dsv41_omlx_080_max_push) |
-| median | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, second start, stock fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 57.9 | 53.3 to 59.8 | 5 | 2026-11-20 | `cfff183a181f` | [5](findings/05_dsv41_omlx_080_max_push) |
-| median | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 56.5 | 55.1 to 58.5 | 5 | 2026-11-20 | `800dd0f8839c` | [3](findings/03_dsv41_omlx_080) |
+| median | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, thinking off, same-day start b, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 62.3 | 59.3 to 64.2 | 5 | 2026-12-13 | `9890b8a3a521` | [69](findings/69_dsv41_oq4e_omlx_085) |
+| median | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, second start, stock fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 57.9 | 53.3 to 59.8 | 5 | 2026-11-20 | `cfff183a181f` | [5](findings/05_dsv41_omlx_080_max_push) |
+| median | oMLX 0.8.0 with its kernels, MTP drafts on, default depth, stock fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 56.5 | 55.1 to 58.5 | 5 | 2026-11-20 | `800dd0f8839c` | [3](findings/03_dsv41_omlx_080) |
 | median | oMLX 0.8.0 with its kernels, MTP drafts on, fixed depth 5, stock fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 50.5 | 48.1 to 57.3 | 5 | 2026-11-20 | `c15a39cf630a` | [5](findings/05_dsv41_omlx_080_max_push) |
+| code, own sampler | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, thinking off, same-day start b, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 69.2 | 13.9 to 75.0 | 5 | 2026-12-13 | `9890b8a3a521` | [69](findings/69_dsv41_oq4e_omlx_085) |
 
 </details>
 
@@ -1132,6 +1138,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 69. [oMLX 0.8.5 writes 1.05 to 1.09 times as fast as 0.8.0 on DeepSeek V4.1 Flash oQ4e, and its first token comes later](findings/69_dsv41_oq4e_omlx_085)
+
+Runs of 13 Dec 2026. oMLX 0.8.5 with its kernels on DeepSeek V4.1 Flash 1017 oQ4e-mtp, beside 0.8.0 on the same morning. It wrote 59.9 tok/s on mixed text and 74.4 to 83.7 on greedy code, faster in 105 of 120 pairs, middle pair ratios 1.05 to 1.09 over six tests. Its first token came later, 0.82 s against 0.66 s at a cold 1K prompt and 0.03 to 0.08 s later at 4K. The text changed between releases. Each release repeats its own answers, and the two agree on 1 of 50 fixed short prompts. Every reply was answer text. Peak memory 403.4 to 405.6 GiB. Max fans, one user, 13 Dec 2026.
 
 ### 68. [On full Hy4 oQ4h, oMLX 0.8.5 with drafts on wrote one token a reply. 0.8.4 wrote 18.0 tok/s](findings/68_hy4_oq4h_omlx_085)
 
