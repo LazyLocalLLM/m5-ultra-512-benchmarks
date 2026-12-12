@@ -8,28 +8,30 @@ ELI5: Amazon Ergo is a 1.1 trillion parameter model. Its own files are too big f
 
 ![Bars of writing speed in tokens per second for Amazon Ergo 1.1T, FITQ 3.31 bpw, on one Mac Studio M5 Ultra 512 GB, thinking off, the middle of 10 runs a bar. Mixed text 31.1. New code with the model's own sampler 44.3. Greedy code at a 1K prompt 43.9 and at 4K 45.2. Greedy code with replies up to 2,048 tokens, 45.4 at 1K and 51.8 at 4K.](chart_write.png)
 
-## The speeds
+## Decode and prefill
 
-ELI5: Six tests, each run five times on each of two fresh server starts with thinking off. The figure is the middle of the ten.
+ELI5: Every timed request gives two speeds. Prefill is how fast the engine read the prompt. Decode is how fast it wrote the reply. Six tests, each run five times on each of two fresh server starts with thinking off. Each figure is the middle of the ten.
 
-| Test | Start a | Start b | Both, middle of 10 | Range of 10 |
-|---|---|---|---|---|
-| Own sampler, mixed text, 4K prompt, 512-token replies | 33.9 | 30.9 | 31.1 | 29.0 to 37.0 |
-| Own sampler, new code, 4K prompt, 512-token replies | 41.8 | 45.6 | 44.3 | 34.5 to 145.0 |
-| Greedy code, 1K prompt, 512-token replies | 42.0 | 45.8 | 43.9 | 36.2 to 56.0 |
-| Greedy code, 4K prompt, 512-token replies | 39.4 | 47.0 | 45.2 | 36.5 to 51.2 |
-| Greedy code, 1K prompt, replies up to 2,048 tokens | 49.8 | 38.0 | 45.4 | 37.4 to 54.3 |
-| Greedy code, 4K prompt, replies up to 2,048 tokens | 51.2 | 52.3 | 51.8 | 36.5 to 54.4 |
+| Test | Decode, start a | Decode, start b | Decode, middle of 10 | Decode, range of 10 | Prefill, middle of 10 | First token |
+|---|---|---|---|---|---|---|
+| Own sampler, mixed text, 4K prompt, 512-token replies | 33.9 | 30.9 | 31.1 | 29.0 to 37.0 | 1,216.0 | 3.9 s |
+| Own sampler, new code, 4K prompt, 512-token replies | 41.8 | 45.6 | 44.3 | 34.5 to 145.0 | 1,224.4 | 3.9 s |
+| Greedy code, 1K prompt, 512-token replies | 42.0 | 45.8 | 43.9 | 36.2 to 56.0 | 956.6 | 1.1 s |
+| Greedy code, 4K prompt, 512-token replies | 39.4 | 47.0 | 45.2 | 36.5 to 51.2 | 1,227.7 | 3.9 s |
+| Greedy code, 1K prompt, replies up to 2,048 tokens | 49.8 | 38.0 | 45.4 | 37.4 to 54.3 | 955.8 | 1.1 s |
+| Greedy code, 4K prompt, replies up to 2,048 tokens | 51.2 | 52.3 | 51.8 | 36.5 to 54.4 | 1,221.6 | 3.8 s |
 
-- Figures are tok/s, writing speed by my client's clock.
+- Figures are tok/s. Both speeds come from the same ten requests of each test.
+- **Decode** is tokens written less one, over the time from the first streamed piece to the last, by my client's clock.
+- **Prefill** is the prompt's tokens over the time to the first token. It depends on the prompt, not on the reply, so the two 4K code tests agree and so do the two 1K ones.
 - **Thinking on,** one start. 35.6 tok/s on mixed text and 31.8 on new code with the model's own sampler. Every one of those 512-token replies was reasoning text.
 - **One row read 145.0 tok/s by my clock** and 43.7 by the engine's own count. The reply reached my client in a burst. It does not move the middle value.
 - **Two starts differ.** Start b's 1K test with long replies reads 38.0 because two of its five replies were 56 and 94 tokens long. Short replies time poorly, so read that cell with the lengths below.
-- **Prefill, the speed of reading the prompt,** has its own section next.
+- **More on prefill,** by start and with what the engine reused between requests, is in the next section.
 
-## Reading the prompt, prefill
+## More on prefill
 
-ELI5: Before it writes, an engine reads the prompt. Prefill is how fast it does that. I work it out from the time to the first token.
+ELI5: The table above has prefill for each test. This section breaks it down by start, and says how cold each read was.
 
 | Prompt | Start a | Start b | Start c, thinking on | First token |
 |---|---|---|---|---|
