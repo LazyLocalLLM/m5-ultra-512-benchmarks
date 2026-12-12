@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 12 Dec 2026 08:50 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 12 Dec 2026 12:36 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 33 models, 571 setups and 59 findings.
-- **Newest finding.** Finding 60, 12 Dec 2026. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b).
+- **Coverage.** 33 models, 576 setups and 60 findings.
+- **Newest finding.** Finding 62, 12 Dec 2026. [TensorFold 1.4.2 writes level with 1.3.4 on DeepSeek V4.1 Flash, the maker's own files](findings/62_dsv41_tensorfold_142).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -91,7 +91,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 | Weights | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Engine | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | original weights | **105.7** | **69.9** | **90.9** | **1,514.3**, 64K code prompt | **475.3**, weights on disk | 512 GB | answer | stock fans | TensorFold 1.3.4 | [27](findings/27_tensorfold_134_refresh), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | original weights | **108.6** | **73.4** | **88.3** | **1,169.9**, 4K code prompt | **475.3**, weights on disk | 512 GB | answer | max fans | TensorFold 1.4.2 | [62](findings/62_dsv41_tensorfold_142) |
 | [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | none. Its card calls it a bit-exact repack of the original | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | not measured yet |  | answer | stock fans | mlx-serve 26.11.4 | [46](findings/46_mlxserve_26114) |
 | [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | none | **86.2** | **57.9** |  | **3,758.0**, 32K code prompt | not measured yet |  | answer | stock fans | oMLX 0.8.0 with its kernels | [5](findings/05_dsv41_omlx_080_max_push), [3](findings/03_dsv41_omlx_080) |
 
@@ -816,16 +816,19 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>DeepSeek V4.1 Flash 1017, maker's files</b>, 20 setups</summary>
+<summary><b>DeepSeek V4.1 Flash 1017, maker's files</b>, 25 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
+| max | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, same-day start b, max fans | greedy, temperature 0 | 4K code | 2,048 | 108.6 | 95.1 to 113.7 | 5 | 2026-12-12 | `8c19d2dc7672` | [62](findings/62_dsv41_tensorfold_142) |
 | max | TensorFold 1.3.3, drafts at defaults (DSpark and copies), second start, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 108.0 | 93.6 to 110.4 | 5 | 2026-11-22 | `d690d6b1059b` | [18](findings/18_dsv41_tensorfold_133) |
-| max | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans | greedy, temperature 0 | 4K code | 2,048 | 105.7 | 93.7 to 108.4 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
+| max | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 105.7 | 93.7 to 108.4 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
+| max | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 2,048 | 103.7 | 101.0 to 106.9 | 5 | 2026-12-12 | `8c19d2dc7672` | [62](findings/62_dsv41_tensorfold_142) |
+| max | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, same-day start b, max fans | greedy, temperature 0 | 1K code | 512 | 101.9 | 97.2 to 108.4 | 5 | 2026-12-12 | `8c19d2dc7672` | [62](findings/62_dsv41_tensorfold_142) |
 | max | TensorFold 1.3.3, drafts at defaults (DSpark and copies), second start, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 101.0 | 81.9 to 102.9 | 5 | 2026-11-22 | `d690d6b1059b` | [18](findings/18_dsv41_tensorfold_133) |
 | max | TensorFold 1.3.3, drafts at defaults (DSpark and copies), second start, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 100.4 | 99.5 to 101.3 | 5 | 2026-11-22 | `d690d6b1059b` | [18](findings/18_dsv41_tensorfold_133) |
-| max | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans | greedy, temperature 0 | 1K code | 2,048 | 100.2 | 95.0 to 105.4 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
-| max | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans | greedy, temperature 0 | 1K code | 512 | 99.6 | 86.1 to 114.5 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
+| max | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 100.2 | 95.0 to 105.4 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
+| max | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans, older release | greedy, temperature 0 | 1K code | 512 | 99.6 | 86.1 to 114.5 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
 | max | TensorFold 1.3.0, drafts at defaults (DSpark and copies), stock fans, older release | greedy, temperature 0 | 4K code | 2,048 | 75.2 | 67.7 to 79.4 | 5 | 2026-11-22 | `5b618f8c8234` | [18](findings/18_dsv41_tensorfold_133) |
 | max | TensorFold 1.3.0, drafts at defaults (DSpark and copies), stock fans, older release | greedy, temperature 0 | 1K code | 2,048 | 74.4 | 67.6 to 82.5 | 5 | 2026-11-22 | `5b618f8c8234` | [18](findings/18_dsv41_tensorfold_133) |
 | max | TensorFold 1.3.0, drafts at defaults (DSpark and copies), stock fans, older release | greedy, temperature 0 | 1K code | 512 | 71.0 | 59.2 to 78.5 | 5 | 2026-11-22 | `5b618f8c8234` | [18](findings/18_dsv41_tensorfold_133) |
@@ -837,9 +840,11 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | counting toy | TensorFold 1.3.0, drafts at defaults (DSpark and copies), stock fans, older release | greedy, temperature 0 | 1K code | 512 | 110.0 | 100.2 to 110.7 | 5 | 2026-11-22 | `5b618f8c8234` | [18](findings/18_dsv41_tensorfold_133) |
 | counting toy | TensorFold 1.3.0, drafts at defaults (DSpark and copies), stock fans, older release | greedy, temperature 0 | 4K code | 512 | 109.5 | 100.4 to 112.3 | 5 | 2026-11-22 | `5b618f8c8234` | [18](findings/18_dsv41_tensorfold_133) |
 | median | TensorFold 1.3.3, drafts at defaults (DSpark and copies), second start, stock fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 74.5 | 71.2 to 75.6 | 5 | 2026-11-22 | `d690d6b1059b` | [18](findings/18_dsv41_tensorfold_133) |
-| median | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 69.9 | 68.6 to 76.2 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
+| median | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, same-day start b, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 73.4 | 70.8 to 76.2 | 5 | 2026-12-12 | `8c19d2dc7672` | [62](findings/62_dsv41_tensorfold_142) |
+| median | TensorFold 1.3.4, drafts at defaults (DSpark and copies), second start, stock fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 69.9 | 68.6 to 76.2 | 5 | 2026-11-23 | `33d0baeed473` | [27](findings/27_tensorfold_134_refresh) |
 | median | TensorFold 1.3.0, drafts at defaults (DSpark and copies), stock fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 45.7 | 44.1 to 47.2 | 5 | 2026-11-22 | `5b618f8c8234` | [18](findings/18_dsv41_tensorfold_133) |
-| code, own sampler | TensorFold 1.3.4, drafts at defaults (DSpark and copies), thinking off, stock fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 90.9 | 86.6 to 105.8 | 5 | 2026-11-25 | `35a1123068ce` | [40](findings/40_code_column) |
+| code, own sampler | TensorFold 1.3.4, drafts at defaults (DSpark and copies), thinking off, stock fans, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 90.9 | 86.6 to 105.8 | 5 | 2026-11-25 | `35a1123068ce` | [40](findings/40_code_column) |
+| code, own sampler | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, same-day start b, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 88.3 | 78.4 to 102.8 | 5 | 2026-12-12 | `8c19d2dc7672` | [62](findings/62_dsv41_tensorfold_142) |
 
 </details>
 
@@ -1055,6 +1060,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 62. [TensorFold 1.4.2 writes level with 1.3.4 on DeepSeek V4.1 Flash, the maker's own files](findings/62_dsv41_tensorfold_142)
+
+Runs of 12 Dec 2026. TensorFold 1.4.2 against 1.3.4 on DeepSeek V4.1 Flash 1017, the maker's own files, run new, old, old, new at max fans. 1.4.2 wrote 108.6 tok/s on greedy code and 73.4 on mixed text with its own sampler. Middle pair ratios run 1.00 to 1.05 over six tests and 120 pairs, which I read as level. Reading a 4K prompt is level at about 1,170 tok/s. 250 of 250 short greedy answers match. The summary line moves from 1.3.4 on stock fans to 1.4.2 on max fans.
 
 ### 60. [Full GLM-5.3 4-bit on my own engine, 39.0 tok/s on mixed text and up to 51.9 on code](findings/60_glm53_own_engine_optv8b)
 
