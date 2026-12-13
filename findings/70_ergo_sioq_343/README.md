@@ -155,6 +155,22 @@ ELI5: Later on 13 Dec I ran the FITQ pack through the same three prompt sizes, 5
 - **FITQ ran hotter.** Its starts throttled at maximum fans and SiOQ's did not, so FITQ's long rows may be a little low.
 - **The SiOQ branch is unreleased work.** Its card calls the pack v0.9. A later commit may change these rows, and I will rerun it when one lands.
 
+## Where the time goes at a long prompt
+
+ELI5: Both engines write in rounds. In each round the small DSpark model guesses a few tokens and the big model checks them. So speed is tokens a round over time a round. I worked both out from the timing of the streamed pieces, to see which one moves as the prompt grows.
+
+| Greedy code, 13 Dec 2026 | Tokens a round, SiOQ | Time a round, SiOQ | Tokens a round, FITQ | Time a round, FITQ |
+|---|---|---|---|---|
+| 4K prompt | 5.9 | 131.7 ms | 4.9 | 103.2 ms |
+| 32K prompt | 5.6 | 204.7 ms | 3.9 | 86.0 ms |
+| 128K prompt | 6.1 | 353.9 ms | 4.1 | 111.1 ms |
+
+- **The drafter is on and working on SiOQ.** The server's start line reads `draft=ergo_dspark`, and SiOQ lands more tokens a round than FITQ at every size.
+- **What grows is the time a round.** On SiOQ it goes from 131.7 ms at 4K to 353.9 ms at 128K, 2.7 times. On FITQ it stays near 100 ms.
+- **Mixed text shows the same.** SiOQ's rounds take 88.0, 138.3 and 204.6 ms at the three sizes, at 2.0 to 2.3 tokens a round. FITQ's take 74.8, 76.8 and 85.5 ms.
+- **So the fall at long prompts is the cost of each checking step rising with the prompt held in memory,** not the drafter. I did not look for the reason in the code. The FITQ fork's README describes a quantized cache built around Ergo's mix of local and global attention layers, which may be part of the difference.
+- **How I counted.** A round is a burst of streamed pieces with gaps under 2 ms inside it. The figures are the middle over each cell's replies. Tokens a round over time a round gives 44.9, 27.5 and 17.2 tok/s for SiOQ, close to the measured 49.1, 30.0 and 18.1, so the count is a fair estimate and not exact.
+
 ## The setup
 
 - **Engine.** The `sioq` branch of [gilby/TensorFold](https://github.com/gilby/TensorFold), a fork of [TensorFold](https://github.com/ashhart/TensorFold), at commit `9970dbf9`, no release. Its standalone engine `mlx_tf`, built here from `engines/mlx_tf` with Zig 0.17.0, `zig build --release=fast`. It prints `TensorFold mlx_tf 0.4.0`.
