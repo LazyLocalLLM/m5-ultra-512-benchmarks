@@ -29,6 +29,28 @@ Replies of up to 2,048 tokens.
 - Each figure is the middle of every timed run of that setup at that prompt size, all its starts pooled. `n` is the number of runs.
 - Greedy is temperature 0. Non-greedy is the model's own sampler. "not run" means that test was not run at that prompt size.
 
+## 4K, 32K and 128K prompts, added 13 Dec 2026
+
+ELI5: The rows above stop at a 4K prompt. A day later I ran the same three tests at 4K, 32K and 128K, with 5 timed runs a cell from one start, to see whether the speed holds when the prompt is long.
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | FITQ 3.31 bpw (greedy, code) | FITQ 3.31 bpw (non-greedy, code) | FITQ 3.31 bpw (non-greedy, mixed text) |
+|---|---|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 1,234.5 tok/s<br>Decode: 47.7 tok/s | Prefill: 1,232.7 tok/s<br>Decode: 44.4 tok/s | Prefill: 1,219.6 tok/s<br>Decode: 32.3 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 1,228.2 tok/s<br>Decode: 40.1 tok/s | Prefill: 1,210.2 tok/s<br>Decode: 40.4 tok/s | Prefill: 1,204.0 tok/s<br>Decode: 29.1 tok/s |
+| **128K** (`131,072`) `n = 5` | Prefill: 862.6 tok/s<br>Decode: 35.9 tok/s | Prefill: 868.2 tok/s<br>Decode: 37.1 tok/s | Prefill: 875.6 tok/s<br>Decode: 27.6 tok/s |
+
+- Each figure is the middle of 5 timed runs from one start, on 13 Dec 2026. Greedy is temperature 0. Non-greedy is the pack's own sampler. No cell is bold, because there is one setup.
+- **The 4K and 32K rows use the README's Recommended Daily Driver,** context 131,072, as the rows above do. **The 128K row uses the README's Extended 256K Context line,** `--max-context 262144`, because this engine's tokenizer counts 140,446 to 158,809 tokens in my 128K prompts.
+- **Decode holds most of its speed.** Greedy code wrote 47.7 tok/s at 4K, 40.1 at 32K and 35.9 at 128K, which is 0.75 times the 4K figure. Mixed text wrote 32.3, 29.1 and 27.6.
+- **The 4K row agrees with the day before.** 47.7, 44.4 and 32.3 here against 45.2, 44.3 and 31.1 above.
+- **Prefill holds at about 1,200 to 1,235 tok/s to 32K, and is about 860 to 876 at 128K.** The first token came at 3.8 s for a 4K prompt, about 30 s for 32K and 165 to 168 s for 128K.
+- **Five of 10 code replies at 32K ended early with a tool-call finish,** at 74 to 89 tokens and one at 486. That is the same early stop as on 12 Dec, more often. Every reply at 4K and at 128K ran to its 512-token limit.
+- **Memory.** Peak less the use before the start was 448.3 GiB on the first start and 456.0 GiB on the 128K start.
+- **The GPU throttled more than on 12 Dec.** 43.3% of the sensor readings on the first start and 78.5% on the 128K start, with the fans at maximum. I cannot tell how much that lowered the long rows. The 4K row was measured first and matches the day before.
+- **Every row is good.** 54 of 54 speed rows, which is 45 timed runs and 9 warm-ups. Nothing else of the bench ran beside it. Runs `e2f53f62419d` and `529cedff9692`, 16:23 to 17:38 SGT.
+
 ## Decode and prefill
 
 ELI5: Every timed request gives two speeds. Prefill is how fast the engine read the prompt. Decode is how fast it wrote the reply. Six tests, each run five times on each of two fresh server starts with thinking off. Each figure is the middle of the ten.
@@ -149,7 +171,7 @@ ELI5: The page already had one Ergo line, TensorFold's own TFQ Balanced pack, me
 
 ## Check it yourself
 
-- `rows.csv` holds every request of the 3 runs, warm-ups marked. `runs.csv` holds each run's engine, build and settings.
+- `rows.csv` holds every request of the 5 runs, warm-ups marked. `runs.csv` holds each run's engine, build and settings.
 - From the top of the repository, `python3 tools/summarize.py findings/61_ergo_fitq_331` prints the median and range of each run.
 
 ## What I did not verify
@@ -158,7 +180,7 @@ ELI5: The page already had one Ergo line, TensorFold's own TFQ Balanced pack, me
 - What the model wrote in the four replies that ended with a tool-call finish.
 - Why greedy replies differ between starts.
 - The author's own speed figures. They use the author's prompts, and I did not rerun those.
-- More than one user at a time, prompts over 4K, and the 256K context line.
+- More than one user at a time, and a second start at the 32K and 128K prompt sizes.
 - The TFQ Balanced pack on a current engine with a drafter, which would be the fair pair for the table above.
 
 ## Credit
