@@ -30,6 +30,7 @@ Replies of up to 2,048 tokens.
 | **4K** (`4,096`) `n = 5` | Prefill: 1,285.9 tok/s<br>Decode: 83.9 tok/s |
 
 - Each figure is the middle of 5 timed runs from one start. Greedy is temperature 0. No cell is bold, because there is one setup.
+- **Why greedy code wrote faster at 128K than at 32K.** More of the drafted words were accepted. Each pass of the model yielded 4.27 tokens at 128K against 3.53 at 32K, the middle of 5 replies. The pass itself was slower at 128K, 59.4 ms against 56.6 ms. Each size has its own five prompts and the ranges overlap, 61.5 to 81.6 tok/s against 57.2 to 78.0, so I do not read it as a gain from longer context.
 - **The recipe's sampler is not the maker's.** Kindling AI locks temperature 0.8, top-p 0.95, top-k 40 and min-p 0.05. The model's own file says temperature 1.0 and top-p 0.95.
 
 ## Quality beside speed
@@ -90,7 +91,6 @@ ELI5: I send 50 fixed short prompts at temperature 0, five times each. An engine
 
 - Whether the answers are right. I read none of the timed replies.
 - A second start, a run with nothing beside it, and drafts switched off.
-- Why 128K greedy code read a little faster than 32K. The ranges overlap, 61.5 to 81.6 against 57.2 to 78.0.
 - More than one user, which the recipe's 8 slots are built for.
 
 ## Credit

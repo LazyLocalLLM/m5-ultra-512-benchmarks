@@ -219,3 +219,10 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,yes,1351.7,1333.6,1355.4,5,1,mixed,32768,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
 "GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1190.1,1182.6,1203.0,10,1,code,131072,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
 "GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1185.5,1184.6,1191.9,5,1,mixed,131072,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1000.2,939.8,1474.8,10,2,code,1024,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,41622d5ba573 94fb81db29ba
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,yes,2085.5,1567.5,2113.0,30,2,code,4096,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,41622d5ba573 94fb81db29ba
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,2085.1,2016.0,2125.3,10,2,mixed,4096,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,41622d5ba573 94fb81db29ba
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,2005.4,1965.8,2031.6,10,1,code,32768,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1977.4,1967.0,2053.4,5,1,mixed,32768,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1793.4,1775.2,1807.1,10,1,code,131072,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba
+"GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1790.5,1779.3,1802.8,5,1,mixed,131072,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba

@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 14 Dec 2026 06:54 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 14 Dec 2026 07:15 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 36 models, 650 setups and 74 findings.
-- **Newest finding.** Finding 75, 14 Dec 2026. [GLM-5.3 Flash EXLR8 on Tessera, a closer copy of the model at 67.2 tok/s on greedy code](findings/75_tessera_glm53_flash_exlr8).
+- **Coverage.** 37 models, 660 setups and 75 findings.
+- **Newest finding.** Finding 76, 14 Dec 2026. [GLM-5.3 Flash at 8 bits on mlx-serve writes mixed text at 42 to 45 tok/s out to a 128K prompt](findings/76_glm53_flash_oq8_mlxserve_26124).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -91,6 +91,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | TensorFold 1.4.2 | [0.069](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4h-mtp) against the maker's FP8 release, measured by the pack's author. That is on FLORES+ text. The same card gives 0.25 on Aya and 0.068 on code. Against BF16, Ciru measured 0.050 and wren6991 measured 0.142, each on its own text | **88.1** | **66.8** | **70.4** | **1,975.0**, 4K code prompt | **184.2** | 256 GB | answer | max fans | [66](findings/66_glm53_flash_oq4e_tensorfold_142) |
 | [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | oMLX 0.7.3 with its kernels | none | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | [2](findings/02_ten_models_4k_to_1m) |
 | [EXLR8 bit429](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4) | Tessera 0.7.6 | [0.0439](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4) against BF16, 65,504 tokens | **83.9** | **53.4** | **70.4** | **1,351.7**, 32K mixed prompt | **179.8** | 256 GB | answer for max, mixed for median, answer for code | max fans | [75](findings/75_tessera_glm53_flash_exlr8) |
+| [oQ8](https://huggingface.co/mlx-community/GLM-5.3-Flash-oQ8-mtp) | mlx-serve 26.12.4 | none | **61.7** | **45.1** | **58.4** | **2,085.5**, 4K code prompt | **328.2** | 512 GB | answer for max, mixed for median, answer for code | max fans | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
 
 #### DeepSeek V4.1 Flash 1017
 
@@ -860,6 +861,24 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>GLM-5.3 Flash, oQ8</b>, 10 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 61.7 | 56.6 to 70.2 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| max | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 60.2 | 56.3 to 62.7 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| max | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 57.1 | 55.3 to 59.5 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| max | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | greedy, temperature 0 | 4K code | 512 | 56.9 | 47.0 to 64.2 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| max | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 55.7 | 52.0 to 67.9 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| max | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | greedy, temperature 0 | 4K code | 512 | 53.0 | 51.9 to 57.3 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| median | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 45.1 | 43.7 to 47.4 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| median | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 43.4 | 41.7 to 46.7 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| code, own sampler | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 58.4 | 41.6 to 66.0 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+| code, own sampler | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 54.2 | 51.0 to 59.1 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
+
+</details>
+
+<details>
 <summary><b>DeepSeek V4.1 Flash 1017, maker's files</b>, 26 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1166,6 +1185,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 76. [GLM-5.3 Flash at 8 bits on mlx-serve writes mixed text at 42 to 45 tok/s out to a 128K prompt](findings/76_glm53_flash_oq8_mlxserve_26124)
+
+Runs of 14 Dec 2026. GLM-5.3 Flash oQ8, 318.7 GiB, on mlx-serve 26.12.4 with its default MTP drafts. Mixed text with the own sampler wrote 45.1, 44.0 and 42.4 tok/s at 4K, 32K and 128K prompts, and greedy code 53.0, 48.6 and 48.2. Prefill about 1,790 to 2,100 tok/s. At temperature 0, 50 of 50 fixed prompts repeated five times out of five. Peak memory 345.3 GiB. No published KL for this pack. The middle of 5 runs from one start. Max fans, no throttling. 14 Dec 2026.
 
 ### 75. [GLM-5.3 Flash EXLR8 on Tessera, a closer copy of the model at 67.2 tok/s on greedy code](findings/75_tessera_glm53_flash_exlr8)
 

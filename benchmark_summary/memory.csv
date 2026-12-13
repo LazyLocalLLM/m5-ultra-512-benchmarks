@@ -27,3 +27,4 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "DeepSeek V4.1 Flash 1017, oQ4e-mtp",405.6,14.2,4096,131072,oMLX 0.8.5 with its kernels,2026-12-13,9890b8a3a521,69_dsv41_oq4e_omlx_085,measured
 "Ergo, SiOQ 3.43 bpw",446.2,12.4,4096,65536,"gilby mlx_tf sioq branch at 9970dbf9",2026-12-13,297bba1b492a,70_ergo_sioq_343,measured
 "GLM-5.3 Flash, EXLR8 bit429",179.8,19.0,4096,1048576,"Tessera 0.7.6",2026-12-14,706843deefc6,75_tessera_glm53_flash_exlr8,measured
+"GLM-5.3 Flash, oQ8",328.2,16.9,4096,196608,mlx-serve 26.12.4,2026-12-14,94fb81db29ba,76_glm53_flash_oq8_mlxserve_26124,measured
