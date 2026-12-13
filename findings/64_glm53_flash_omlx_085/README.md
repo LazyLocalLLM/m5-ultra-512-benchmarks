@@ -77,7 +77,7 @@ ELI5: Speed says nothing about whether the answers are still right. I show what 
 
 | What | Figure | Whose figure |
 |---|---|---|
-| KL divergence of the weights pack | none | [the pack's page](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP) gives no KL figure, read 12 Dec 2026 |
+| KL divergence of the weights pack | 0.119 against BF16, 65,504 tokens | Kindling AI's, not the pack author's. [Kindling AI's chart](https://github.com/kindlingai/recipes/tree/c69d3bbb1db0040ea77e6b41c025841d5baa9b1b/glm-5.3-flash/mac-studio/1x/exlr8-tessera), read 14 Dec 2026 |
 | Short greedy answers, 0.8.5 against 0.8.1 | 250 of 250 the same, text for text | mine, this job |
 
 - **The release did not change the text** on 250 fixed short prompts. Run `bb0c5fce860d` against `1374660daf20`.

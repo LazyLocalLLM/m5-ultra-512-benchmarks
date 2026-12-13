@@ -120,15 +120,16 @@ Reading the prompt, tok/s, the same requests.
 
 ## Quality
 
-ELI5: Speed says nothing about whether a compressed pack still answers like the original. Where a pack's author publishes a KL divergence, I show it beside the speed. Lower is closer to the original model.
+ELI5: Speed says nothing about whether a compressed pack still answers like the original. Where someone has published a KL divergence for a pack, I show it beside the speed. Lower is closer to the original model.
 
-| Build | Author's KL | Source |
+| Build | Published KL | Source |
 |---|---|---|
-| GLM-5.3 Flash 4-bit | none | [the pack's page](https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP), read 12 Dec 2026 |
-| Qwen3.8 27B 4-bit | none | [the pack's page](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit), read 12 Dec 2026 |
+| GLM-5.3 Flash 4-bit | 0.119 against BF16, 65,504 tokens | measured by Kindling AI, [Kindling AI's chart](https://github.com/kindlingai/recipes/tree/c69d3bbb1db0040ea77e6b41c025841d5baa9b1b/glm-5.3-flash/mac-studio/1x/exlr8-tessera), read 14 Dec 2026 |
+| Qwen3.8 27B 4-bit | 0.054 against BF16 | measured by [Nace](https://huggingface.co/nace-ai/Qwen3.8-27B-MLX) on `mlx-community/Qwen3.8-27B-4bit`, read 14 Dec 2026. I compared all 2,180 tensors and this pack is the same, byte for byte |
 | Hy4-flash 4-bit | none | [the pack's page](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP), read 12 Dec 2026 |
 
-- "none" means the page gives no KL figure. It does not mean the pack is poor.
+- "none" means I found no published KL for that pack. It does not mean the pack is poor.
+- Updated 14 Dec 2026. The two figures come from different testers on different text, so they do not rank the two packs.
 - A release of the engine does not change the weights. What I can check is whether the answers changed, below.
 
 ## Did the text change
@@ -153,7 +154,7 @@ ELI5: Only a setup I reran moves to 1.4.2. A setup I did not rerun keeps its old
 
 Figures are tok/s. The "before" lines were 1.3.8, 1.4.1 and 1.3.5 in that order, all on max fans.
 
-- **The summary page gains a quality column** with this finding. It shows each pack author's published KL divergence and what it was measured against, or "none".
+- **The summary page gains a quality column** with this finding. It shows a published KL divergence for each pack and what it was measured against, or "none".
 
 ## The setup
 
@@ -187,7 +188,7 @@ ELI5: The same builds, serve lines and harness as findings 42, 53 and 57, with 1
 - Whether the Hy4-flash test at 0.94 repeats with nothing running beside it.
 - Qwen3.8 Flash Next 4-bit and TFQ3 on 1.4.2. That part of the run was stopped before it finished.
 - More than one user at a time, and prompts over 4K.
-- Whether any reply is a good answer. I read none of them for quality, and none of these packs' pages gives a KL figure.
+- Whether any reply is a good answer. I read none of them for quality, and the KL figures above are other people's measurements.
 
 ## Credit
 

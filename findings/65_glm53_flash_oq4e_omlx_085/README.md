@@ -77,7 +77,7 @@ ELI5: Speed says nothing about whether the answers are still right. I show what 
 
 | What | Figure | Whose figure |
 |---|---|---|
-| KL divergence of the weights pack | none | [the pack's card](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) gives no KL figure, read 12 Dec 2026 |
+| KL divergence of the weights pack | 0.069 on FLORES+, 0.25 on Aya, 0.068 on code, against the maker's FP8 release | the pack author's, from [a later card](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4h-mtp), read 14 Dec 2026. Against BF16, [Ciru](https://huggingface.co/ciruai/M5-Ultra-256-CVQ-GLM-5.3-Flash) measured 0.050 and [wren6991](https://huggingface.co/wren6991/glm-5.3-flash-oQ4.5e-mtp) measured 0.142, each on its own text |
 | Average bits a weight | 4.641 for the complete checkpoint | the pack's card |
 | Short greedy answers, 0.8.5 against 0.8.3 | 250 of 250 the same, text for text | mine, this job |
 

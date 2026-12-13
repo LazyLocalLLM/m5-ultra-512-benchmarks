@@ -83,7 +83,7 @@ ELI5: Memory used while the model is loaded and answering, less what the Mac use
 
 | What | Figure | Whose figure |
 |---|---|---|
-| KL divergence of the weights pack | none | the summary page's quality entry for this pack, which I did not re-read today |
+| KL divergence of the weights pack | 0.119 against BF16, 65,504 tokens | Kindling AI's, not the pack author's. [Kindling AI's chart](https://github.com/kindlingai/recipes/tree/c69d3bbb1db0040ea77e6b41c025841d5baa9b1b/glm-5.3-flash/mac-studio/1x/exlr8-tessera), read 14 Dec 2026 |
 
 - Both engines read the same weight files. I did not compare their answers here. The timed prompts carry a new session line each time, so their replies are not the same input twice.
 
