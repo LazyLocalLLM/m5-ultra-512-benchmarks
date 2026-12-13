@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026, 17:40 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026, 19:22 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 35 models, 645 setups and 70 findings.
-- **Newest finding.** Finding 71, 13 Dec 2026. [GLM-5.3 Flash 4-bit holds its speed out to a 128K prompt, on TensorFold 1.4.2 and on oMLX 0.8.5](findings/71_glm53_flash_long_prompts).
+- **Coverage.** 35 models, 645 setups and 71 findings.
+- **Newest finding.** Finding 72, 13 Dec 2026. [Qwen3.8 Flash Next 4-bit writes about 195 tok/s at a 128K prompt on TensorFold 1.4.2](findings/72_qwen38_flash_next_long_prompts).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1152,6 +1152,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 72. [Qwen3.8 Flash Next 4-bit writes about 195 tok/s at a 128K prompt on TensorFold 1.4.2](findings/72_qwen38_flash_next_long_prompts)
+
+Runs of 13 Dec 2026. Qwen3.8 Flash Next 4-bit at 4K, 32K and 128K prompts on TensorFold 1.4.2. Greedy code wrote 203.7, 188.1 and 195.3 tok/s, and mixed text with the own sampler 152.7, 148.8 and 148.8. Prefill about 4,300 to 4,540 tok/s at 32K and 128K, so a cold 128K prompt reached its first token in about 30.4 s. Peak memory 132.7 GiB. The middle of 10 runs over two passes. Max fans, with throttling in both starts. 13 Dec 2026.
 
 ### 71. [GLM-5.3 Flash 4-bit holds its speed out to a 128K prompt, on TensorFold 1.4.2 and on oMLX 0.8.5](findings/71_glm53_flash_long_prompts)
 
