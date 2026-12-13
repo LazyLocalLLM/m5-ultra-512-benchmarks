@@ -121,7 +121,39 @@ ELI5: Three Ergo packs are now on the page. Each runs on a different build of th
 - Speeds are tok/s. The FITQ column is its two starts pooled, from 12 Dec 2026.
 - **SiOQ and FITQ are close on code and apart on mixed text and prefill.** Greedy code 49.1 against 45.2, new code 43.9 against 44.3. Mixed text 22.5 against 31.1, and prefill about 527 against about 1,220 tok/s.
 - **Not like for like.** The two run on different forks of the engine, at different contexts, a day apart, with 5 runs against 10. I cannot say how much of any gap is the pack format and how much is the engine code.
-- **FITQ has no 32K or 128K row yet.** So the fall with prompt size is shown for SiOQ alone.
+
+### The two packs at 4K, 32K and 128K, on the same day
+
+ELI5: Later on 13 Dec I ran the FITQ pack through the same three prompt sizes, 5 runs a cell from one start, as SiOQ above. Those rows are in [finding 61](../61_ergo_fitq_331). Here they sit side by side.
+
+| 13 Dec 2026, `n = 5`, thinking off | SiOQ 3.43 bpw, gilby's `sioq` branch | FITQ 3.31 bpw, botdevhq's fork |
+|---|---|---|
+| Greedy code, 4K, decode tok/s | 49.1 | 47.7 |
+| Greedy code, 32K | 30.0 | 40.1 |
+| Greedy code, 128K | 18.1 | 35.9 |
+| Own sampler, new code, 4K | 43.9 | 44.4 |
+| Own sampler, new code, 32K | 28.8 | 40.4 |
+| Own sampler, new code, 128K | 14.8 | 37.1 |
+| Own sampler, mixed text, 4K | 22.5 | 32.3 |
+| Own sampler, mixed text, 32K | 17.5 | 29.1 |
+| Own sampler, mixed text, 128K | 9.9 | 27.6 |
+| Prefill, 4K, tok/s | 527.3 | 1,234.5 |
+| Prefill, 32K | 538.4 | 1,228.2 |
+| Prefill, 128K | 323.0 | 862.6 |
+| First token of a cold 128K prompt | about 448 s | about 168 s |
+| Context for the 4K and 32K rows | 65,536, the card's | 131,072, the README's daily driver |
+| Context for the 128K row | 163,840, not on the card | 262,144, the README's extended line |
+| Throttled share of a start | none | 43.3% and 78.5% |
+| Replies that ended early | 5 of 45, an ordinary stop | 5 of 45, a tool-call finish |
+| Peak memory at the 4K and 32K context, GiB | 446.4 | 448.3 |
+
+- **At a 4K prompt the two are level on code.** 49.1 against 47.7 on greedy code and 43.9 against 44.4 on new code.
+- **FITQ leads on everything else,** by 1.3 to 2.8 times on decode and 2.2 to 2.7 times on prefill.
+- **FITQ keeps more of its speed as the prompt grows.** On greedy code it holds 0.75 of its 4K figure at 128K. SiOQ holds 0.37.
+- **Still not like for like.** The two packs run on different forks of the engine, at different contexts. The prompts, the day and the run counts match. I cannot say how much of a gap is the pack format and how much is the engine code.
+- **SiOQ's 128K row is off its card.** I raised the context myself. FITQ's 128K row uses a line its README gives.
+- **FITQ ran hotter.** Its starts throttled at maximum fans and SiOQ's did not, so FITQ's long rows may be a little low.
+- **The SiOQ branch is unreleased work.** Its card calls the pack v0.9. A later commit may change these rows, and I will rerun it when one lands.
 
 ## The setup
 
@@ -154,7 +186,8 @@ ELI5: Three Ergo packs are now on the page. Each runs on a different build of th
 - Whether the engine reads the request's thinking switch.
 - The author's own speed figures. They use the author's prompts, and I did not rerun those.
 - The serve line without the Neural Engine switch, other `--ergo-dense` or `--ergo-kv` values, and more than one user.
-- The FITQ pack at 32K and 128K prompts, which would make the pair above fairer.
+- A second start for either pack at 32K and 128K. Each cell is 5 runs from one start.
+- Either pack on the other's engine fork, which is not possible, since each fork reads only its own format.
 
 ## Credit
 

@@ -49,6 +49,7 @@ Replies of 512 tokens.
 - **Five of 10 code replies at 32K ended early with a tool-call finish,** at 74 to 89 tokens and one at 486. That is the same early stop as on 12 Dec, more often. Every reply at 4K and at 128K ran to its 512-token limit.
 - **Memory.** Peak less the use before the start was 448.3 GiB on the first start and 456.0 GiB on the 128K start.
 - **The GPU throttled more than on 12 Dec.** 43.3% of the sensor readings on the first start and 78.5% on the 128K start, with the fans at maximum. I cannot tell how much that lowered the long rows. The 4K row was measured first and matches the day before.
+- **Beside the SiOQ pack.** The same three sizes on the same day are side by side in [finding 70](../70_ergo_sioq_343).
 - **Every row is good.** 54 of 54 speed rows, which is 45 timed runs and 9 warm-ups. Nothing else of the bench ran beside it. Runs `e2f53f62419d` and `529cedff9692`, 16:23 to 17:38 SGT.
 
 ## Decode and prefill
