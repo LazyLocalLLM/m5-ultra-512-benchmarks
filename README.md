@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026, 19:22 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026, 22:35 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 35 models, 645 setups and 71 findings.
-- **Newest finding.** Finding 72, 13 Dec 2026. [Qwen3.8 Flash Next 4-bit writes about 195 tok/s at a 128K prompt on TensorFold 1.4.2](findings/72_qwen38_flash_next_long_prompts).
+- **Coverage.** 35 models, 645 setups and 72 findings.
+- **Newest finding.** Finding 73, 13 Dec 2026. [Full Hy4 holds about 19 to 21 tok/s out to a 128K prompt on one Mac, with oMLX 0.8.4](findings/73_hy4_long_prompts_omlx_084).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1152,6 +1152,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 73. [Full Hy4 holds about 19 to 21 tok/s out to a 128K prompt on one Mac, with oMLX 0.8.4](findings/73_hy4_long_prompts_omlx_084)
+
+Runs of 13 Dec 2026. Full Hy4 oQ4h at 4K, 32K and 128K prompts on oMLX 0.8.4. Greedy code wrote 21.1, 20.8 and 19.2 tok/s, and mixed text with the own sampler 17.4, 16.6 and 16.2. Prefill about 590 to 690 tok/s, so a cold 128K prompt reached its first token in about 3.5 minutes. Peak memory rose from 427.3 GiB at 4K to 459.7 GiB at 128K. The middle of 5 runs from one start. One reply at 128K broke off. Max fans. 13 Dec 2026.
 
 ### 72. [Qwen3.8 Flash Next 4-bit writes about 195 tok/s at a 128K prompt on TensorFold 1.4.2](findings/72_qwen38_flash_next_long_prompts)
 
