@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026, 12:45 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026, 13:56 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 35 models, 645 setups and 69 findings.
-- **Newest finding.** Finding 70, 13 Dec 2026. [Amazon Ergo 1.1T, SiOQ 3.43 bpw, on one Mac, 49.1 tok/s on greedy code and 22.5 on mixed text at a 4K prompt](findings/70_ergo_sioq_343).
+- **Coverage.** 35 models, 645 setups and 70 findings.
+- **Newest finding.** Finding 71, 13 Dec 2026. [GLM-5.3 Flash 4-bit holds its speed out to a 128K prompt, on TensorFold 1.4.2 and on oMLX 0.8.5](findings/71_glm53_flash_long_prompts).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1152,6 +1152,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 71. [GLM-5.3 Flash 4-bit holds its speed out to a 128K prompt, on TensorFold 1.4.2 and on oMLX 0.8.5](findings/71_glm53_flash_long_prompts)
+
+Runs of 13 Dec 2026. GLM-5.3 Flash 4-bit at 4K, 32K and 128K prompts on the two engines of its row. TensorFold 1.4.2 with the DFlash2 draft model wrote 100.4, 94.7 and 99.4 tok/s on greedy code. oMLX 0.8.5 wrote 84.3, 80.5 and 75.9, as reasoning text. oMLX read the prompt faster, about 2,300 tok/s against about 2,000, so a cold 128K prompt reached its first token in 52.7 s against 61.2 s. Peak memory 181.7 and 178.2 GiB. The middle of 10 runs over two passes, one beside a 170 MiB/s download, which did not move the figures. Max fans, with throttling in the 128K starts. 13 Dec 2026.
 
 ### 70. [Amazon Ergo 1.1T, SiOQ 3.43 bpw, on one Mac, 49.1 tok/s on greedy code and 22.5 on mixed text at a 4K prompt](findings/70_ergo_sioq_343)
 
