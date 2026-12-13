@@ -207,3 +207,8 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Ergo, FITQ 3.31 bpw",botdevhq/Ergo-1.1T-FITQ-3.31bpw,,961.4,889.5,1141.4,10,1,code,1024,botdevhq mlx_tf fork at f9a2bd71,2026-12-12,61_ergo_fitq_331,45592387ed7c
 "Ergo, FITQ 3.31 bpw",botdevhq/Ergo-1.1T-FITQ-3.31bpw,yes,1224.3,1190.3,1308.3,19,2,code,4096,botdevhq mlx_tf fork at f9a2bd71,2026-12-12,61_ergo_fitq_331,45592387ed7c db22a3962da9
 "Ergo, FITQ 3.31 bpw",botdevhq/Ergo-1.1T-FITQ-3.31bpw,,1212.7,1197.1,1235.2,10,2,mixed,4096,botdevhq mlx_tf fork at f9a2bd71,2026-12-12,61_ergo_fitq_331,45592387ed7c db22a3962da9
+"Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,,375.1,371.1,500.4,5,1,code,1024,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
+"Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,,527.3,501.8,567.6,15,1,code,4096,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
+"Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,,509.3,506.5,528.3,5,1,mixed,4096,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
+"Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,,538.4,537.5,546.3,10,1,code,32768,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
+"Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,yes,539.6,538.8,544.9,5,1,mixed,32768,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a

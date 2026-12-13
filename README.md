@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 13 Dec 2026, 07:51 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 13 Dec 2026, 12:45 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 34 models, 640 setups and 68 findings.
-- **Newest finding.** Finding 69, 13 Dec 2026. [oMLX 0.8.5 writes 1.05 to 1.09 times as fast as 0.8.0 on DeepSeek V4.1 Flash oQ4e, and its first token comes later](findings/69_dsv41_oq4e_omlx_085).
+- **Coverage.** 35 models, 645 setups and 69 findings.
+- **Newest finding.** Finding 70, 13 Dec 2026. [Amazon Ergo 1.1T, SiOQ 3.43 bpw, on one Mac, 49.1 tok/s on greedy code and 22.5 on mixed text at a 4K prompt](findings/70_ergo_sioq_343).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -126,6 +126,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Engine | Quality, author's KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [FITQ 3.31 bpw](https://huggingface.co/botdevhq/Ergo-1.1T-FITQ-3.31bpw) | botdevhq mlx_tf fork at f9a2bd71 | [0.0137](https://huggingface.co/botdevhq/Ergo-1.1T-FITQ-3.31bpw) against MXFP8, 22,131 tokens. MXFP8 is itself a compressed copy, so this is not on the BF16 scale | **52.3** | **35.6** | **45.6** | **1,224.3**, 4K code prompt | **443.0** | 512 GB | answer for max, reasoning for median, answer for code | max fans | [61](findings/61_ergo_fitq_331) |
+| [SiOQ 3.43 bpw](https://huggingface.co/unigilby/Ergo-SiOQ-3.4bpw-nax) | gilby mlx_tf sioq branch at 9970dbf9 | [0.0342](https://huggingface.co/unigilby/Ergo-SiOQ-3.4bpw-nax) against BF16, 65,472 tokens | **49.1** | **22.5** | **43.9** | **539.6**, 32K mixed prompt | **446.2** | 512 GB | answer | max fans | [70](findings/70_ergo_sioq_343) |
 | [TFQ Balanced](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) | TensorFold mlx_tf, main at fabe4c2f | [0.0304](https://huggingface.co/TensorFold/Ergo-TFQ-Balanced) against BF16, 65,472 tokens. From the card of the build I ran. The page now holds a newer build | **6.1** | **5.9** | **5.8** | **28.4**, 4K mixed prompt | not measured yet |  | answer | max fans | [54](findings/54_ergo_tensorfold_main) |
 
 #### Hy4
@@ -1101,6 +1102,19 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>Ergo, SiOQ 3.43 bpw</b>, 5 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | gilby mlx_tf sioq branch at 9970dbf9, DSpark drafter, its card's production flags, Neural Engine switch on, context 65536, thinking off, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 49.1 | 49.0 to 52.8 | 5 | 2026-12-13 | `297bba1b492a` | [70](findings/70_ergo_sioq_343) |
+| max | gilby mlx_tf sioq branch at 9970dbf9, DSpark drafter, its card's production flags, Neural Engine switch on, context 65536, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 49.1 | 39.1 to 55.6 | 5 | 2026-12-13 | `297bba1b492a` | [70](findings/70_ergo_sioq_343) |
+| max | gilby mlx_tf sioq branch at 9970dbf9, DSpark drafter, its card's production flags, Neural Engine switch on, context 65536, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 49.1 | 38.2 to 52.6 | 5 | 2026-12-13 | `297bba1b492a` | [70](findings/70_ergo_sioq_343) |
+| median | gilby mlx_tf sioq branch at 9970dbf9, DSpark drafter, its card's production flags, Neural Engine switch on, context 65536, thinking off, one start, max fans | temperature 1.0, top-p 0.99 | 4K mixed | 512 | 22.5 | 18.6 to 26.6 | 5 | 2026-12-13 | `297bba1b492a` | [70](findings/70_ergo_sioq_343) |
+| code, own sampler | gilby mlx_tf sioq branch at 9970dbf9, DSpark drafter, its card's production flags, Neural Engine switch on, context 65536, thinking off, one start, max fans | temperature 1.0, top-p 0.99 | 4K code | 512 | 43.9 | 28.8 to 49.7 | 5 | 2026-12-13 | `297bba1b492a` | [70](findings/70_ergo_sioq_343) |
+
+</details>
+
+<details>
 <summary><b>Ergo, TFQ Balanced</b>, 4 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1138,6 +1152,10 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 70. [Amazon Ergo 1.1T, SiOQ 3.43 bpw, on one Mac, 49.1 tok/s on greedy code and 22.5 on mixed text at a 4K prompt](findings/70_ergo_sioq_343)
+
+Runs of 13 Dec 2026. The SiOQ 3.43 bpw pack of Amazon Ergo on the sioq branch of gilby/TensorFold's mlx_tf with the DSpark drafter and the card's own settings. At a 4K prompt it wrote 49.1 tok/s on greedy code and 22.5 with the model's own sampler on mixed text, the middle of 5 runs from one start, and read the prompt at about 527 tok/s. At 32K it wrote 30.0 and 17.5. At 128K, with a context the card does not list, 18.1 and 9.9. Peak memory 446.2 GiB. Its author's KL is 0.0342 against BF16. Every row good, no throttling, max fans. 13 Dec 2026.
 
 ### 69. [oMLX 0.8.5 writes 1.05 to 1.09 times as fast as 0.8.0 on DeepSeek V4.1 Flash oQ4e, and its first token comes later](findings/69_dsv41_oq4e_omlx_085)
 
