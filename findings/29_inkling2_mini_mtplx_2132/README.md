@@ -25,6 +25,62 @@ ELI5: MTPLX 2.13.2 came out on 23 Nov 2026 at 09:24 SGT. [Finding 21](../21_inkl
 - **Not rerun.** Optimized Speed and Optimized Quality with the draft head off keep their 2.13.1 lines.
 - **No `mlx-lm` multiple.** `mlx-lm` 0.32.2 has no Inkling 2 model, as finding 21 notes. The draft head off is the baseline.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, Bare Speed**
+
+Replies of 512 tokens.
+
+| Prompt | MTPLX 2.13.2, defaults, pack inkling2-mini-mtplx-bare-speed (greedy, code) | MTPLX 2.13.2, defaults, pack inkling2-mini-mtplx-bare-speed (non-greedy, mixed text) | MTPLX 2.13.2, --no-mtp (greedy, code) | MTPLX 2.13.2, --no-mtp (non-greedy, mixed text) | MTPLX 2.13.2, top-p 0.95 (non-greedy, mixed text) | MTPLX 2.13.1, pack inkling2-mini-mtplx-bare-speed (greedy, code) | MTPLX 2.13.1, pack inkling2-mini-mtplx-bare-speed (non-greedy, mixed text) | MTPLX 2.13.1, top-p 0.95 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,979.4 tok/s<br>Decode: 142.7 tok/s<br>n = 10 | not run | Prefill: 2,834.1 tok/s<br>Decode: 91.0 tok/s<br>n = 5 | not run | Prefill: 2,981.5 tok/s<br>Decode: 129.7 tok/s<br>n = 10 | Prefill: 2,937.8 tok/s<br>Decode: 137.4 tok/s<br>n = 10 | not run | Prefill: 2,492.0 tok/s<br>Decode: 45.6 tok/s<br>n = 10 |
+| **4K** (`4,096`) | Prefill: 4,716.4 tok/s<br>Decode: 137.2 tok/s<br>n = 10 | Prefill: 4,619.3 tok/s<br>Decode: 123.9 tok/s<br>n = 10 | Prefill: 4,677.7 tok/s<br>Decode: 89.4 tok/s<br>n = 5 | Prefill: 4,709.9 tok/s<br>Decode: 78.9 tok/s<br>n = 5 | Prefill: 4,635.3 tok/s<br>Decode: 122.0 tok/s<br>n = 10 | Prefill: 4,733.6 tok/s<br>Decode: 137.1 tok/s<br>n = 10 | Prefill: 4,635.3 tok/s<br>Decode: 120.6 tok/s<br>n = 10 | Prefill: 4,344.4 tok/s<br>Decode: 42.9 tok/s<br>n = 10 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | MTPLX 2.13.2, defaults, pack inkling2-mini-mtplx-bare-speed (greedy, code) | MTPLX 2.13.2, --no-mtp (greedy, code) | MTPLX 2.13.1, pack inkling2-mini-mtplx-bare-speed (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,966.3 tok/s<br>Decode: 152.1 tok/s<br>n = 10 | Prefill: 2,894.6 tok/s<br>Decode: 89.9 tok/s<br>n = 5 | Prefill: 2,961.5 tok/s<br>Decode: 153.9 tok/s<br>n = 10 |
+| **4K** (`4,096`) | Prefill: 4,773.4 tok/s<br>Decode: 147.5 tok/s<br>n = 10 | Prefill: 4,636.1 tok/s<br>Decode: 88.5 tok/s<br>n = 5 | Prefill: 4,697.0 tok/s<br>Decode: 148.7 tok/s<br>n = 10 |
+
+**Inkling 2 Mini, Optimized Speed**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.2 (greedy, code) | MTPLX 2.13.2 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,982.4 tok/s<br>Decode: 142.5 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,722.5 tok/s<br>Decode: 133.0 tok/s | Prefill: 4,603.5 tok/s<br>Decode: 113.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.2 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,922.1 tok/s<br>Decode: 152.0 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,671.7 tok/s<br>Decode: 136.1 tok/s |
+
+**Inkling 2 Mini, Optimized Quality**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.2 (greedy, code) | MTPLX 2.13.2 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,746.1 tok/s<br>Decode: 122.2 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,683.3 tok/s<br>Decode: 120.1 tok/s | Prefill: 4,591.0 tok/s<br>Decode: 105.6 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.2 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,712.1 tok/s<br>Decode: 133.8 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,667.9 tok/s<br>Decode: 121.6 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Both releases on the Bare Speed pack, two starts each, back to back. Each bar is the middle of the 10 runs of a release's two starts.

@@ -22,6 +22,40 @@ ELI5: Strata 0.2.20 came out on 23 Nov 2026 at 07:20 SGT. [Finding 24](../24_qwe
 - **The medians move with the start.** Text by text, 0.2.20's latest start against 0.2.19's start with a table from the same requests was faster on 2 of 5 sampled texts, middle ratio 0.99.
 - **No `mlx-lm` multiple.** `mlx-lm` reads MLX weights, and this pack is GGUF. llama.cpp read the same files in finding 24 and wrote 58.2 and 55.7.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 Flash Next, IQ3_S**
+
+Replies of 512 tokens.
+
+| Prompt | Strata 0.2.20, MTP on (greedy, code) | Strata 0.2.20, MTP on (non-greedy, mixed text) | Strata 0.2.20, no --mtp (greedy, code) | Strata 0.2.20, no --mtp (non-greedy, mixed text) | Strata 0.2.20, setup's config with --spec 4 (greedy, code) | Strata 0.2.20, setup's config with --spec 5 (greedy, code) | Strata 0.2.20, reads its own table (greedy, code) | Strata 0.2.20, reads its own table (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,919.3 tok/s<br>Decode: 172.6 tok/s<br>n = 10 | not run | Prefill: 2,028.2 tok/s<br>Decode: 99.9 tok/s<br>n = 5 | not run | Prefill: 2,155.1 tok/s<br>Decode: 170.6 tok/s<br>n = 5 | Prefill: 2,159.4 tok/s<br>Decode: 177.9 tok/s<br>n = 5 | Prefill: 1,927.8 tok/s<br>Decode: 171.7 tok/s<br>n = 5 | not run |
+| **4K** (`4,096`) | Prefill: 2,717.0 tok/s<br>Decode: 165.5 tok/s<br>n = 10 | Prefill: 2,723.2 tok/s<br>Decode: 131.8 tok/s<br>n = 10 | Prefill: 2,948.8 tok/s<br>Decode: 97.1 tok/s<br>n = 5 | Prefill: 2,956.9 tok/s<br>Decode: 95.1 tok/s<br>n = 5 | Prefill: 2,727.9 tok/s<br>Decode: 175.8 tok/s<br>n = 5 | Prefill: 2,732.6 tok/s<br>Decode: 163.9 tok/s<br>n = 5 | Prefill: 2,722.3 tok/s<br>Decode: 166.7 tok/s<br>n = 5 | Prefill: 2,725.7 tok/s<br>Decode: 126.0 tok/s<br>n = 5 |
+
+| Prompt | Strata 0.2.19, MTP on (greedy, code) | Strata 0.2.19, MTP on (non-greedy, mixed text) | Strata 0.2.19, no table yet (greedy, code) | Strata 0.2.19, no table yet (non-greedy, mixed text) | Strata 0.2.19, reads the table it learned (greedy, code) | Strata 0.2.19, reads the table it learned (non-greedy, mixed text) | Strata 0.2.19, no --mtp (greedy, code) | Strata 0.2.19, no --mtp (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,182.0 tok/s<br>Decode: 169.3 tok/s<br>n = 10 | not run | Prefill: 2,198.5 tok/s<br>Decode: 174.7 tok/s<br>n = 5 | not run | Prefill: 2,200.3 tok/s<br>Decode: 173.3 tok/s<br>n = 5 | not run | Prefill: 2,037.9 tok/s<br>Decode: 99.6 tok/s<br>n = 5 | not run |
+| **4K** (`4,096`) | Prefill: 2,800.8 tok/s<br>Decode: 160.3 tok/s<br>n = 10 | Prefill: 2,723.0 tok/s<br>Decode: 127.0 tok/s<br>n = 10 | Prefill: 2,795.5 tok/s<br>Decode: 160.7 tok/s<br>n = 5 | Prefill: 2,730.4 tok/s<br>Decode: 131.8 tok/s<br>n = 5 | Prefill: 2,804.2 tok/s<br>Decode: 164.1 tok/s<br>n = 5 | Prefill: 2,724.5 tok/s<br>Decode: 131.9 tok/s<br>n = 5 | Prefill: 2,948.3 tok/s<br>Decode: 97.4 tok/s<br>n = 5 | Prefill: 2,949.1 tok/s<br>Decode: 94.7 tok/s<br>n = 5 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | Strata 0.2.20, MTP on (greedy, code) | Strata 0.2.20, no --mtp (greedy, code) | Strata 0.2.20, setup's config with --spec 4 (greedy, code) | Strata 0.2.20, setup's config with --spec 5 (greedy, code) | Strata 0.2.20, reads its own table (greedy, code) | Strata 0.2.19, MTP on (greedy, code) | Strata 0.2.19, no table yet (greedy, code) | Strata 0.2.19, reads the table it learned (greedy, code) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,228.7 tok/s<br>Decode: 182.5 tok/s<br>n = 10 | Prefill: 2,352.3 tok/s<br>Decode: 98.7 tok/s<br>n = 5 | Prefill: 2,280.9 tok/s<br>Decode: 189.2 tok/s<br>n = 5 | Prefill: 2,246.7 tok/s<br>Decode: 196.4 tok/s<br>n = 5 | Prefill: 2,234.3 tok/s<br>Decode: 181.6 tok/s<br>n = 5 | Prefill: 2,338.1 tok/s<br>Decode: 171.1 tok/s<br>n = 10 | Prefill: 2,342.6 tok/s<br>Decode: 180.3 tok/s<br>n = 5 | Prefill: 2,352.6 tok/s<br>Decode: 182.7 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 2,882.3 tok/s<br>Decode: 175.0 tok/s<br>n = 10 | Prefill: 3,160.7 tok/s<br>Decode: 97.7 tok/s<br>n = 5 | Prefill: 2,909.5 tok/s<br>Decode: 183.6 tok/s<br>n = 5 | Prefill: 2,910.0 tok/s<br>Decode: 186.3 tok/s<br>n = 5 | Prefill: 2,898.4 tok/s<br>Decode: 173.3 tok/s<br>n = 5 | Prefill: 2,942.7 tok/s<br>Decode: 166.4 tok/s<br>n = 10 | Prefill: 2,894.4 tok/s<br>Decode: 173.7 tok/s<br>n = 5 | Prefill: 2,945.3 tok/s<br>Decode: 175.2 tok/s<br>n = 5 |
+
+| Prompt (`n`) | Strata 0.2.19, no --mtp (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,393.7 tok/s<br>Decode: 99.1 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,174.2 tok/s<br>Decode: 98.1 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code at a 1K prompt, both releases. Each pair is named by the table 0.2.19 read. 0.2.20 read none in the first pair and its own table from 08:48 SGT in the other two. Every bar ran on 23 Nov 2026 between 08:42 and 10:02 SGT.

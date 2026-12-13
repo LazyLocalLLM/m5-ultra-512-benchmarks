@@ -22,6 +22,71 @@ Runs of 21 Nov 2026 SGT. Mac Studio M5 Ultra 512 GB, one user, median of 5 runs.
 - **Drafts off** is the same server with `--no-drafts`, 512-token replies, 4K prompt, from the morning.
 - **No `mlx-lm` baseline.** Apple's `mlx-lm` 0.32.2 has no model file for this model type, and neither had its main branch on 21 Nov 2026. oMLX 0.8.0 has none either. I did not try the other engines on this Mac. The drafts-off column is the reference here.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Hy4-flash, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold 1.3.2, defaults, the template's default (greedy, code) | TensorFold 1.3.2, defaults, the template's default (non-greedy, mixed text) | TensorFold 1.3.2, drafts off, thinking on (greedy, code) | TensorFold 1.3.2, drafts off, thinking on (non-greedy, mixed text) | TensorFold 1.3.2, defaults, thinking on (non-greedy, mixed text) | TensorFold 1.3.2, defaults (greedy, code) | TensorFold 1.3.2, defaults (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 and TF_HY4_ENGRAM=gpu (greedy, code) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,573.3 tok/s<br>Decode: 57.7 tok/s<br>n = 15 | not run | Prefill: 1,665.1 tok/s<br>Decode: 43.0 tok/s<br>n = 5 | not run | not run | Prefill: 1,513.4 tok/s<br>Decode: 62.3 tok/s<br>n = 5 | not run | Prefill: 1,853.5 tok/s<br>Decode: 73.1 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 1,389.5 tok/s<br>Decode: 57.1 tok/s<br>n = 15 | Prefill: 1,319.4 tok/s<br>Decode: 47.0 tok/s<br>n = 15 | Prefill: 1,421.8 tok/s<br>Decode: 42.2 tok/s<br>n = 5 | Prefill: 1,436.9 tok/s<br>Decode: 41.3 tok/s<br>n = 5 | Prefill: 1,451.7 tok/s<br>Decode: 47.2 tok/s<br>n = 5 | Prefill: 1,353.3 tok/s<br>Decode: 57.4 tok/s<br>n = 5 | Prefill: 1,263.1 tok/s<br>Decode: 44.8 tok/s<br>n = 5 | Prefill: 1,552.4 tok/s<br>Decode: 67.1 tok/s<br>n = 5 |
+
+| Prompt | TensorFold 1.3.2, drafts off (greedy, code) | TensorFold 1.3.2, drafts off (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_ENGRAM=gpu (greedy, code) | TensorFold 1.3.2, TF_HY4_ENGRAM=gpu (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=4 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=4 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,668.4 tok/s<br>Decode: 43.1 tok/s<br>n = 5 | not run | Prefill: 1,831.7 tok/s<br>Decode: 61.7 tok/s<br>n = 5 | not run | Prefill: 1,604.4 tok/s<br>Decode: 72.0 tok/s<br>n = 10 | not run | Prefill: 1,651.9 tok/s<br>Decode: 67.5 tok/s<br>n = 5 | not run |
+| **4K** (`4,096`) | Prefill: 1,421.7 tok/s<br>Decode: 42.5 tok/s<br>n = 5 | Prefill: 1,437.4 tok/s<br>Decode: 41.4 tok/s<br>n = 5 | Prefill: 1,548.0 tok/s<br>Decode: 58.0 tok/s<br>n = 5 | Prefill: 1,576.4 tok/s<br>Decode: 49.5 tok/s<br>n = 5 | Prefill: 1,398.2 tok/s<br>Decode: 66.5 tok/s<br>n = 10 | Prefill: 1,350.6 tok/s<br>Decode: 52.2 tok/s<br>n = 10 | Prefill: 1,419.9 tok/s<br>Decode: 61.0 tok/s<br>n = 5 | Prefill: 1,434.8 tok/s<br>Decode: 52.6 tok/s<br>n = 5 |
+
+| Prompt (`n`) | TensorFold 1.3.1, defaults (greedy, code) | TensorFold 1.3.1, defaults (non-greedy, mixed text) | TensorFold 1.3.1, drafts off (greedy, code) | TensorFold 1.3.1, drafts off (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,628.9 tok/s<br>Decode: 60.2 tok/s | not run | Prefill: 1,654.5 tok/s<br>Decode: 43.7 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,410.0 tok/s<br>Decode: 57.3 tok/s | Prefill: 1,415.0 tok/s<br>Decode: 43.9 tok/s | Prefill: 1,415.4 tok/s<br>Decode: 43.0 tok/s | Prefill: 1,416.9 tok/s<br>Decode: 42.1 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | TensorFold 1.3.2, defaults, the template's default (greedy, code) | TensorFold 1.3.2, defaults (greedy, code) | TensorFold 1.3.2, drafts off (greedy, code) | TensorFold 1.3.2, TF_HY4_ENGRAM=gpu (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=4 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 and TF_HY4_ENGRAM=gpu (greedy, code) | TensorFold 1.3.1, defaults (greedy, code) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,655.0 tok/s<br>Decode: 64.2 tok/s<br>n = 15 | Prefill: 1,653.1 tok/s<br>Decode: 67.4 tok/s<br>n = 5 | Prefill: 1,688.2 tok/s<br>Decode: 42.2 tok/s<br>n = 5 | Prefill: 1,825.4 tok/s<br>Decode: 66.7 tok/s<br>n = 5 | Prefill: 1,669.7 tok/s<br>Decode: 73.5 tok/s<br>n = 10 | Prefill: 1,668.7 tok/s<br>Decode: 72.7 tok/s<br>n = 5 | Prefill: 1,849.8 tok/s<br>Decode: 79.4 tok/s<br>n = 5 | Prefill: 1,653.0 tok/s<br>Decode: 61.8 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 1,425.1 tok/s<br>Decode: 62.7 tok/s<br>n = 15 | Prefill: 1,424.2 tok/s<br>Decode: 63.1 tok/s<br>n = 5 | Prefill: 1,431.2 tok/s<br>Decode: 42.3 tok/s<br>n = 5 | Prefill: 1,547.8 tok/s<br>Decode: 65.4 tok/s<br>n = 5 | Prefill: 1,426.0 tok/s<br>Decode: 71.0 tok/s<br>n = 10 | Prefill: 1,426.1 tok/s<br>Decode: 68.6 tok/s<br>n = 5 | Prefill: 1,552.1 tok/s<br>Decode: 76.4 tok/s<br>n = 5 | Prefill: 1,424.7 tok/s<br>Decode: 61.8 tok/s<br>n = 5 |
+
+| Prompt (`n`) | TensorFold 1.3.1, drafts off (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,687.1 tok/s<br>Decode: 42.7 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,429.8 tok/s<br>Decode: 43.1 tok/s |
+
+**Hy4-flash, 8-bit**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold 1.3.2, defaults, the template's default (greedy, code) | TensorFold 1.3.2, defaults, the template's default (non-greedy, mixed text) | TensorFold 1.3.2, drafts off, thinking on (greedy, code) | TensorFold 1.3.2, drafts off, thinking on (non-greedy, mixed text) | TensorFold 1.3.2, defaults, thinking on (non-greedy, mixed text) | TensorFold 1.3.2, defaults (greedy, code) | TensorFold 1.3.2, defaults (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,211.9 tok/s<br>Decode: 49.3 tok/s<br>n = 10 | not run | Prefill: 1,239.3 tok/s<br>Decode: 34.4 tok/s<br>n = 5 | not run | not run | Prefill: 1,223.4 tok/s<br>Decode: 50.7 tok/s<br>n = 5 | not run |
+| **4K** (`4,096`) | Prefill: 1,121.1 tok/s<br>Decode: 45.7 tok/s<br>n = 10 | Prefill: 1,105.9 tok/s<br>Decode: 37.0 tok/s<br>n = 10 | Prefill: 1,129.1 tok/s<br>Decode: 34.0 tok/s<br>n = 5 | Prefill: 1,130.0 tok/s<br>Decode: 33.2 tok/s<br>n = 5 | Prefill: 1,151.5 tok/s<br>Decode: 36.9 tok/s<br>n = 5 | Prefill: 1,126.7 tok/s<br>Decode: 56.3 tok/s<br>n = 5 | Prefill: 1,126.9 tok/s<br>Decode: 38.0 tok/s<br>n = 5 |
+
+| Prompt | TensorFold 1.3.2, drafts off (greedy, code) | TensorFold 1.3.2, drafts off (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_ENGRAM=ram (greedy, code) | TensorFold 1.3.2, TF_HY4_ENGRAM=ram (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_ENGRAM=gpu (greedy, code) | TensorFold 1.3.2, TF_HY4_ENGRAM=gpu (non-greedy, mixed text) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,238.5 tok/s<br>Decode: 34.7 tok/s<br>n = 5 | not run | Prefill: 1,211.4 tok/s<br>Decode: 48.9 tok/s<br>n = 5 | not run | Prefill: 1,335.1 tok/s<br>Decode: 50.2 tok/s<br>n = 5 | not run | Prefill: 1,190.6 tok/s<br>Decode: 54.6 tok/s<br>n = 10 | not run |
+| **4K** (`4,096`) | Prefill: 1,127.8 tok/s<br>Decode: 34.3 tok/s<br>n = 5 | Prefill: 1,127.1 tok/s<br>Decode: 33.7 tok/s<br>n = 5 | Prefill: 1,118.1 tok/s<br>Decode: 47.9 tok/s<br>n = 5 | Prefill: 1,107.8 tok/s<br>Decode: 41.5 tok/s<br>n = 5 | Prefill: 1,206.5 tok/s<br>Decode: 48.2 tok/s<br>n = 5 | Prefill: 1,227.4 tok/s<br>Decode: 42.2 tok/s<br>n = 5 | Prefill: 1,100.6 tok/s<br>Decode: 52.2 tok/s<br>n = 10 | Prefill: 1,061.5 tok/s<br>Decode: 44.0 tok/s<br>n = 10 |
+
+| Prompt (`n`) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=4 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=4 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,231.4 tok/s<br>Decode: 53.7 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,125.5 tok/s<br>Decode: 53.6 tok/s | Prefill: 1,134.6 tok/s<br>Decode: 41.8 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | TensorFold 1.3.2, defaults, the template's default (greedy, code) | TensorFold 1.3.2, defaults (greedy, code) | TensorFold 1.3.2, drafts off (greedy, code) | TensorFold 1.3.2, TF_HY4_ENGRAM=ram (greedy, code) | TensorFold 1.3.2, TF_HY4_ENGRAM=gpu (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=8 (greedy, code) | TensorFold 1.3.2, TF_HY4_DRAFT_BITS=4 (greedy, code) |
+|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,243.8 tok/s<br>Decode: 48.6 tok/s<br>n = 10 | Prefill: 1,244.3 tok/s<br>Decode: 51.3 tok/s<br>n = 5 | Prefill: 1,265.2 tok/s<br>Decode: 34.1 tok/s<br>n = 5 | Prefill: 1,238.2 tok/s<br>Decode: 51.9 tok/s<br>n = 5 | Prefill: 1,339.4 tok/s<br>Decode: 49.3 tok/s<br>n = 5 | Prefill: 1,249.3 tok/s<br>Decode: 54.2 tok/s<br>n = 10 | Prefill: 1,246.4 tok/s<br>Decode: 52.9 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 1,131.3 tok/s<br>Decode: 50.0 tok/s<br>n = 10 | Prefill: 1,132.5 tok/s<br>Decode: 49.8 tok/s<br>n = 5 | Prefill: 1,134.6 tok/s<br>Decode: 34.3 tok/s<br>n = 5 | Prefill: 1,129.0 tok/s<br>Decode: 46.4 tok/s<br>n = 5 | Prefill: 1,206.9 tok/s<br>Decode: 49.8 tok/s<br>n = 5 | Prefill: 1,130.3 tok/s<br>Decode: 54.1 tok/s<br>n = 10 | Prefill: 1,128.0 tok/s<br>Decode: 53.0 tok/s<br>n = 5 |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for each build at two prompt sizes, at the defaults and with the draft-bits switch. These are the evening starts.

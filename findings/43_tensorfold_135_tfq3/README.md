@@ -6,6 +6,51 @@ ELI5: TensorFold 1.3.5 brought TFQ3, a new way to pack Qwen3.8 Flash Next into s
 
 **On TensorFold 1.3.5, Qwen3.8 Flash Next TFQ3 met its model card's speeds and wrote 0.73 to 0.83 times as fast as TensorFold's 4-bit MLX build at the card's setup. The 4-bit build was faster in 119 of 120 same-prompt pairs. TFQ3's files are 79.0 GiB against 105.5 GiB. Four fresh starts in the order TFQ3, 4-bit, 4-bit, TFQ3 on 27 Nov 2026, and the same order on 26 Nov gave 0.74 to 0.84. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 Flash Next, TFQ3**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold 1.3.5, MTP on, parallel 2 (greedy, code) | TensorFold 1.3.5, MTP on, parallel 2 (non-greedy, code) | TensorFold 1.3.5, MTP on, parallel 2 (non-greedy, mixed text) | TensorFold 1.3.5, drafts off, parallel 2 (greedy, code) | TensorFold 1.3.5, drafts off, parallel 2 (non-greedy, mixed text) | TensorFold 1.3.5, drafts off, ctx 262144 (greedy, code) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,703.6 tok/s<br>Decode: 164.1 tok/s<br>n = 10 | not run | not run | Prefill: 2,717.4 tok/s<br>Decode: 74.4 tok/s<br>n = 5 | not run | Prefill: 2,093.4 tok/s<br>Decode: 85.0 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 3,789.3 tok/s<br>Decode: 148.2 tok/s<br>n = 10 | Prefill: 3,808.1 tok/s<br>Decode: 90.4 tok/s<br>n = 10 | Prefill: 3,771.3 tok/s<br>Decode: 82.5 tok/s<br>n = 10 | Prefill: 3,834.1 tok/s<br>Decode: 72.6 tok/s<br>n = 5 | Prefill: 3,823.4 tok/s<br>Decode: 72.5 tok/s<br>n = 5 | Prefill: 3,489.0 tok/s<br>Decode: 83.3 tok/s<br>n = 5 |
+
+| Prompt (`n`) | TensorFold 1.3.5, MTP on, ctx 262144 (greedy, code) | TensorFold 1.3.5, MTP on, ctx 262144 (non-greedy, code) | TensorFold 1.3.5, MTP on, ctx 262144 (non-greedy, mixed text) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 20` | Prefill: 2,082.0 tok/s<br>Decode: 165.7 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 20` | Prefill: 3,485.0 tok/s<br>Decode: 152.2 tok/s | Prefill: 3,508.0 tok/s<br>Decode: 151.3 tok/s | Prefill: 3,432.6 tok/s<br>Decode: 116.9 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.5, MTP on, parallel 2 (greedy, code) | TensorFold 1.3.5, MTP on, ctx 262144 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 2,708.5 tok/s<br>Decode: 174.1 tok/s | Prefill: 1,205.2 tok/s<br>Decode: 180.5 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 3,799.8 tok/s<br>Decode: 173.2 tok/s | Prefill: 2,727.6 tok/s<br>Decode: 166.4 tok/s |
+
+**Qwen3.8 Flash Next, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold 1.3.5, 4-bit MTP (greedy, code) | TensorFold 1.3.5, 4-bit MTP (non-greedy, code) | TensorFold 1.3.5, 4-bit MTP (non-greedy, mixed text) | TensorFold 1.3.5, parallel 2 (greedy, code) | TensorFold 1.3.5, parallel 2 (non-greedy, code) | TensorFold 1.3.5, parallel 2 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,107.7 tok/s<br>Decode: 199.7 tok/s<br>n = 20 | not run | not run | Prefill: 2,816.7 tok/s<br>Decode: 183.0 tok/s<br>n = 10 | not run | not run |
+| **4K** (`4,096`) | Prefill: 3,677.0 tok/s<br>Decode: 206.1 tok/s<br>n = 20 | Prefill: 3,697.6 tok/s<br>Decode: 196.1 tok/s<br>n = 20 | Prefill: 3,607.9 tok/s<br>Decode: 154.8 tok/s<br>n = 20 | Prefill: 4,057.7 tok/s<br>Decode: 193.4 tok/s<br>n = 10 | Prefill: 4,054.6 tok/s<br>Decode: 170.6 tok/s<br>n = 10 | Prefill: 4,038.6 tok/s<br>Decode: 132.6 tok/s<br>n = 10 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.5, 4-bit MTP (greedy, code) | TensorFold 1.3.5, parallel 2 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 1,228.5 tok/s<br>Decode: 218.2 tok/s | Prefill: 2,814.7 tok/s<br>Decode: 215.6 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 2,911.4 tok/s<br>Decode: 212.3 tok/s | Prefill: 4,057.0 tok/s<br>Decode: 193.2 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## TFQ3 against 4-bit at the card's setup
 
 ELI5: A pair is one prompt on one TFQ3 start against the same prompt on one 4-bit start. Two starts each give 20 pairs a test. The two spread columns show how far two starts of one build differ, the yardstick for a real gap.

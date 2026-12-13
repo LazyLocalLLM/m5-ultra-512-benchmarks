@@ -6,6 +6,26 @@ ELI5: [Finding 30](../30_inkling2_mini_strata_0220) timed Inkling 2 Mini on Stra
 
 **Strata 0.2.20 read a 255,376-token prompt in 207.1 s, 1,234 tok/s, on Inkling 2 Mini with Strata's own SQ-20 pack. At 18,849 tokens it read in 6.0 s, 3,117 tok/s.** With the model's own sampler its DSpark drafter was slower than drafting off at every length, on 25 of 25 same-text pairs, as finding 30 found at 4K. On greedy code it was faster on 15 of 15 pairs where both replies ran full length, and on 19 of 25 over all replies. Middle of 5 runs each, 24 Nov 2026 SGT.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**strata-engine/Inkling-2-Mini-Strata**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Strata 0.2.20, DSpark drafter on, ctx 262144 (greedy, code) | Strata 0.2.20, DSpark drafter on, ctx 262144 (non-greedy, mixed text) | Strata 0.2.20, drafting off, ctx 262144 (greedy, code) | Strata 0.2.20, drafting off, ctx 262144 (non-greedy, mixed text) | Strata 0.2.20, DSpark drafter on, ctx 32768 (greedy, code) | Strata 0.2.20, DSpark drafter on, ctx 32768 (non-greedy, mixed text) | Strata 0.2.20, drafting off, ctx 32768 (greedy, code) | Strata 0.2.20, drafting off, ctx 32768 (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **16K** (`16,384`) `n = 5` | Prefill: 3,117.4 tok/s<br>Decode: 55.0 tok/s | Prefill: 2,870.2 tok/s<br>Decode: 34.1 tok/s | Prefill: 3,162.9 tok/s<br>Decode: 52.8 tok/s | Prefill: 3,103.7 tok/s<br>Decode: 51.9 tok/s | Prefill: 3,150.5 tok/s<br>Decode: 68.7 tok/s | Prefill: 3,072.8 tok/s<br>Decode: 32.5 tok/s | Prefill: 3,157.2 tok/s<br>Decode: 52.6 tok/s | Prefill: 3,089.6 tok/s<br>Decode: 51.9 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 2,722.4 tok/s<br>Decode: 53.1 tok/s | Prefill: 2,666.3 tok/s<br>Decode: 30.0 tok/s | Prefill: 2,737.2 tok/s<br>Decode: 44.0 tok/s | Prefill: 2,779.3 tok/s<br>Decode: 44.8 tok/s | not run | not run | not run | not run |
+| **64K** (`65,536`) `n = 5` | Prefill: 2,211.4 tok/s<br>Decode: 50.6 tok/s | Prefill: 2,210.8 tok/s<br>Decode: 22.6 tok/s | Prefill: 2,224.2 tok/s<br>Decode: 34.9 tok/s | Prefill: 2,229.6 tok/s<br>Decode: 34.7 tok/s | not run | not run | not run | not run |
+| **128K** (`131,072`) `n = 5` | Prefill: 1,579.9 tok/s<br>Decode: 33.0 tok/s | Prefill: 1,601.9 tok/s<br>Decode: 16.6 tok/s | Prefill: 1,587.9 tok/s<br>Decode: 23.5 tok/s | Prefill: 1,619.1 tok/s<br>Decode: 24.2 tok/s | not run | not run | not run | not run |
+| **192K** (`196,608`) `n = 5` | Prefill: 1,233.7 tok/s<br>Decode: 27.9 tok/s | Prefill: 1,253.3 tok/s<br>Decode: 12.2 tok/s | Prefill: 1,240.2 tok/s<br>Decode: 17.9 tok/s | Prefill: 1,281.1 tok/s<br>Decode: 18.6 tok/s | not run | not run | not run | not run |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Reading the prompt
 
 ELI5: Before it writes a word, the model has to read the whole prompt. Here is how long that took on new code.

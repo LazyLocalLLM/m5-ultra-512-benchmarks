@@ -17,6 +17,35 @@ Updated on 21 Nov 2026 at 13:52 SGT with two starts that have drafts off.
 - **Median** is the middle of 5 runs with the model's own sampler, mixed text, 512-token replies, 4K prompt.
 - **The two rows are different kinds of text.** Do not read the gap between them as a cost of thinking.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Hy4-flash, oQ4h**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.1, default depth, thinking server (greedy, code) | oMLX 0.8.1, default depth, thinking server (non-greedy, mixed text) | oMLX 0.8.1, MTP on, thinking off (greedy, code) | oMLX 0.8.1, MTP on, thinking off (non-greedy, mixed text) | oMLX 0.8.1, fixed depth 4 (greedy, code) | oMLX 0.8.1, fixed depth 6 (greedy, code) | oMLX 0.8.1, MTP off, thinking off (greedy, code) | oMLX 0.8.1, MTP off, thinking off (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,066.8 tok/s<br>Decode: 57.8 tok/s | not run | Prefill: 1,165.3 tok/s<br>Decode: 73.0 tok/s | not run | Prefill: 1,140.2 tok/s<br>Decode: 61.3 tok/s | Prefill: 1,167.5 tok/s<br>Decode: 60.5 tok/s | Prefill: 1,167.7 tok/s<br>Decode: 37.4 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,512.1 tok/s<br>Decode: 52.9 tok/s | Prefill: 1,483.7 tok/s<br>Decode: 54.0 tok/s | Prefill: 1,533.6 tok/s<br>Decode: 68.2 tok/s | Prefill: 1,501.6 tok/s<br>Decode: 53.7 tok/s | Prefill: 1,523.3 tok/s<br>Decode: 54.1 tok/s | Prefill: 1,535.6 tok/s<br>Decode: 50.2 tok/s | Prefill: 1,463.6 tok/s<br>Decode: 35.3 tok/s | Prefill: 1,498.7 tok/s<br>Decode: 35.5 tok/s |
+
+| Prompt (`n`) | oMLX 0.8.1, MTP off, thinking server (greedy, code) | oMLX 0.8.1, MTP off, thinking server (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,166.4 tok/s<br>Decode: 37.8 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,471.8 tok/s<br>Decode: 35.6 tok/s | Prefill: 1,509.0 tok/s<br>Decode: 35.5 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.1, default depth, thinking server (greedy, code) | oMLX 0.8.1, MTP on, thinking off (greedy, code) | oMLX 0.8.1, fixed depth 4 (greedy, code) | oMLX 0.8.1, fixed depth 6 (greedy, code) | oMLX 0.8.1, MTP off, thinking off (greedy, code) | oMLX 0.8.1, MTP off, thinking server (greedy, code) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,088.5 tok/s<br>Decode: 53.8 tok/s | Prefill: 1,088.7 tok/s<br>Decode: 75.6 tok/s | Prefill: 1,088.9 tok/s<br>Decode: 59.9 tok/s | Prefill: 1,089.1 tok/s<br>Decode: 53.5 tok/s | Prefill: 1,093.7 tok/s<br>Decode: 35.1 tok/s | Prefill: 1,096.5 tok/s<br>Decode: 35.2 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,534.1 tok/s<br>Decode: 54.4 tok/s | Prefill: 1,517.0 tok/s<br>Decode: 73.5 tok/s | Prefill: 1,537.3 tok/s<br>Decode: 58.2 tok/s | Prefill: 1,545.4 tok/s<br>Decode: 55.9 tok/s | Prefill: 1,528.3 tok/s<br>Decode: 35.5 tok/s | Prefill: 1,544.5 tok/s<br>Decode: 35.5 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for the two settings. One bar per setting and prompt size.

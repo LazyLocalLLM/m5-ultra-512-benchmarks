@@ -6,6 +6,39 @@ ELI5: Qwen4-35B-A3B is a small, quick model. It holds 35 billion numbers and use
 
 **Qwen4-35B-A3B oQ4e wrote 192.2 tok/s with its own sampler on mixed text at a 4K prompt, and 251.0 tok/s on greedy code at a 1K prompt. It read a 64K prompt in 6.76 s. With 8 users at once and drafts off it wrote 388.7 tok/s in total. oMLX 0.8.5, Mac Studio M5 Ultra 512 GB, max fans, thinking off, 5 timed runs a cell, 5 Dec 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen4 35B-A3B, oQ4e**
+
+Replies of 128 tokens.
+
+| Prompt | oMLX 0.8.5, INT8 activation prefill false, thinking off (non-greedy, mixed text) | oMLX 0.8.5, reading test (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 6,897.1 tok/s<br>Decode: 170.4 tok/s |
+| **16K** (`16,384`) | Prefill: 9,343.2 tok/s<br>Decode: 177.1 tok/s<br>n = 10 | Prefill: 10,986.5 tok/s<br>Decode: 163.6 tok/s<br>n = 5 |
+| **32K** (`32,768`) | Prefill: 10,408.7 tok/s<br>Decode: 172.3 tok/s<br>n = 10 | Prefill: 11,100.3 tok/s<br>Decode: 160.9 tok/s<br>n = 5 |
+| **64K** (`65,536`) | Prefill: 10,223.5 tok/s<br>Decode: 153.3 tok/s<br>n = 10 | Prefill: 10,907.7 tok/s<br>Decode: 148.9 tok/s<br>n = 5 |
+
+Replies of 512 tokens.
+
+| Prompt | oMLX 0.8.5, INT8 activation prefill false, thinking off (greedy, code) | oMLX 0.8.5, INT8 activation prefill false, thinking off (non-greedy, code) | oMLX 0.8.5, INT8 activation prefill false, thinking off (non-greedy, mixed text) | oMLX 0.8.5, thinking on (non-greedy, code) | oMLX 0.8.5, thinking on (non-greedy, mixed text) |
+|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 4,361.9 tok/s<br>Decode: 251.0 tok/s | not run | not run | not run | not run |
+| **4K** (`4,096`) | Prefill: 9,477.0 tok/s<br>Decode: 221.8 tok/s<br>n = 10 | Prefill: 8,855.8 tok/s<br>Decode: 208.3 tok/s<br>n = 10 | Prefill: 8,810.8 tok/s<br>Decode: 192.2 tok/s<br>n = 10 | Prefill: 8,974.3 tok/s<br>Decode: 200.9 tok/s<br>n = 5 | Prefill: 8,827.0 tok/s<br>Decode: 207.5 tok/s<br>n = 5 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.5, INT8 activation prefill false, thinking off (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 4,499.7 tok/s<br>Decode: 244.0 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 9,737.9 tok/s<br>Decode: 228.6 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## One user
 
 ELI5: Two fresh starts of the same server, same prompts. Each figure is the middle of all 10 timed runs, with the lowest and highest beside it. The model's own draft head (MTP) was on.

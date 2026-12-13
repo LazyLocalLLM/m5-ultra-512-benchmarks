@@ -16,6 +16,46 @@ ELI5: Thinking Machines released Inkling 2 Mini on 21 Nov 2026. It is a small mo
 - **Median** is the middle of 5 runs with the model's own sampler, mixed text, 512-token replies, 4K prompt.
 - **These are reasoning speeds.** A benchmark that counts only answer tokens will show other numbers.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.1, default depth (greedy, code) | oMLX 0.8.1, default depth (non-greedy, mixed text) | oMLX 0.8.1, DSpark draft off (greedy, code) | oMLX 0.8.1, DSpark draft off (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,584.9 tok/s<br>Decode: 79.9 tok/s | not run | Prefill: 1,574.7 tok/s<br>Decode: 55.2 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,862.7 tok/s<br>Decode: 80.4 tok/s | Prefill: 2,617.8 tok/s<br>Decode: 65.9 tok/s | Prefill: 2,957.8 tok/s<br>Decode: 54.4 tok/s | Prefill: 2,678.3 tok/s<br>Decode: 54.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.1, default depth (greedy, code) | oMLX 0.8.1, DSpark draft off (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,577.0 tok/s<br>Decode: 96.3 tok/s | Prefill: 1,588.4 tok/s<br>Decode: 54.5 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,813.5 tok/s<br>Decode: 80.1 tok/s | Prefill: 2,837.1 tok/s<br>Decode: 53.7 tok/s |
+
+**Inkling 2 Mini, oQ3e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.1 (greedy, code) | oMLX 0.8.1 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,568.1 tok/s<br>Decode: 94.0 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,866.7 tok/s<br>Decode: 81.5 tok/s | Prefill: 2,618.9 tok/s<br>Decode: 67.1 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.1 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,563.3 tok/s<br>Decode: 100.6 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,810.4 tok/s<br>Decode: 105.1 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for each setting. One bar per setting and prompt size.

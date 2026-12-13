@@ -6,6 +6,32 @@ ELI5: People quote one speed for a model, but the number moves with how you ask.
 
 **oMLX 0.8.0 wrote 71.2 tok/s on DeepSeek V4.1 Flash 1017 oQ4e-mtp at its default draft depth, greedy at temperature 0, code, 512-token replies, 1K prompt. The same server wrote 56.5 tok/s with the model's own sampler on mixed text at a 4K prompt. Deeper draft settings moved the greedy figure to between 65.8 and 78.7, and two starts at the same depth differed by as much as any gain. Mac Studio M5 Ultra 512 GB, one user, median of 5 runs, 20 Nov 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**DeepSeek V4.1 Flash 1017, oQ4e-mtp**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0, default ceiling (greedy, code) | oMLX 0.8.0, ceiling 5 (greedy, code) | oMLX 0.8.0, ceiling 8 (greedy, code) | oMLX 0.8.0, fixed depth 5 (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 916.4 tok/s<br>Decode: 58.2 tok/s | Prefill: 999.5 tok/s<br>Decode: 58.4 tok/s | Prefill: 949.6 tok/s<br>Decode: 55.8 tok/s | Prefill: 1,114.5 tok/s<br>Decode: 62.5 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,577.1 tok/s<br>Decode: 61.3 tok/s | Prefill: 2,861.5 tok/s<br>Decode: 58.9 tok/s | Prefill: 2,757.2 tok/s<br>Decode: 57.5 tok/s | Prefill: 2,856.8 tok/s<br>Decode: 55.5 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 3,736.8 tok/s<br>Decode: 55.4 tok/s | Prefill: 4,111.5 tok/s<br>Decode: 51.6 tok/s | Prefill: 4,064.3 tok/s<br>Decode: 52.4 tok/s | Prefill: 4,003.1 tok/s<br>Decode: 48.8 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0, default ceiling (greedy, code) | oMLX 0.8.0, default ceiling (non-greedy, mixed text) | oMLX 0.8.0, default ceiling (greedy, mixed text) | oMLX 0.8.0, ceiling 5 (greedy, code) | oMLX 0.8.0, ceiling 8 (greedy, code) | oMLX 0.8.0, fixed depth 5 (greedy, code) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 785.2 tok/s<br>Decode: 71.2 tok/s | not run | Prefill: 1,385.7 tok/s<br>Decode: 59.4 tok/s | Prefill: 866.4 tok/s<br>Decode: 73.3 tok/s | Prefill: 944.3 tok/s<br>Decode: 72.1 tok/s | Prefill: 943.5 tok/s<br>Decode: 78.7 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,430.8 tok/s<br>Decode: 69.5 tok/s | Prefill: 2,917.6 tok/s<br>Decode: 56.5 tok/s | not run | Prefill: 2,755.2 tok/s<br>Decode: 65.8 tok/s | Prefill: 2,703.9 tok/s<br>Decode: 76.4 tok/s | Prefill: 3,038.6 tok/s<br>Decode: 69.5 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 3,789.3 tok/s<br>Decode: 69.4 tok/s | not run | not run | Prefill: 3,912.2 tok/s<br>Decode: 66.8 tok/s | Prefill: 3,981.6 tok/s<br>Decode: 72.2 tok/s | Prefill: 3,966.0 tok/s<br>Decode: 69.1 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Two bars per prompt size, both at oMLX's default draft depth. Grey is the short reply and blue is the long reply.

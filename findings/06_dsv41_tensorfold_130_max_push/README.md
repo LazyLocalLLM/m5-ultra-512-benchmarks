@@ -8,6 +8,30 @@ ELI5: Finding 4 compared TensorFold 1.3.0 with the version before it. Here I tri
 
 Updated 20 Nov 2026 22:10 SGT with a second start at the defaults, run `dd80ad7aa9fa`. It wrote 75.6 tok/s on new code with replies of up to 2,048 tokens at 4K, 159.0 on the copy task at 1K and 107.4 counting.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**DeepSeek V4.1 Flash 1017, maker's files**
+
+Replies of 512 tokens.
+
+| Prompt | TensorFold 1.3.0, drafts at defaults (greedy, code) | TensorFold 1.3.0, TF_DSV41_TREE=2 (greedy, code) | TensorFold 1.3.0, TF_DSV41_TREE=4 (greedy, code) | TensorFold 1.3.0, TF_DSV41_SPEC_DRAFT=1 (greedy, code) | TensorFold 1.3.0, TF_DSV41_CODE_ACCEPT=1 (greedy, code) | TensorFold 1.3.0, TF_DSV41_LOOKUP_PLAN=1 (greedy, code) | TensorFold 1.3.0, TF_DSV41_DRAFT_DEPTH=8 (greedy, code) |
+|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 731.8 tok/s<br>Decode: 70.7 tok/s<br>n = 10 | Prefill: 706.7 tok/s<br>Decode: 69.7 tok/s<br>n = 5 | Prefill: 706.5 tok/s<br>Decode: 69.9 tok/s<br>n = 5 | Prefill: 730.4 tok/s<br>Decode: 73.8 tok/s<br>n = 5 | Prefill: 731.7 tok/s<br>Decode: 74.3 tok/s<br>n = 5 | Prefill: 733.1 tok/s<br>Decode: 75.4 tok/s<br>n = 5 | Prefill: 715.0 tok/s<br>Decode: 70.3 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 1,058.4 tok/s<br>Decode: 67.1 tok/s<br>n = 10 | Prefill: 1,050.4 tok/s<br>Decode: 64.2 tok/s<br>n = 5 | Prefill: 1,041.4 tok/s<br>Decode: 67.6 tok/s<br>n = 5 | Prefill: 1,052.6 tok/s<br>Decode: 68.3 tok/s<br>n = 5 | Prefill: 1,043.9 tok/s<br>Decode: 67.0 tok/s<br>n = 5 | Prefill: 1,075.7 tok/s<br>Decode: 67.6 tok/s<br>n = 5 | Prefill: 1,063.3 tok/s<br>Decode: 70.1 tok/s<br>n = 5 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0, drafts at defaults (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 10` | Prefill: 734.7 tok/s<br>Decode: 72.0 tok/s |
+| **4K** (`4,096`) `n = 10` | Prefill: 1,072.5 tok/s<br>Decode: 76.0 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: One setup and three questions. Grey is the model writing something new. The two blues are text the drafts can guess almost every time.

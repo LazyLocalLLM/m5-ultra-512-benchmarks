@@ -19,6 +19,96 @@ Runs of 20 and 21 Nov 2026 SGT. One server start per setting unless a line says 
 - **Median** is the middle of 5 runs with the model's own sampler, mixed text, 512-token replies, 4K prompt.
 - **Three of the four wrote reasoning text.** GLM-5.3, GLM-5.3 Flash and Inkling 2 Small think even when the request switches thinking off. Their speeds count every token written, reasoning included.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**GLM-5.3, 4-bit, draft head joined here**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0 (greedy, code) |
+|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 541.8 tok/s<br>Decode: 24.9 tok/s |
+| **16K** (`16,384`) `n = 5` | Prefill: 502.6 tok/s<br>Decode: 21.8 tok/s |
+| **110K** (`110,000`) `n = 1` | Prefill: 402.4 tok/s<br>Decode: 19.5 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0 (greedy, code) | oMLX 0.8.0 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 543.2 tok/s<br>Decode: 23.4 tok/s | Prefill: 646.9 tok/s<br>Decode: 25.0 tok/s |
+| **16K** (`16,384`) `n = 5` | Prefill: 502.7 tok/s<br>Decode: 22.4 tok/s | not run |
+
+**GLM-5.3 Flash, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0, default depth (greedy, code) | oMLX 0.8.0, default depth (non-greedy, mixed text) | oMLX 0.8.0, fixed depth 4 (greedy, code) | oMLX 0.8.0, fixed depth 5 (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,235.4 tok/s<br>Decode: 75.8 tok/s | not run | Prefill: 1,282.3 tok/s<br>Decode: 70.8 tok/s | Prefill: 1,285.4 tok/s<br>Decode: 64.3 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,934.7 tok/s<br>Decode: 69.8 tok/s | Prefill: 2,141.9 tok/s<br>Decode: 67.8 tok/s | Prefill: 2,071.9 tok/s<br>Decode: 71.6 tok/s | Prefill: 2,095.3 tok/s<br>Decode: 57.7 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0, default depth (greedy, code) | oMLX 0.8.0, fixed depth 4 (greedy, code) | oMLX 0.8.0, fixed depth 5 (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,275.2 tok/s<br>Decode: 80.2 tok/s | Prefill: 1,265.3 tok/s<br>Decode: 71.7 tok/s | Prefill: 1,304.8 tok/s<br>Decode: 64.4 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,062.3 tok/s<br>Decode: 74.7 tok/s | Prefill: 1,957.3 tok/s<br>Decode: 68.9 tok/s | Prefill: 2,100.7 tok/s<br>Decode: 60.5 tok/s |
+
+**Inkling 2 Small**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0, default depth (greedy, code) | oMLX 0.8.0, default depth (non-greedy, mixed text) | oMLX 0.8.0, fixed depth 4 (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 836.2 tok/s<br>Decode: 49.2 tok/s | not run | Prefill: 862.0 tok/s<br>Decode: 47.4 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,268.7 tok/s<br>Decode: 44.8 tok/s | Prefill: 1,199.4 tok/s<br>Decode: 42.2 tok/s | Prefill: 1,283.9 tok/s<br>Decode: 45.0 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0, default depth (greedy, code) | oMLX 0.8.0, fixed depth 4 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 835.4 tok/s<br>Decode: 51.6 tok/s | Prefill: 844.0 tok/s<br>Decode: 51.8 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,252.0 tok/s<br>Decode: 48.6 tok/s | Prefill: 1,240.5 tok/s<br>Decode: 50.4 tok/s |
+
+**Qwen3.8 Flash Next, full**
+
+Replies of 512 tokens.
+
+| Prompt | oMLX 0.8.0, default depth (greedy, code) | oMLX 0.8.0, default depth (non-greedy, mixed text) | oMLX 0.8.0, fixed depth 4 (greedy, code) | oMLX 0.8.0, fixed depth 4 (non-greedy, mixed text) | oMLX 0.8.0, fixed depth 5 (greedy, code) |
+|---|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,485.8 tok/s<br>Decode: 44.0 tok/s<br>n = 10 | not run | Prefill: 1,500.0 tok/s<br>Decode: 47.0 tok/s<br>n = 10 | not run | Prefill: 1,509.7 tok/s<br>Decode: 47.4 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 3,232.2 tok/s<br>Decode: 45.9 tok/s<br>n = 10 | Prefill: 3,116.0 tok/s<br>Decode: 33.2 tok/s<br>n = 5 | Prefill: 3,218.0 tok/s<br>Decode: 52.4 tok/s<br>n = 10 | Prefill: 3,027.8 tok/s<br>Decode: 33.6 tok/s<br>n = 5 | Prefill: 3,197.6 tok/s<br>Decode: 52.3 tok/s<br>n = 5 |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | oMLX 0.8.0, default depth (greedy, code) | oMLX 0.8.0, fixed depth 4 (greedy, code) | oMLX 0.8.0, fixed depth 5 (greedy, code) | oMLX 0.8.0, fixed depth 6 (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 1,469.3 tok/s<br>Decode: 49.4 tok/s<br>n = 10 | Prefill: 1,468.5 tok/s<br>Decode: 53.6 tok/s<br>n = 10 | Prefill: 1,482.9 tok/s<br>Decode: 55.4 tok/s<br>n = 5 | Prefill: 1,488.3 tok/s<br>Decode: 55.1 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 3,214.3 tok/s<br>Decode: 48.7 tok/s<br>n = 10 | Prefill: 3,212.6 tok/s<br>Decode: 53.5 tok/s<br>n = 10 | Prefill: 3,224.9 tok/s<br>Decode: 54.1 tok/s<br>n = 5 | Prefill: 3,188.0 tok/s<br>Decode: 55.0 tok/s<br>n = 5 |
+
+**GLM-5.3, 4-bit**
+
+Replies of 128 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0 (greedy, code) |
+|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 544.4 tok/s<br>Decode: 24.5 tok/s |
+| **16K** (`16,384`) `n = 5` | Prefill: 509.7 tok/s<br>Decode: 24.4 tok/s |
+| **110K** (`110,000`) `n = 5` | Prefill: 411.1 tok/s<br>Decode: 21.8 tok/s |
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.0 (greedy, code) | oMLX 0.8.0 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 549.5 tok/s<br>Decode: 24.6 tok/s | Prefill: 645.7 tok/s<br>Decode: 24.5 tok/s |
+| **16K** (`16,384`) `n = 5` | Prefill: 509.7 tok/s<br>Decode: 24.4 tok/s | not run |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The top speed on new code for the three models that ran long replies. One bar per model and prompt size.

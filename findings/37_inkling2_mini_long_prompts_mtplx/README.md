@@ -8,6 +8,28 @@ ELI5: [Finding 29](../29_inkling2_mini_mtplx_2132) timed Inkling 2 Mini on MTPLX
 
 **MTPLX 2.13.2 read a 988,698-token prompt in 860.8 s, about 14 minutes, then wrote 29.0 tok/s with Inkling 2 Mini's draft head on.** With the head off it read for 908.3 s and wrote 21.9. Greedy code, middle of 3 runs each, 24 Nov 2026 SGT. At 18,852 tokens the same arms wrote 122.3 and 85.3.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | MTPLX 2.13.2, defaults, ctx 262144 (greedy, code) | MTPLX 2.13.2, defaults, ctx 262144 (non-greedy, mixed text) | MTPLX 2.13.2, --no-mtp, ctx 262144 (greedy, code) | MTPLX 2.13.2, --no-mtp, ctx 262144 (non-greedy, mixed text) | MTPLX 2.13.2, defaults, ctx 1048576 (greedy, code) | MTPLX 2.13.2, defaults, ctx 1048576 (non-greedy, mixed text) | MTPLX 2.13.2, --no-mtp, ctx 1048576 (greedy, code) |
+|---|---|---|---|---|---|---|---|
+| **16K** (`16,384`) `n = 5` | Prefill: 4,908.1 tok/s<br>Decode: 122.3 tok/s | Prefill: 4,770.3 tok/s<br>Decode: 113.4 tok/s | Prefill: 4,854.1 tok/s<br>Decode: 85.3 tok/s | Prefill: 4,818.6 tok/s<br>Decode: 73.1 tok/s | not run | not run | not run |
+| **32K** (`32,768`) `n = 5` | Prefill: 4,698.2 tok/s<br>Decode: 107.4 tok/s | Prefill: 4,643.9 tok/s<br>Decode: 110.0 tok/s | Prefill: 4,897.7 tok/s<br>Decode: 79.3 tok/s | Prefill: 4,681.5 tok/s<br>Decode: 67.0 tok/s | not run | not run | not run |
+| **64K** (`65,536`) `n = 5` | Prefill: 4,173.9 tok/s<br>Decode: 98.6 tok/s | Prefill: 4,134.3 tok/s<br>Decode: 95.8 tok/s | Prefill: 4,144.6 tok/s<br>Decode: 71.0 tok/s | Prefill: 4,194.4 tok/s<br>Decode: 63.3 tok/s | not run | not run | not run |
+| **128K** (`131,072`) `n = 5` | Prefill: 3,322.2 tok/s<br>Decode: 85.6 tok/s | Prefill: 3,363.0 tok/s<br>Decode: 77.1 tok/s | Prefill: 3,387.8 tok/s<br>Decode: 58.4 tok/s | Prefill: 3,471.0 tok/s<br>Decode: 52.5 tok/s | not run | not run | not run |
+| **192K** (`196,608`) `n = 5` | Prefill: 2,777.7 tok/s<br>Decode: 75.3 tok/s | Prefill: 2,828.3 tok/s<br>Decode: 68.1 tok/s | Prefill: 2,817.5 tok/s<br>Decode: 49.3 tok/s | Prefill: 2,900.9 tok/s<br>Decode: 46.8 tok/s | not run | not run | not run |
+| **384K** (`393,216`) `n = 3` | not run | not run | not run | not run | Prefill: 1,839.9 tok/s<br>Decode: 47.6 tok/s | Prefill: 1,876.7 tok/s<br>Decode: 43.5 tok/s | Prefill: 1,769.3 tok/s<br>Decode: 34.3 tok/s |
+| **768K** (`786,432`) `n = 3` | not run | not run | not run | not run | Prefill: 1,148.6 tok/s<br>Decode: 29.0 tok/s | Prefill: 1,148.0 tok/s<br>Decode: 26.3 tok/s | Prefill: 1,088.5 tok/s<br>Decode: 21.9 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Greedy code, the max
 
 ELI5: Temperature 0 on new code. This is the fastest case, so it is the max.

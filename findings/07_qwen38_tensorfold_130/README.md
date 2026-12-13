@@ -6,6 +6,88 @@ ELI5: TensorFold 1.3.0 came out on 20 Nov 2026. I ran the two Qwen builds it ser
 
 **TensorFold 1.3.0 wrote 331.3 tok/s on Qwen3.8 27B 4-bit while writing new code, greedy at temperature 0, with its DFlash2 drafter and replies of up to 2,048 tokens at a 1K prompt. `mlx-lm` 0.32.2 wrote 45.1 on the same weights and the same test, so TensorFold is 7.3 times `mlx-lm`. With the model's own sampler on mixed text at 4K it wrote 148.2 against 43.6, which is 3.4 times. Copying code out of the prompt it wrote 824.0 tok/s with 2,048-token replies. Qwen3.8 Flash Next 4-bit wrote 204.4 on new code, 126.7 sampled and 292.2 on the same copy task. One server start per setting. Mac Studio M5 Ultra 512 GB, one user, median of 5 runs, 20 Nov 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Qwen3.8 27B, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0, defaults (greedy, code) | TensorFold 1.3.0, defaults (non-greedy, mixed text) | TensorFold 1.3.0, TF_MTP_DRAFTS=8 (greedy, code) | TensorFold 1.3.0, TF_MTP_DRAFTS=15 (greedy, code) | TensorFold 1.3.0, TF_Q27_COPY_ROWS=0 (greedy, code) | TensorFold 1.3.0, TF_Q27_COPY_ROWS=96 (greedy, code) | TensorFold 1.2.8, defaults (greedy, code) | TensorFold 1.2.8, defaults (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,812.7 tok/s<br>Decode: 227.0 tok/s | not run | Prefill: 1,813.9 tok/s<br>Decode: 241.0 tok/s | Prefill: 1,808.5 tok/s<br>Decode: 243.4 tok/s | Prefill: 1,810.9 tok/s<br>Decode: 246.8 tok/s | Prefill: 1,813.4 tok/s<br>Decode: 234.0 tok/s | Prefill: 1,818.9 tok/s<br>Decode: 241.3 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,870.4 tok/s<br>Decode: 206.2 tok/s | Prefill: 1,795.9 tok/s<br>Decode: 148.2 tok/s | Prefill: 1,866.4 tok/s<br>Decode: 206.1 tok/s | Prefill: 1,864.8 tok/s<br>Decode: 242.8 tok/s | Prefill: 1,865.1 tok/s<br>Decode: 214.1 tok/s | Prefill: 1,864.9 tok/s<br>Decode: 222.1 tok/s | Prefill: 1,869.9 tok/s<br>Decode: 239.9 tok/s | Prefill: 1,780.1 tok/s<br>Decode: 143.3 tok/s |
+
+| Prompt (`n`) | TensorFold 1.2.8, TF_MTP_DRAFTS=8 (greedy, code) | TensorFold 1.2.8, TF_MTP_DRAFTS=15 (greedy, code) | TensorFold 1.2.8, TF_Q27_COPY_ROWS=0 (greedy, code) | TensorFold 1.2.8, TF_Q27_COPY_ROWS=96 (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,816.1 tok/s<br>Decode: 268.5 tok/s | Prefill: 1,815.9 tok/s<br>Decode: 240.6 tok/s | Prefill: 1,810.3 tok/s<br>Decode: 237.9 tok/s | Prefill: 1,807.9 tok/s<br>Decode: 244.5 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,864.3 tok/s<br>Decode: 211.8 tok/s | Prefill: 1,864.4 tok/s<br>Decode: 222.5 tok/s | Prefill: 1,865.4 tok/s<br>Decode: 202.1 tok/s | Prefill: 1,832.1 tok/s<br>Decode: 219.9 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0, defaults (greedy, code) | TensorFold 1.3.0, TF_MTP_DRAFTS=8 (greedy, code) | TensorFold 1.3.0, TF_MTP_DRAFTS=15 (greedy, code) | TensorFold 1.3.0, TF_Q27_COPY_ROWS=0 (greedy, code) | TensorFold 1.3.0, TF_Q27_COPY_ROWS=96 (greedy, code) | TensorFold 1.2.8, defaults (greedy, code) | TensorFold 1.2.8, TF_MTP_DRAFTS=8 (greedy, code) | TensorFold 1.2.8, TF_MTP_DRAFTS=15 (greedy, code) |
+|---|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,804.2 tok/s<br>Decode: 331.3 tok/s | Prefill: 1,800.5 tok/s<br>Decode: 325.2 tok/s | Prefill: 1,801.4 tok/s<br>Decode: 322.4 tok/s | Prefill: 1,778.0 tok/s<br>Decode: 320.9 tok/s | Prefill: 1,782.0 tok/s<br>Decode: 327.8 tok/s | Prefill: 1,800.7 tok/s<br>Decode: 317.1 tok/s | Prefill: 1,799.1 tok/s<br>Decode: 322.9 tok/s | Prefill: 1,795.3 tok/s<br>Decode: 325.7 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,792.3 tok/s<br>Decode: 250.8 tok/s | Prefill: 1,713.3 tok/s<br>Decode: 239.6 tok/s | Prefill: 1,706.6 tok/s<br>Decode: 256.7 tok/s | Prefill: 1,749.8 tok/s<br>Decode: 266.4 tok/s | Prefill: 1,772.1 tok/s<br>Decode: 221.2 tok/s | Prefill: 1,863.2 tok/s<br>Decode: 243.3 tok/s | Prefill: 1,712.4 tok/s<br>Decode: 242.3 tok/s | Prefill: 1,721.0 tok/s<br>Decode: 251.6 tok/s |
+
+| Prompt (`n`) | TensorFold 1.2.8, TF_Q27_COPY_ROWS=0 (greedy, code) | TensorFold 1.2.8, TF_Q27_COPY_ROWS=96 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,794.2 tok/s<br>Decode: 325.4 tok/s | Prefill: 1,805.5 tok/s<br>Decode: 325.1 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,736.0 tok/s<br>Decode: 262.7 tok/s | Prefill: 1,837.4 tok/s<br>Decode: 258.1 tok/s |
+
+**Qwen3.8 27B, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-lm 0.32.2 (greedy, code) | mlx-lm 0.32.2 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,584.5 tok/s<br>Decode: 45.2 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,845.9 tok/s<br>Decode: 44.3 tok/s | Prefill: 1,779.8 tok/s<br>Decode: 43.6 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | mlx-lm 0.32.2 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,568.4 tok/s<br>Decode: 45.1 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,834.0 tok/s<br>Decode: 44.2 tok/s |
+
+**Qwen3.8 Flash Next, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0, defaults (greedy, code) | TensorFold 1.3.0, defaults (non-greedy, mixed text) | TensorFold 1.3.0, TF_FLASHNEXT_DRAFTS_GREEDY=12 (greedy, code) | TensorFold 1.3.0, TF_FLASHNEXT_DRAFTS_GREEDY=15 (greedy, code) | TensorFold 1.3.0, TF_FLASHNEXT_DRAFTS_GREEDY=15 and TF_FLASHNEXT_GREEDY_WIDE=8 (greedy, code) |
+|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,707.3 tok/s<br>Decode: 174.1 tok/s | not run | Prefill: 2,715.4 tok/s<br>Decode: 174.0 tok/s | Prefill: 2,711.8 tok/s<br>Decode: 170.1 tok/s | Prefill: 2,712.3 tok/s<br>Decode: 177.9 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,084.9 tok/s<br>Decode: 194.4 tok/s | Prefill: 4,046.5 tok/s<br>Decode: 126.7 tok/s | Prefill: 4,052.9 tok/s<br>Decode: 177.7 tok/s | Prefill: 4,058.0 tok/s<br>Decode: 174.5 tok/s | Prefill: 4,051.8 tok/s<br>Decode: 175.7 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0, defaults (greedy, code) | TensorFold 1.3.0, TF_FLASHNEXT_DRAFTS_GREEDY=12 (greedy, code) | TensorFold 1.3.0, TF_FLASHNEXT_DRAFTS_GREEDY=15 (greedy, code) | TensorFold 1.3.0, TF_FLASHNEXT_DRAFTS_GREEDY=15 and TF_FLASHNEXT_GREEDY_WIDE=8 (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,704.4 tok/s<br>Decode: 204.4 tok/s | Prefill: 2,714.1 tok/s<br>Decode: 195.8 tok/s | Prefill: 2,713.4 tok/s<br>Decode: 193.3 tok/s | Prefill: 2,708.0 tok/s<br>Decode: 195.0 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 4,072.3 tok/s<br>Decode: 195.2 tok/s | Prefill: 4,074.5 tok/s<br>Decode: 195.4 tok/s | Prefill: 4,073.0 tok/s<br>Decode: 193.5 tok/s | Prefill: 4,068.6 tok/s<br>Decode: 206.3 tok/s |
+
+**Qwen3.8 Flash Next, 6-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0 (greedy, code) | TensorFold 1.3.0 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,481.7 tok/s<br>Decode: 188.2 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,845.6 tok/s<br>Decode: 184.9 tok/s | Prefill: 3,825.2 tok/s<br>Decode: 117.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.0 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,482.0 tok/s<br>Decode: 193.0 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,848.6 tok/s<br>Decode: 191.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: Qwen3.8 27B on the same weights. Grey is Apple's `mlx-lm` writing new code. Dark blue is TensorFold on the same task. Light blue is TensorFold copying the prompt, which is a ceiling and not real work.

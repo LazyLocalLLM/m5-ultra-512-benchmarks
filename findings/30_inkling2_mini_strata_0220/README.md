@@ -24,6 +24,46 @@ ELI5: Strata 0.2.20 came out on 23 Nov 2026 at 07:20 SGT with a new engine for I
 - **Every reply is answer text.** Strata serves Inkling 2 Mini with reasoning effort "none" only, by its source (`inkling_family.HAS_THINKING` is False). A check request streamed 449 characters, all in the answer field, and none as reasoning. Read back, the short replies answer directly, such as "This text is a set of instructions for a Rust programming exercise".
 - **No `mlx-lm` multiple.** `mlx-lm` 0.32.2 has no Inkling 2 model. Drafting off is the baseline.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**Inkling 2 Mini, SQ-20**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Strata 0.2.20, no draft table yet (greedy, code) | Strata 0.2.20, no draft table yet (non-greedy, mixed text) | Strata 0.2.20, reads the table it learned (greedy, code) | Strata 0.2.20, reads the table it learned (non-greedy, mixed text) | Strata 0.2.20, drafting off (greedy, code) | Strata 0.2.20, drafting off (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,998.7 tok/s<br>Decode: 93.8 tok/s | not run | Prefill: 3,005.3 tok/s<br>Decode: 90.0 tok/s | not run | Prefill: 2,985.6 tok/s<br>Decode: 61.6 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,359.2 tok/s<br>Decode: 77.3 tok/s | Prefill: 3,382.5 tok/s<br>Decode: 38.4 tok/s | Prefill: 3,359.7 tok/s<br>Decode: 99.4 tok/s | Prefill: 3,383.1 tok/s<br>Decode: 37.7 tok/s | Prefill: 3,373.8 tok/s<br>Decode: 59.3 tok/s | Prefill: 3,396.6 tok/s<br>Decode: 59.3 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Strata 0.2.20, no draft table yet (greedy, code) | Strata 0.2.20, reads the table it learned (greedy, code) | Strata 0.2.20, drafting off (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 3,000.5 tok/s<br>Decode: 105.5 tok/s | Prefill: 3,005.2 tok/s<br>Decode: 105.8 tok/s | Prefill: 2,984.7 tok/s<br>Decode: 61.5 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,362.2 tok/s<br>Decode: 72.3 tok/s | Prefill: 3,360.5 tok/s<br>Decode: 106.1 tok/s | Prefill: 3,375.1 tok/s<br>Decode: 59.1 tok/s |
+
+**Inkling 2 Mini, UD-Q8_K_XL**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | Strata 0.2.20 (greedy, code) | Strata 0.2.20 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,829.9 tok/s<br>Decode: 60.3 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,195.5 tok/s<br>Decode: 58.1 tok/s | Prefill: 3,216.4 tok/s<br>Decode: 58.2 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | Strata 0.2.20 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,834.9 tok/s<br>Decode: 60.1 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,193.7 tok/s<br>Decode: 58.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The same pack with Strata's drafter off and on. Greedy code gains, and the model's own sampler loses.

@@ -6,6 +6,126 @@ ELI5: I ran ten popular open-weight model builds on one Mac, each at the best se
 
 **Qwen3.8 Flash Next 4-bit was the fastest of the models scoring 28 or more on the Artificial Analysis Intelligence Index. It wrote 124.1 tok/s at a 128K prompt and 93.2 at 1M. DeepSeek V4.1 Flash 1017 has the top index score of the ten and wrote 55.0 to 58.3 tok/s at every prompt length from 4K to 1M. Both scores are with thinking on, and I timed both models with thinking off. Mac Studio M5 Ultra 512 GB, one user, median of 5 runs up to 128K and of 3 at 512K and 1M, 16 to 18 Nov 2026.**
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**DeepSeek V4.1 Flash 1017, Lossless**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.2, long-context warm-up (non-greedy, mixed text) | mlx-serve 26.11.2, ctx 131072 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 2,851.8 tok/s<br>Decode: 58.3 tok/s |
+| **32K** (`32,768`) `n = 5` | not run | Prefill: 3,828.3 tok/s<br>Decode: 57.0 tok/s |
+| **126K** (`126,000`) `n = 5` | not run | Prefill: 3,141.0 tok/s<br>Decode: 56.3 tok/s |
+| **512K** (`524,288`) `n = 3` | Prefill: 2,463.8 tok/s<br>Decode: 55.0 tok/s | not run |
+| **1M** (`1,040,000`) `n = 3` | Prefill: 1,642.7 tok/s<br>Decode: 55.3 tok/s | not run |
+
+**GLM-5.3, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.7.3 (non-greedy, mixed text) |
+|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 645.7 tok/s<br>Decode: 24.3 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 465.4 tok/s<br>Decode: 23.7 tok/s |
+| **128K** (`131,072`) `n = 5` | Prefill: 402.0 tok/s<br>Decode: 21.0 tok/s |
+
+**GLM-5.3 Flash, 6-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.7.3, long-context warm-up (non-greedy, mixed text) | oMLX 0.7.3 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 1,858.8 tok/s<br>Decode: 57.8 tok/s |
+| **32K** (`32,768`) `n = 5` | not run | Prefill: 1,925.6 tok/s<br>Decode: 55.1 tok/s |
+| **128K** (`131,072`) `n = 5` | not run | Prefill: 1,535.3 tok/s<br>Decode: 52.9 tok/s |
+| **512K** (`524,288`) `n = 3` | Prefill: 1,638.9 tok/s<br>Decode: 48.1 tok/s | not run |
+| **1M** (`1,048,000`) `n = 3` | Prefill: 1,325.8 tok/s<br>Decode: 38.7 tok/s | not run |
+
+**GLM-5.3 Flash, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.7.3, long-context warm-up (non-greedy, mixed text) | oMLX 0.7.3 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 2,172.9 tok/s<br>Decode: 68.8 tok/s |
+| **32K** (`32,768`) `n = 5` | not run | Prefill: 2,249.1 tok/s<br>Decode: 70.0 tok/s |
+| **128K** (`131,072`) `n = 5` | not run | Prefill: 2,136.3 tok/s<br>Decode: 65.6 tok/s |
+| **512K** (`524,288`) `n = 3` | Prefill: 1,794.1 tok/s<br>Decode: 54.6 tok/s | not run |
+| **1M** (`1,048,000`) `n = 3` | Prefill: 1,478.0 tok/s<br>Decode: 45.2 tok/s | not run |
+
+**Inkling 2 Small**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX main 624cff0e (non-greedy, mixed text) |
+|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 1,176.4 tok/s<br>Decode: 41.3 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 1,115.1 tok/s<br>Decode: 39.1 tok/s |
+| **128K** (`131,072`) `n = 5` | Prefill: 648.3 tok/s<br>Decode: 26.1 tok/s |
+
+**Qwen3.8 27B, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.2.8 (non-greedy, mixed text) |
+|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 1,863.1 tok/s<br>Decode: 154.2 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 1,679.9 tok/s<br>Decode: 112.2 tok/s |
+| **128K** (`131,072`) `n = 5` | Prefill: 990.5 tok/s<br>Decode: 78.5 tok/s |
+
+**Qwen3.8 27B, full**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.2 (non-greedy, mixed text) |
+|---|---|
+| **4K** (`4,096`) `n = 5` | Prefill: 1,866.9 tok/s<br>Decode: 8.8 tok/s |
+| **32K** (`32,768`) `n = 5` | Prefill: 1,617.7 tok/s<br>Decode: 8.8 tok/s |
+| **128K** (`131,072`) `n = 5` | Prefill: 1,127.5 tok/s<br>Decode: 9.2 tok/s |
+
+**Qwen3.8 Flash Next, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.2.8, long-context warm-up (non-greedy, mixed text) | TensorFold 1.2.8, ctx 1048576 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 4,046.2 tok/s<br>Decode: 129.2 tok/s |
+| **32K** (`32,768`) `n = 5` | not run | Prefill: 4,482.6 tok/s<br>Decode: 122.3 tok/s |
+| **128K** (`131,072`) `n = 5` | not run | Prefill: 4,226.2 tok/s<br>Decode: 124.1 tok/s |
+| **512K** (`524,288`) `n = 3` | Prefill: 3,441.1 tok/s<br>Decode: 109.6 tok/s | not run |
+| **940K** (`940,000`) `n = 3` | Prefill: 2,529.3 tok/s<br>Decode: 93.2 tok/s | not run |
+
+**Qwen3.8 Flash Next, 6-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.2.8, long-context warm-up (non-greedy, mixed text) | TensorFold 1.2.8, ctx 1048576 (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 3,821.0 tok/s<br>Decode: 114.0 tok/s |
+| **32K** (`32,768`) `n = 5` | not run | Prefill: 4,217.6 tok/s<br>Decode: 116.0 tok/s |
+| **128K** (`131,072`) `n = 5` | not run | Prefill: 3,786.5 tok/s<br>Decode: 107.7 tok/s |
+| **512K** (`524,288`) `n = 3` | Prefill: 3,046.0 tok/s<br>Decode: 102.1 tok/s | not run |
+| **940K** (`940,000`) `n = 3` | Prefill: 2,331.7 tok/s<br>Decode: 85.4 tok/s | not run |
+
+**Qwen3.8 Flash Next, full**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.7.3, long-context warm-up (non-greedy, mixed text) | oMLX 0.7.3, one slot (non-greedy, mixed text) |
+|---|---|---|
+| **4K** (`4,096`) `n = 5` | not run | Prefill: 3,076.8 tok/s<br>Decode: 34.9 tok/s |
+| **32K** (`32,768`) `n = 5` | not run | Prefill: 3,576.4 tok/s<br>Decode: 34.9 tok/s |
+| **128K** (`131,072`) `n = 5` | not run | Prefill: 3,711.0 tok/s<br>Decode: 29.9 tok/s |
+| **512K** (`524,288`) `n = 3` | Prefill: 3,223.9 tok/s<br>Decode: 27.7 tok/s | not run |
+| **940K** (`940,000`) `n = 3` | Prefill: 2,705.6 tok/s<br>Decode: 25.6 tok/s | not run |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Charts
 
 ELI5: Four pictures of the same results. How fast each model reads and writes as the prompt grows, how long you wait at 1M, and how much memory it takes.

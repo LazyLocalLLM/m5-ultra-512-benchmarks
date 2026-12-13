@@ -23,6 +23,78 @@ ELI5: oMLX 0.8.3 came out on 23 Nov 2026 at 02:23 SGT. Its notes call it an opti
 - **The thinking-off max is the latest of two starts.** The first wrote 107.9.
 - **Inkling 2 Small was not rerun.** Its build is parked on an external drive. Its line stays on 0.8.2.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**GLM-5.3 Flash, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3 (greedy, code) | oMLX 0.8.3 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,232.4 tok/s<br>Decode: 76.3 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,992.2 tok/s<br>Decode: 69.7 tok/s | Prefill: 2,173.5 tok/s<br>Decode: 70.1 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,313.7 tok/s<br>Decode: 77.4 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,098.0 tok/s<br>Decode: 73.6 tok/s |
+
+**Hy4-flash, oQ4h**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3 (greedy, code) | oMLX 0.8.3 (non-greedy, mixed text) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,541.9 tok/s<br>Decode: 65.4 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,237.2 tok/s<br>Decode: 66.2 tok/s | Prefill: 2,302.3 tok/s<br>Decode: 49.8 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3 (greedy, code) |
+|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,563.6 tok/s<br>Decode: 72.4 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,203.5 tok/s<br>Decode: 76.2 tok/s |
+
+**Qwen3.8 Flash Next, full**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3, default depth (greedy, code) | oMLX 0.8.3, default depth (non-greedy, mixed text) | oMLX 0.8.3, fixed depth 4 (greedy, code) | oMLX 0.8.3, fixed depth 4 (non-greedy, mixed text) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,509.7 tok/s<br>Decode: 44.4 tok/s | not run | Prefill: 1,485.3 tok/s<br>Decode: 48.2 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,239.3 tok/s<br>Decode: 46.1 tok/s | Prefill: 3,041.2 tok/s<br>Decode: 34.4 tok/s | Prefill: 3,210.4 tok/s<br>Decode: 51.9 tok/s | Prefill: 3,001.8 tok/s<br>Decode: 32.4 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3, default depth (greedy, code) | oMLX 0.8.3, fixed depth 4 (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,435.3 tok/s<br>Decode: 49.0 tok/s | Prefill: 1,514.9 tok/s<br>Decode: 54.5 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,229.3 tok/s<br>Decode: 49.1 tok/s | Prefill: 3,203.9 tok/s<br>Decode: 51.1 tok/s |
+
+**Inkling 2 Mini, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | oMLX 0.8.3, default thinking effort (greedy, code) | oMLX 0.8.3, default thinking effort (non-greedy, mixed text) | oMLX 0.8.3, default depth, thinking switched off (greedy, code) | oMLX 0.8.3, default depth, thinking switched off (non-greedy, mixed text) | oMLX 0.8.3, DSpark draft off (greedy, code) |
+|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 2,144.0 tok/s<br>Decode: 100.5 tok/s | not run | Prefill: 2,149.6 tok/s<br>Decode: 95.5 tok/s | not run | Prefill: 2,173.3 tok/s<br>Decode: 63.4 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,270.1 tok/s<br>Decode: 96.0 tok/s | Prefill: 3,151.7 tok/s<br>Decode: 83.3 tok/s | Prefill: 3,288.0 tok/s<br>Decode: 89.1 tok/s | Prefill: 3,136.2 tok/s<br>Decode: 80.1 tok/s | Prefill: 3,336.3 tok/s<br>Decode: 62.6 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt | oMLX 0.8.3, default thinking effort (greedy, code) | oMLX 0.8.3, default depth, thinking switched off (greedy, code) | oMLX 0.8.3, DSpark draft off (greedy, code) |
+|---|---|---|---|
+| **1K** (`1,024`) | Prefill: 2,148.2 tok/s<br>Decode: 108.1 tok/s<br>n = 5 | Prefill: 2,118.1 tok/s<br>Decode: 105.1 tok/s<br>n = 10 | Prefill: 2,128.9 tok/s<br>Decode: 62.4 tok/s<br>n = 5 |
+| **4K** (`4,096`) | Prefill: 3,257.6 tok/s<br>Decode: 102.0 tok/s<br>n = 5 | Prefill: 3,222.5 tok/s<br>Decode: 93.0 tok/s<br>n = 10 | Prefill: 3,280.7 tok/s<br>Decode: 61.6 tok/s<br>n = 5 |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The same test on 0.8.3 and on 0.8.2. One pair of bars a line.

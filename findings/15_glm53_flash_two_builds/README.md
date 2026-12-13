@@ -18,6 +18,46 @@ ELI5: A model can be stored at 4 bits a weight everywhere, or with some parts ke
 - **No drafts** is the middle of 5 greedy runs on new code with drafts off, 512-token replies, 1K prompt.
 - **Compare builds inside one engine.** TensorFold's replies were answer text and oMLX's were reasoning text, so a row of one engine is not a like for like with a row of the other.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**GLM-5.3 Flash, 4-bit**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2, no drafts (greedy, code) | TensorFold 1.3.2, MTP drafts (greedy, code) | TensorFold 1.3.2, MTP drafts (non-greedy, mixed text) | oMLX 0.8.1, MTP off (greedy, code) | oMLX 0.8.1, MTP on (greedy, code) | oMLX 0.8.1, MTP on (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,638.7 tok/s<br>Decode: 73.4 tok/s | Prefill: 1,632.3 tok/s<br>Decode: 101.5 tok/s | not run | Prefill: 1,406.0 tok/s<br>Decode: 72.5 tok/s | Prefill: 1,354.8 tok/s<br>Decode: 88.9 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,095.4 tok/s<br>Decode: 73.1 tok/s | Prefill: 2,088.2 tok/s<br>Decode: 98.6 tok/s | Prefill: 2,086.2 tok/s<br>Decode: 80.9 tok/s | Prefill: 2,083.1 tok/s<br>Decode: 68.9 tok/s | Prefill: 2,163.3 tok/s<br>Decode: 83.5 tok/s | Prefill: 2,234.3 tok/s<br>Decode: 76.8 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2, MTP drafts (greedy, code) | oMLX 0.8.1, MTP on (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,608.3 tok/s<br>Decode: 101.4 tok/s | Prefill: 1,343.3 tok/s<br>Decode: 82.3 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,013.3 tok/s<br>Decode: 102.0 tok/s | Prefill: 2,166.2 tok/s<br>Decode: 85.1 tok/s |
+
+**GLM-5.3 Flash, oQ4e**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2, no drafts (greedy, code) | TensorFold 1.3.2, MTP drafts (greedy, code) | TensorFold 1.3.2, MTP drafts (non-greedy, mixed text) | oMLX 0.8.1, MTP off (greedy, code) | oMLX 0.8.1, MTP on (greedy, code) | oMLX 0.8.1, MTP on (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,601.5 tok/s<br>Decode: 50.9 tok/s | Prefill: 1,568.8 tok/s<br>Decode: 74.6 tok/s | not run | Prefill: 1,309.5 tok/s<br>Decode: 51.7 tok/s | Prefill: 1,300.0 tok/s<br>Decode: 80.7 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,060.7 tok/s<br>Decode: 50.9 tok/s | Prefill: 2,006.0 tok/s<br>Decode: 74.2 tok/s | Prefill: 2,002.6 tok/s<br>Decode: 67.5 tok/s | Prefill: 2,116.6 tok/s<br>Decode: 49.3 tok/s | Prefill: 2,101.4 tok/s<br>Decode: 73.2 tok/s | Prefill: 2,174.2 tok/s<br>Decode: 69.7 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | TensorFold 1.3.2, MTP drafts (greedy, code) | oMLX 0.8.1, MTP on (greedy, code) |
+|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,564.5 tok/s<br>Decode: 80.7 tok/s | Prefill: 1,311.7 tok/s<br>Decode: 78.7 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 2,005.7 tok/s<br>Decode: 82.9 tok/s | Prefill: 2,101.0 tok/s<br>Decode: 73.4 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: The same question on four setups. Grey is the all-4-bit build and blue is the mixed build.

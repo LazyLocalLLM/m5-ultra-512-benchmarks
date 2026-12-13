@@ -8,6 +8,39 @@ ELI5: mlx-serve 26.11.3 came out on 20 Nov 2026. I ran DeepSeek V4.1 Flash on it
 
 Updated 21 Nov 2026 03:50 SGT. Added one start with the output head kept dense, and one start of Qwen3.8 27B full without the warm-up flag.
 
+## Prefill and decode at a glance
+
+ELI5: Each cell shows how fast a setup reads the prompt and writes the reply.
+
+**DeepSeek V4.1 Flash 1017, Lossless**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.3, other flags at defaults (greedy, code) | mlx-serve 26.11.3, other flags at defaults (non-greedy, mixed text) | mlx-serve 26.11.3, no-decode-attn-quant (exact dense decode) (greedy, code) | mlx-serve 26.11.3, no-decode-attn-quant (exact dense decode) (non-greedy, mixed text) | mlx-serve 26.11.3, MTP depth pinned at 5 (greedy, code) | mlx-serve 26.11.3, MLX_SERVE_DSV41_HEAD8=0 and MLX_SERVE_DSV41_EXACT=1 set in the environment (greedy, code) | mlx-serve 26.11.3, MLX_SERVE_DSV41_HEAD8=0 and MLX_SERVE_DSV41_EXACT=1 set in the environment (non-greedy, mixed text) |
+|---|---|---|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,887.9 tok/s<br>Decode: 86.4 tok/s | not run | Prefill: 1,908.8 tok/s<br>Decode: 93.2 tok/s | not run | Prefill: 1,934.7 tok/s<br>Decode: 87.2 tok/s | Prefill: 1,877.4 tok/s<br>Decode: 80.4 tok/s | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,150.6 tok/s<br>Decode: 84.0 tok/s | Prefill: 3,219.4 tok/s<br>Decode: 57.5 tok/s | Prefill: 3,270.1 tok/s<br>Decode: 88.4 tok/s | Prefill: 3,333.9 tok/s<br>Decode: 56.4 tok/s | Prefill: 3,247.4 tok/s<br>Decode: 85.1 tok/s | Prefill: 3,128.7 tok/s<br>Decode: 85.2 tok/s | Prefill: 3,019.7 tok/s<br>Decode: 57.9 tok/s |
+
+Replies of up to 2,048 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.3, other flags at defaults (greedy, code) | mlx-serve 26.11.3, no-decode-attn-quant (exact dense decode) (greedy, code) | mlx-serve 26.11.3, MTP depth pinned at 5 (greedy, code) | mlx-serve 26.11.3, MLX_SERVE_DSV41_HEAD8=0 and MLX_SERVE_DSV41_EXACT=1 set in the environment (greedy, code) |
+|---|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,835.1 tok/s<br>Decode: 91.9 tok/s | Prefill: 1,935.3 tok/s<br>Decode: 91.4 tok/s | Prefill: 1,945.1 tok/s<br>Decode: 90.1 tok/s | Prefill: 1,921.2 tok/s<br>Decode: 90.2 tok/s |
+| **4K** (`4,096`) `n = 5` | Prefill: 3,115.1 tok/s<br>Decode: 93.8 tok/s | Prefill: 3,241.1 tok/s<br>Decode: 95.3 tok/s | Prefill: 3,236.2 tok/s<br>Decode: 90.7 tok/s | Prefill: 3,107.6 tok/s<br>Decode: 91.6 tok/s |
+
+**Qwen3.8 27B, full**
+
+Replies of 512 tokens.
+
+| Prompt (`n`) | mlx-serve 26.11.3, defaults (greedy, code) | mlx-serve 26.11.3, defaults (non-greedy, mixed text) | mlx-serve 26.11.3, defaults without --warmup-full (non-greedy, mixed text) |
+|---|---|---|---|
+| **1K** (`1,024`) `n = 5` | Prefill: 1,726.0 tok/s<br>Decode: 6.6 tok/s | not run | not run |
+| **4K** (`4,096`) `n = 5` | Prefill: 1,885.2 tok/s<br>Decode: 6.9 tok/s | Prefill: 1,873.7 tok/s<br>Decode: 6.8 tok/s | Prefill: 1,872.6 tok/s<br>Decode: 7.1 tok/s |
+
+- Each figure is the middle of every timed run of that setup, prompt size and test. All starts are pooled. `n` is the number of timed runs.
+- Greedy is temperature 0. Non-greedy is the model's own sampler.
+- Prefill is the prompt's tokens over the time to the first token. Decode is the reply speed.
+
 ## Chart
 
 ELI5: One setup and three questions. Grey is the model writing something new. The two blues are text the drafts can guess almost every time.
