@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 14 Dec 2026 04:59 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 14 Dec 2026 06:54 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 35 models, 645 setups and 73 findings.
-- **Newest finding.** Finding 74, 13 Dec 2026. [Full GLM-5.3 4-bit on my own engine holds 42.8 tok/s at a 128K prompt](findings/74_glm53_own_engine_long_prompts).
+- **Coverage.** 36 models, 650 setups and 74 findings.
+- **Newest finding.** Finding 75, 14 Dec 2026. [GLM-5.3 Flash EXLR8 on Tessera, a closer copy of the model at 67.2 tok/s on greedy code](findings/75_tessera_glm53_flash_exlr8).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -90,6 +90,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | oMLX 0.8.5 with its kernels | [0.069](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4h-mtp) against the maker's FP8 release, measured by the pack's author. That is on FLORES+ text. The same card gives 0.25 on Aya and 0.068 on code. Against BF16, Ciru measured 0.050 and wren6991 measured 0.142, each on its own text | **81.3** | **67.7** | **68.4** | **2,343.7**, 4K mixed prompt | **177.9** | 256 GB | reasoning | max fans | [65](findings/65_glm53_flash_oq4e_omlx_085) |
 | [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | TensorFold 1.4.2 | [0.069](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4h-mtp) against the maker's FP8 release, measured by the pack's author. That is on FLORES+ text. The same card gives 0.25 on Aya and 0.068 on code. Against BF16, Ciru measured 0.050 and wren6991 measured 0.142, each on its own text | **88.1** | **66.8** | **70.4** | **1,975.0**, 4K code prompt | **184.2** | 256 GB | answer | max fans | [66](findings/66_glm53_flash_oq4e_tensorfold_142) |
 | [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | oMLX 0.7.3 with its kernels | none | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | [2](findings/02_ten_models_4k_to_1m) |
+| [EXLR8 bit429](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4) | Tessera 0.7.6 | [0.0439](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4) against BF16, 65,504 tokens | **83.9** | **53.4** | **70.4** | **1,351.7**, 32K mixed prompt | **179.8** | 256 GB | answer for max, mixed for median, answer for code | max fans | [75](findings/75_tessera_glm53_flash_exlr8) |
 
 #### DeepSeek V4.1 Flash 1017
 
@@ -846,6 +847,19 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>GLM-5.3 Flash, EXLR8 bit429</b>, 5 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | Tessera 0.7.6, Kindling AI's recipe, profile bit429, DFlash2 drafts, reasoning effort low, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 83.9 | 76.7 to 89.9 | 5 | 2026-12-14 | `706843deefc6` | [75](findings/75_tessera_glm53_flash_exlr8) |
+| max | Tessera 0.7.6, Kindling AI's recipe, profile bit429, DFlash2 drafts, reasoning effort low, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 82.7 | 79.0 to 94.7 | 5 | 2026-12-14 | `706843deefc6` | [75](findings/75_tessera_glm53_flash_exlr8) |
+| max | Tessera 0.7.6, Kindling AI's recipe, profile bit429, DFlash2 drafts, reasoning effort low, one start, max fans | greedy, temperature 0 | 4K code | 512 | 67.2 | 64.6 to 86.8 | 5 | 2026-12-14 | `706843deefc6` | [75](findings/75_tessera_glm53_flash_exlr8) |
+| median | Tessera 0.7.6, Kindling AI's recipe, profile bit429, DFlash2 drafts, reasoning effort low, one start, max fans | temperature 0.8, top-p 0.95, top-k 40 | 4K mixed | 512 | 53.4 | 50.9 to 59.5 | 5 | 2026-12-14 | `706843deefc6` | [75](findings/75_tessera_glm53_flash_exlr8) |
+| code, own sampler | Tessera 0.7.6, Kindling AI's recipe, profile bit429, DFlash2 drafts, reasoning effort low, one start, max fans | temperature 0.8, top-p 0.95, top-k 40 | 4K code | 512 | 70.4 | 68.6 to 84.9 | 5 | 2026-12-14 | `706843deefc6` | [75](findings/75_tessera_glm53_flash_exlr8) |
+
+</details>
+
+<details>
 <summary><b>DeepSeek V4.1 Flash 1017, maker's files</b>, 26 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1152,6 +1166,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 75. [GLM-5.3 Flash EXLR8 on Tessera, a closer copy of the model at 67.2 tok/s on greedy code](findings/75_tessera_glm53_flash_exlr8)
+
+Runs of 14 Dec 2026. Kindling AI's GLM-5.3 Flash recipe for a 512 GB Mac Studio, EXLR8 bit429 on Tessera 0.7.6. Greedy code wrote 67.2, 62.6 and 71.8 tok/s at 4K, 32K and 128K prompts, and mixed text with the recipe's sampler 53.4, 48.5 and 46.5. Prefill about 1,190 to 1,360 tok/s. Published KL 0.0439 against BF16. At temperature 0, 29 of 50 fixed prompts repeated five times out of five. Peak memory 185.7 GiB. The middle of 5 runs from one start. Max fans, no throttling. 14 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text only. GLM-5.3 Flash EXLR8 bit429 on Tessera 0.7.6, one Mac Studio M5 Ultra 512 GB, the middle of 5 runs a bar. Prefill on the left is 1,211.8 tok/s at 4K, 1,351.7 at 32K and 1,185.5 at 128K. Decode on the right is 53.4, 48.5 and 46.5 tok/s. Each side has its own scale.](findings/75_tessera_glm53_flash_exlr8/chart_mixed.png)
+
+</details>
 
 ### 74. [Full GLM-5.3 4-bit on my own engine holds 42.8 tok/s at a 128K prompt](findings/74_glm53_own_engine_long_prompts)
 

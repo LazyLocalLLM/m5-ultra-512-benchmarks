@@ -212,3 +212,10 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,,509.3,506.5,528.3,5,1,mixed,4096,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
 "Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,,538.4,537.5,546.3,10,1,code,32768,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
 "Ergo, SiOQ 3.43 bpw",unigilby/Ergo-SiOQ-3.4bpw-nax,yes,539.6,538.8,544.9,5,1,mixed,32768,gilby mlx_tf sioq branch at 9970dbf9,2026-12-13,70_ergo_sioq_343,297bba1b492a
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,703.5,396.1,985.0,5,1,code,1024,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1276.3,1056.2,1338.6,15,1,code,4096,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1211.8,1082.9,1314.6,5,1,mixed,4096,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1345.2,1315.3,1366.8,10,1,code,32768,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,yes,1351.7,1333.6,1355.4,5,1,mixed,32768,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1190.1,1182.6,1203.0,10,1,code,131072,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
+"GLM-5.3 Flash, EXLR8 bit429",kindlingai/glm-5.3-flash-exlr8-k2-k3-k4,,1185.5,1184.6,1191.9,5,1,mixed,131072,Tessera 0.7.6,2026-12-14,75_tessera_glm53_flash_exlr8,706843deefc6
