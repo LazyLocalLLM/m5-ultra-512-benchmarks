@@ -226,3 +226,10 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1977.4,1967.0,2053.4,5,1,mixed,32768,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba
 "GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1793.4,1775.2,1807.1,10,1,code,131072,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba
 "GLM-5.3 Flash, oQ8",mlx-community/GLM-5.3-Flash-oQ8-mtp,,1790.5,1779.3,1802.8,5,1,mixed,131072,mlx-serve 26.12.4,2026-12-14,76_glm53_flash_oq8_mlxserve_26124,94fb81db29ba
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,2284.7,2099.3,3593.9,5,1,code,1024,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4592.4,3430.7,4654.9,15,1,code,4096,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4509.0,4335.2,4622.1,5,1,mixed,4096,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,yes,4838.4,3665.5,5053.5,10,1,code,32768,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4629.1,4612.6,5001.0,5,1,mixed,32768,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4504.3,3741.2,4589.0,10,1,code,131072,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
+"Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4538.2,3712.2,4586.2,5,1,mixed,131072,MTPLX 3.0.1,2026-12-14,77_flash_next_8bit_mtplx_301,898dec7c8978
