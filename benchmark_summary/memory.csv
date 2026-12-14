@@ -28,4 +28,4 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "Ergo, SiOQ 3.43 bpw",446.2,12.4,4096,65536,"gilby mlx_tf sioq branch at 9970dbf9",2026-12-13,297bba1b492a,70_ergo_sioq_343,measured
 "GLM-5.3 Flash, EXLR8 bit429",179.8,19.0,4096,1048576,"Tessera 0.7.6",2026-12-14,706843deefc6,75_tessera_glm53_flash_exlr8,measured
 "GLM-5.3 Flash, oQ8",328.2,16.9,4096,196608,mlx-serve 26.12.4,2026-12-14,94fb81db29ba,76_glm53_flash_oq8_mlxserve_26124,measured
-"Qwen3.8 Flash Next, 8-bit",165.8,20.7,4096,196608,MTPLX 3.0.1,2026-12-14,898dec7c8978,77_flash_next_8bit_mtplx_301,measured
+"Qwen3.8 Flash Next, 8-bit",165.4,20.8,4096,196608,MTPLX 3.0.1,2026-12-14,86e71a590cc0,78_mtplx_2133_vs_301_flash_next,measured

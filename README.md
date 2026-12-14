@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 14 Dec 2026 17:57 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 14 Dec 2026 22:41 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 38 models, 665 setups and 76 findings.
-- **Newest finding.** Finding 77, 14 Dec 2026. [Qwen3.8 Flash Next at 8 bits on MTPLX writes mixed text at 93 to 100 tok/s out to a 128K prompt](findings/77_flash_next_8bit_mtplx_301).
+- **Coverage.** 38 models, 665 setups and 77 findings.
+- **Newest finding.** Finding 78, 14 Dec 2026. [MTPLX 3.0.1 writes Qwen3.8 Flash Next 1.16 to 1.41 times as fast as 2.13.3](findings/78_mtplx_2133_vs_301_flash_next).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -56,7 +56,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | llama.cpp b12359 | [0.147](https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF) against BF16, 51,200 tokens, measured by UkisAI | **58.2** | **55.7** |  | **1,403.2**, 4K code prompt | not measured yet |  | answer | stock fans | [24](findings/24_qwen38_flash_next_strata_0219) |
 | [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | TensorFold 1.4.1 | none | **198.5** | **124.2** | **183.4** | **3,488.1**, 4K code prompt | **107.0**, on TensorFold 1.3.7 | 256 GB | answer | max fans | [57](findings/57_tensorfold_141_refresh), [51](findings/51_peak_memory) |
 | [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | TensorFold 1.3.3 | none | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | not measured yet |  | answer | stock fans | [19](findings/19_tensorfold_133_refresh) |
-| [8-bit](https://huggingface.co/Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality) | MTPLX 3.0.1 | none | **142.4** | **97.8** | **127.5** | **4,838.4**, 32K code prompt | **165.8** | 256 GB | answer | max fans | [77](findings/77_flash_next_8bit_mtplx_301) |
+| [8-bit](https://huggingface.co/Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality) | MTPLX 3.0.1 | none | **143.5** | **102.6** | **127.0** | **4,887.8**, 32K code prompt | **165.4** | 256 GB | answer | max fans | [78](findings/78_mtplx_2133_vs_301_flash_next) |
 | [full](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | oMLX 0.8.3 with its kernels for max, oMLX 0.8.4 with its kernels for median | original weights | **54.5** | **34.3** | **45.7** | **3,291.0**, 4K code prompt, on oMLX 0.8.4 with its kernels | not measured yet |  | answer | stock fans | [26](findings/26_omlx_083_refresh), [45](findings/45_qwen38_flash_next_omlx_084) |
 
 #### Qwen3.8 27B
@@ -401,11 +401,11 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
-| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 142.4 | 136.2 to 147.9 | 5 | 2026-12-14 | `898dec7c8978` | [77](findings/77_flash_next_8bit_mtplx_301) |
-| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 138.4 | 132.8 to 149.7 | 5 | 2026-12-14 | `898dec7c8978` | [77](findings/77_flash_next_8bit_mtplx_301) |
-| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 128.7 | 122.3 to 151.9 | 5 | 2026-12-14 | `898dec7c8978` | [77](findings/77_flash_next_8bit_mtplx_301) |
-| median | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, one start, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 97.8 | 81.6 to 99.4 | 5 | 2026-12-14 | `898dec7c8978` | [77](findings/77_flash_next_8bit_mtplx_301) |
-| code, own sampler | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, one start, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K code | 512 | 127.5 | 116.6 to 136.6 | 5 | 2026-12-14 | `898dec7c8978` | [77](findings/77_flash_next_8bit_mtplx_301) |
+| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, second start, max fans | greedy, temperature 0 | 4K code | 2,048 | 143.5 | 135.6 to 152.8 | 5 | 2026-12-14 | `86e71a590cc0` | [78](findings/78_mtplx_2133_vs_301_flash_next) |
+| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, second start, max fans | greedy, temperature 0 | 1K code | 2,048 | 142.3 | 135.8 to 149.6 | 5 | 2026-12-14 | `86e71a590cc0` | [78](findings/78_mtplx_2133_vs_301_flash_next) |
+| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, second start, max fans | greedy, temperature 0 | 4K code | 512 | 140.3 | 122.0 to 148.6 | 5 | 2026-12-14 | `86e71a590cc0` | [78](findings/78_mtplx_2133_vs_301_flash_next) |
+| median | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, second start, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 102.6 | 95.3 to 107.4 | 5 | 2026-12-14 | `86e71a590cc0` | [78](findings/78_mtplx_2133_vs_301_flash_next) |
+| code, own sampler | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, MTP drafts, thinking off, second start, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K code | 512 | 127.0 | 120.2 to 137.5 | 5 | 2026-12-14 | `86e71a590cc0` | [78](findings/78_mtplx_2133_vs_301_flash_next) |
 
 </details>
 
@@ -1199,6 +1199,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 78. [MTPLX 3.0.1 writes Qwen3.8 Flash Next 1.16 to 1.41 times as fast as 2.13.3](findings/78_mtplx_2133_vs_301_flash_next)
+
+Runs of 14 Dec 2026. Qwen3.8 Flash Next Optimized Quality, 8-bit, lossless. MTPLX 3.0.1 wrote mixed text at 98.8, 93.6 and 99.3 tok/s at 4K, 32K and 128K prompts, 2.13.3 at 76.9, 80.5 and 70.6. 3.0.1 was ahead in all 110 decode pairs and read prompts of 4K and longer 1.33 to 1.45 times as fast. Each version stored the n-gram table by its own default. 5 runs a cell on 2.13.3, 10 on 3.0.1. Max fans, no throttling. 14 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text only, Qwen3.8 Flash Next 8-bit on one Mac Studio M5 Ultra 512 GB. Prefill on the left, 2.13.3 then 3.0.1, is 3,277.5 and 4,489.6 tok/s at 4K, 3,468.0 and 4,629.5 at 32K, 3,355.5 and 4,568.4 at 128K. Decode on the right is 76.9 and 98.8 tok/s at 4K, 80.5 and 93.6 at 32K, 70.6 and 99.3 at 128K. Each side has its own scale.](findings/78_mtplx_2133_vs_301_flash_next/chart_mixed.png)
+
+</details>
 
 ### 77. [Qwen3.8 Flash Next at 8 bits on MTPLX writes mixed text at 93 to 100 tok/s out to a 128K prompt](findings/77_flash_next_8bit_mtplx_301)
 
