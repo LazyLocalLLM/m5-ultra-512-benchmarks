@@ -42,7 +42,24 @@ ELI5: The same model at 4 bits is smaller, so it writes faster. The 8-bit copy k
 | 4-bit on TensorFold 1.4.2, [finding 72](../72_qwen38_flash_next_long_prompts) | none | 152.7, 148.8, 148.8 | 4,046.1, 4,536.7, 4,303.2 | 132.7 GiB |
 
 - **The two rows are not a race between engines.** The weights differ, so part of the gap is the pack and part is the engine. I did not separate them. The 4-bit figures are the middle of 10 runs on 13 Dec 2026.
-- **Neither pack has a published KL,** the usual measure of how far a compressed model drifts from the original. 8 bits should drift less than 4, and I have no measurement of it.
+- **Neither pack has a published KL,** the usual measure of how far a compressed model drifts from the original. So both show none.
+
+### The nearest published KL for the 8-bit pack
+
+ELI5: Nobody has measured this pack. Somebody has measured a close relative, so I checked how close.
+
+| | This pack | Its near twin |
+|---|---|---|
+| Pack | MTPLX Optimized Quality | [ddalcu's MLX-Serve 8-bit](https://huggingface.co/ddalcu/Qwen3.8-Flash-Next-MLX-Serve-8bit) |
+| Made from | Qwen's BF16 original | Qwen's BF16 original |
+| Experts, attention and output head | 8-bit, group 64 | 8-bit, group 64 |
+| Hyper-connection weights | BF16 | 8-bit |
+| N-gram table | 4-bit | 8-bit |
+| Published KL | none | median 0.0028 against BF16 |
+
+- **The main weights are almost the same.** I compared 256 KiB from the middle of each of seven 8-bit weight tensors. 99.5 to 99.6% of the bytes were equal, and nearly all the others were one step apart.
+- **The 0.0028 is twyx's measurement,** on [the card of another pack](https://huggingface.co/twyx/Qwen3.8-Flash-Next-MLX-Serve-iQ-MLX-6.6bpw), read 14 Dec 2026. It is the median over 392 positions and the 1,024 likeliest words. Most KL figures on this site are averages over far more text, so do not set them side by side.
+- **It is a hint and not this pack's score.** The n-gram table and the hyper-connection weights differ, and I have not measured what that changes.
 
 ## Does temperature 0 repeat itself
 
