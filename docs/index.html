@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI model should my Mac run?</title>
+<meta name="description" content="Pick your Mac Studio. Get two local AI models worth running, measured on a real one.">
+<style>
+:root{--bg:#fff;--ink:#14161f;--soft:#5d6271;--line:#e4e6eb;--wash:#f6f7f9;--mark:#f5d600;--on-mark:#14161f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#14161f;--ink:#f4f4f6;--soft:#a3a9b9;--line:#2b3040;--wash:#1b1e29;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,footer{max-width:860px;margin:0 auto;padding:0 24px}
+main{padding-top:clamp(48px,11vh,112px)}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--soft)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:6px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:650;text-wrap:balance}
+.top{color:var(--soft);font-size:15px;margin-bottom:20px}
+.ask{margin-top:40px;color:var(--soft)}
+.macs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.macs button{border:1px solid var(--line);border-radius:12px;padding:20px 8px;font-size:22px;font-weight:600;transition:background .15s,border-color .15s}
+.macs button:hover{border-color:var(--ink)}
+.macs [aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
+#picks{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
+.role{color:var(--soft)}
+.role b{display:block;color:var(--ink);font-weight:600}
+.name{font-size:30px;line-height:1.15;letter-spacing:-.02em;font-weight:650;margin-top:20px;text-wrap:balance}
+.how{margin-top:6px;color:var(--soft)}
+.nums{display:flex;gap:40px;margin-top:24px}
+.nums dt{color:var(--soft);font-size:15px}
+.nums dd{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.nums small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:4px}
+.note{margin-top:16px;font-size:15px;color:var(--soft);min-height:1.5em}
+.go{display:inline-block;margin-top:20px;font-weight:600}
+#more{display:block;margin:64px auto 0;border:1px solid var(--line);border-radius:999px;padding:12px 28px;font-weight:600}
+#more:hover{border-color:var(--ink)}
+#rest{margin-top:64px}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px}
+h2{font-size:22px;letter-spacing:-.01em;font-weight:650}
+.sort{color:var(--soft);display:flex;gap:16px}
+.sort button{padding:4px 0;border-bottom:2px solid transparent}
+.sort [aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--mark)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 104px 132px 20px;gap:16px;align-items:center;width:100%;text-align:left}
+.head{color:var(--soft);font-size:15px;padding:8px 0}
+.model{border-top:1px solid var(--line)}
+.model>button{padding:16px 0}
+.model>button:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--soft)}
+.t{font-weight:600}
+.r{text-align:right}
+.chev{width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg) translate(-2px,-2px);justify-self:end;transition:transform .15s}
+[aria-expanded=true] .chev{transform:rotate(225deg) translate(-2px,-2px)}
+.packs{padding:0 0 12px}
+.pack{background:var(--wash);border-radius:12px;padding:18px 20px;margin-bottom:10px}
+.pack header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pack header span{color:var(--soft)}
+.pack dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px 20px;margin-top:12px}
+.pack dt{font-size:14px;color:var(--soft)}
+.when{margin-top:12px;font-size:14px;color:var(--soft)}
+.tests{display:flex;justify-content:space-between;align-items:end;gap:16px 24px;flex-wrap:wrap;padding:4px 20px 20px}
+.tests dl{display:flex;flex-wrap:wrap;gap:12px 36px}
+.tests dt{font-size:14px;color:var(--soft)}
+.tests a{font-size:15px}
+.left{border-top:1px solid var(--line);padding-top:16px;color:var(--soft);font-size:15px}
+footer{margin-top:96px;padding-bottom:48px;color:var(--soft);font-size:15px}
+footer details{border-top:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+footer li{margin-top:10px}
+footer ul{padding-left:18px;margin-top:8px;max-width:68ch}
+.by{display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+/* Words with an explanation. One bubble serves them all. */
+.tip{padding:0;text-align:inherit;font-weight:inherit;cursor:help;text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--soft) 60%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.tip:hover,.tip[aria-describedby]{text-decoration-color:var(--ink)}
+#bubble{position:absolute;z-index:9;width:max-content;max-width:min(300px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;font-weight:400;box-shadow:0 8px 28px rgb(0 0 0/.18)}
+#bubble b{display:block;font-weight:650;margin-bottom:2px}
+@media (max-width:640px){
+ #picks{grid-template-columns:1fr;gap:0;margin-top:48px}
+ .pick+.pick{border-top:1px solid var(--line);margin-top:40px;padding-top:40px}
+ .note{min-height:0}
+ .macs button{padding:18px 4px;font-size:19px}
+ .row{grid-template-columns:minmax(0,1fr) 56px 64px 14px;gap:10px}
+ .row .u{display:none}
+ #more{margin-top:48px;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+ <p class="top">By Loaf. Follow <a href="https://x.com/LazyLocalLLM">@LazyLocalLLM on X</a></p>
+ <h1>Which AI model should my Mac run?</h1>
+ <p class="ask" id="ask">How much <button class="tip" data-tip="ram">memory</button> does your Mac Studio have?</p>
+ <div class="macs" role="group" aria-labelledby="ask" id="macs"></div>
+ <section id="picks" aria-live="polite" hidden></section>
+ <button id="more" aria-expanded="false" aria-controls="rest" hidden>See more</button>
+ <section id="rest" hidden>
+  <div class="bar"><h2 id="title"></h2>
+   <div class="sort" role="group" aria-label="Sort by"><button data-s="index">Quality</button><button data-s="daily">Speed</button></div></div>
+  <div class="row head"><span>Model</span><span class="r"><button class="tip" data-tip="quality">Quality</button></span><span class="r"><button class="tip" data-tip="speed">Speed</button><span class="u">, tok/s</span></span><span></span></div>
+  <div id="list"></div>
+ </section>
+</main>
+<footer>
+ <details><summary>How I pick</summary><ul id="rules"></ul></details>
+ <div class="by"><span>By Loaf</span><a href="https://x.com/LazyLocalLLM">@LazyLocalLLM on X</a><a id="repo">All the data on GitHub</a></div>
+</footer>
+<div id="bubble" role="tooltip" hidden></div>
+<script>
+const D = {"rules":{"usable_tps":50,"good_index":50,"tie_points":3,"pack_bits":4,"pack_kl":0.1,"spare_gib":16,"macs":[96,256,512]},"repo":"https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks","scores":{"read":"15 Dec 2026","models":{"Hy4":{"card":"https://huggingface.co/tencent/Hy4","deepswe":74.9,"auto":[56.2,"maker"],"tb":{"score":37.9,"error":3.5,"effort":"max","version":"4.1","by":"board"}},"DeepSeek V4.1 Flash 1017":{"card":"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017","deepswe":77.0,"auto":[60.5,"maker"],"tb":{"score":38.5,"error":3.8,"effort":"max","version":"4.1","by":"board"}},"Ergo":{"card":"https://huggingface.co/Amazon-FMR/Ergo","deepswe":74.2,"auto":null,"tb":{"score":33.9,"error":3.8,"effort":"max","version":"4.1","by":"board"}},"Inkling 2 Small":{"card":"https://huggingface.co/thinkingmachines/Inkling-2-Small","deepswe":72.1,"auto":null,"tb":{"score":13.0,"error":2.8,"effort":"xhigh","version":"4.1","by":"board"}},"GLM-5.3":{"card":"https://huggingface.co/zai-org/GLM-5.3","deepswe":66.9,"auto":[48.2,"maker"],"tb":{"score":41.2,"error":3.3,"effort":"max","version":"4.1","by":"board"}},"Hy4-flash":{"card":"https://huggingface.co/tencent/Hy4-flash","deepswe":64.6,"auto":[52.2,"maker"],"tb":{"score":11.8,"error":2.8,"effort":"none","version":"4.1","by":"board"}},"GLM-5.3 Flash":{"card":"https://huggingface.co/zai-org/GLM-5.3-Flash","deepswe":63.4,"auto":[48.8,"maker"],"tb":{"score":37.0,"error":3.6,"effort":"max","version":"4.1","by":"board"}},"Qwen4 35B-A3B":{"card":"https://huggingface.co/Qwen/Qwen4-35B-A3B","deepswe":61.8,"auto":null,"tb":null},"Qwen3.8 Flash Next":{"card":"https://huggingface.co/Qwen/Qwen3.8-Flash-Next","deepswe":58.7,"auto":[49.3,"Tencent"],"tb":{"score":29.5,"version":"4.0","by":"Tencent"}},"Inkling 2 Mini":{"card":"https://huggingface.co/thinkingmachines/Inkling-2-Mini","deepswe":48.2,"auto":null,"tb":{"score":5.6,"version":"4.0","by":"its maker"}},"Qwen3.8 27B":{"card":"https://huggingface.co/Qwen/Qwen3.8-27B","deepswe":42.2,"auto":null,"tb":null}},"tbench":"https://www.tbench.ai/?version=4.1"},"setups":[{"family":"Qwen4 35B-A3B","index":61.8,"pack":"oQ4e","bits":4,"engine":"oMLX 0.8.5","daily":207.5,"coding":212.7,"top":252.7,"read":10389.5,"read_at":"32K","mem":null,"disk":false,"kl":"0.073","kl_to":"BF16","reply":"reasoning","fans":"max fans","date":"2026-12-05","finding":"56_qwen4_35b_a3b_omlx_085","run":false,"link":"https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp"},{"family":"Qwen4 35B-A3B","index":61.8,"pack":"8-bit","bits":8,"engine":"MTPLX 3.0.1","daily":195.7,"coding":175.9,"top":299.1,"read":10638.8,"read_at":"32K","mem":56.5,"disk":false,"kl":"0.0213","kl_to":"BF16","reply":"reasoning","fans":"max fans","date":"2026-12-14","finding":"79_qwen4_35b_8bit_mtplx_301","run":true,"link":"https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality"},{"family":"Qwen4 35B-A3B","index":61.8,"pack":"NVFP4 GGUF","bits":4,"engine":"Magnitude cli 0.3.24","daily":82.1,"coding":114.3,"top":160.6,"read":5039.3,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-10","finding":"58_qwen4_35b_a3b_magnitude_0324","run":false,"link":"https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"4-bit","bits":4,"engine":"TensorFold 1.4.1","daily":157.9,"coding":191.9,"top":229.8,"read":3725.9,"read_at":"4K","mem":125.4,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-09","finding":"57_tensorfold_141_refresh","run":false,"link":"https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"IQ3_S","bits":3,"engine":"Strata 0.2.20","daily":126.0,"coding":null,"top":196.4,"read":2884.2,"read_at":"4K","mem":null,"disk":false,"kl":"0.147","kl_to":"BF16","reply":"answer","fans":"stock fans","date":"2026-11-23","finding":"28_qwen38_flash_next_strata_0220","run":false,"link":"https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"IQ3_S","bits":3,"engine":"llama.cpp b12359","daily":55.7,"coding":null,"top":58.2,"read":1403.2,"read_at":"4K","mem":null,"disk":false,"kl":"0.147","kl_to":"BF16","reply":"answer","fans":"stock fans","date":"2026-11-23","finding":"24_qwen38_flash_next_strata_0219","run":false,"link":"https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"TFQ3","bits":3,"engine":"TensorFold 1.4.1","daily":124.2,"coding":183.4,"top":198.5,"read":3488.1,"read_at":"4K","mem":107.0,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-09","finding":"57_tensorfold_141_refresh","run":false,"link":"https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"6-bit","bits":6,"engine":"TensorFold 1.3.3","daily":114.5,"coding":null,"top":201.3,"read":3841.0,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"stock fans","date":"2026-11-22","finding":"19_tensorfold_133_refresh","run":false,"link":"https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"8-bit","bits":8,"engine":"MTPLX 3.0.1","daily":102.6,"coding":127.0,"top":143.5,"read":4887.8,"read_at":"32K","mem":165.4,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-14","finding":"78_mtplx_2133_vs_301_flash_next","run":true,"link":"https://huggingface.co/Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality"},{"family":"Qwen3.8 Flash Next","index":58.7,"pack":"full","bits":null,"engine":"oMLX 0.8.4","daily":34.3,"coding":45.7,"top":54.5,"read":3291.0,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"stock fans","date":"2026-11-28","finding":"45_qwen38_flash_next_omlx_084","run":false,"link":"https://huggingface.co/Qwen/Qwen3.8-Flash-Next"},{"family":"Qwen3.8 27B","index":42.2,"pack":"4-bit","bits":4,"engine":"TensorFold 1.4.2","daily":140.4,"coding":215.1,"top":323.2,"read":1867.5,"read_at":"4K","mem":65.1,"disk":false,"kl":"0.054","kl_to":"BF16","reply":"answer","fans":"max fans","date":"2026-12-10","finding":"59_tensorfold_142_refresh","run":false,"link":"https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit"},{"family":"Qwen3.8 27B","index":42.2,"pack":"4-bit","bits":4,"engine":"mlx-lm 0.32.2 on MLX 0.32.5","daily":44.8,"coding":null,"top":45.3,"read":2153.5,"read_at":"4K","mem":null,"disk":false,"kl":"0.054","kl_to":"BF16","reply":"answer","fans":"max fans","date":"2026-12-04","finding":"49_mlxlm_on_mlx_0325","run":false,"link":"https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit"},{"family":"Qwen3.8 27B","index":42.2,"pack":"full","bits":null,"engine":"mlx-serve 26.11.3","daily":7.1,"coding":null,"top":6.9,"read":1885.2,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"stock fans","date":"2026-11-21","finding":"08_dsv41_mlxserve_26113","run":false,"link":"https://huggingface.co/mlx-community/Qwen3.8-27B-bf16"},{"family":"Inkling 2 Mini","index":48.2,"pack":"Bare Speed","bits":4,"engine":"MTPLX 2.13.3","daily":127.0,"coding":125.4,"top":154.8,"read":4684.1,"read_at":"4K","mem":20.9,"disk":false,"kl":"0.0297","kl_to":"the maker's release","reply":"reasoning","fans":"stock fans","date":"2026-11-24","finding":"39_inkling2_mini_mtplx_2133","run":false,"link":"https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed"},{"family":"Inkling 2 Mini","index":48.2,"pack":"oQ3e","bits":3,"engine":"oMLX 0.8.5","daily":126.7,"coding":129.6,"top":175.3,"read":4807.8,"read_at":"4K","mem":19.0,"disk":false,"kl":"0.0413","kl_to":"BF16","reply":"reasoning","fans":"max fans","date":"2026-12-04","finding":"55_inkling2_mini_omlx_085","run":false,"link":"https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp"},{"family":"Inkling 2 Mini","index":48.2,"pack":"oQ4e","bits":4,"engine":"oMLX 0.8.5","daily":123.8,"coding":133.8,"top":161.9,"read":5113.4,"read_at":"4K","mem":21.9,"disk":false,"kl":"0.0049","kl_to":"BF16","reply":"reasoning","fans":"max fans","date":"2026-12-04","finding":"55_inkling2_mini_omlx_085","run":false,"link":"https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp"},{"family":"Inkling 2 Mini","index":48.2,"pack":"Optimized Speed","bits":4,"engine":"MTPLX 2.13.2","daily":113.0,"coding":127.2,"top":152.0,"read":4710.3,"read_at":"4K","mem":25.0,"disk":false,"kl":"0.0195","kl_to":"the maker's release","reply":"reasoning","fans":"stock fans","date":"2026-11-23","finding":"29_inkling2_mini_mtplx_2132","run":false,"link":"https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed"},{"family":"Inkling 2 Mini","index":48.2,"pack":"8-bit","bits":8,"engine":"mlx-serve 26.11.4","daily":111.9,"coding":144.8,"top":197.5,"read":6551.7,"read_at":"4K","mem":23.6,"disk":false,"kl":"0.0040","kl_to":"the maker's release","reply":"reasoning","fans":"stock fans","date":"2026-11-28","finding":"46_mlxserve_26114","run":false,"link":"https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit"},{"family":"Inkling 2 Mini","index":48.2,"pack":"Optimized Quality","bits":null,"engine":"MTPLX 2.13.2","daily":105.6,"coding":118.9,"top":133.8,"read":4676.9,"read_at":"4K","mem":25.3,"disk":false,"kl":null,"kl_to":null,"reply":"reasoning","fans":"stock fans","date":"2026-11-23","finding":"29_inkling2_mini_mtplx_2132","run":false,"link":"https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality"},{"family":"Inkling 2 Mini","index":48.2,"pack":"4-bit","bits":4,"engine":"Rapid-MLX 1.1.3","daily":70.6,"coding":74.7,"top":70.8,"read":3420.9,"read_at":"4K","mem":21.4,"disk":false,"kl":"0.0237","kl_to":"the maker's release","reply":"reasoning","fans":"stock fans","date":"2026-12-02","finding":"52_inkling2_mini_rapidmlx_113","run":false,"link":"https://huggingface.co/mlx-community/Inkling-2-Mini-4bit"},{"family":"Inkling 2 Mini","index":48.2,"pack":"maker's release","bits":null,"engine":"Ollama 0.40.17","daily":61.7,"coding":67.1,"top":82.3,"read":2127.8,"read_at":"4K","mem":28.3,"disk":false,"kl":null,"kl_to":null,"reply":"reasoning","fans":"stock fans","date":"2026-11-23","finding":"31_inkling2_mini_ollama_04017","run":false,"link":"https://huggingface.co/thinkingmachines/Inkling-2-Mini"},{"family":"Inkling 2 Mini","index":48.2,"pack":"SQ-20","bits":4,"engine":"Strata 0.2.20","daily":59.3,"coding":58.6,"top":106.1,"read":3386.8,"read_at":"4K","mem":23.0,"disk":false,"kl":"0.0000","kl_to":"the original weights","reply":"answer","fans":"stock fans","date":"2026-11-23","finding":"30_inkling2_mini_strata_0220","run":false,"link":"https://huggingface.co/strata-engine/Inkling-2-Mini-Strata"},{"family":"Inkling 2 Mini","index":48.2,"pack":"UD-Q8_K_XL","bits":8,"engine":"Strata 0.2.20","daily":58.2,"coding":57.2,"top":60.1,"read":3216.4,"read_at":"4K","mem":39.3,"disk":false,"kl":"0.0014","kl_to":"BF16","reply":"answer","fans":"stock fans","date":"2026-11-23","finding":"30_inkling2_mini_strata_0220","run":false,"link":"https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"4-bit","bits":4,"engine":"TensorFold 1.4.2","daily":84.7,"coding":93.7,"top":106.5,"read":2034.7,"read_at":"4K","mem":177.8,"disk":false,"kl":"0.119","kl_to":"BF16","reply":"answer","fans":"max fans","date":"2026-12-10","finding":"59_tensorfold_142_refresh","run":false,"link":"https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"4-bit","bits":4,"engine":"oMLX 0.8.5","daily":81.7,"coding":81.0,"top":89.4,"read":2344.0,"read_at":"4K","mem":174.8,"disk":false,"kl":"0.119","kl_to":"BF16","reply":"reasoning","fans":"max fans","date":"2026-12-12","finding":"64_glm53_flash_omlx_085","run":false,"link":"https://huggingface.co/TensorFold/GLM-5.3-Flash-MLX-4bit-MTP"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"oQ4e","bits":4,"engine":"oMLX 0.8.5","daily":67.7,"coding":68.4,"top":81.3,"read":2343.7,"read_at":"4K","mem":177.9,"disk":false,"kl":"0.069","kl_to":"the maker's FP8 release","reply":"reasoning","fans":"max fans","date":"2026-12-12","finding":"65_glm53_flash_oq4e_omlx_085","run":false,"link":"https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"oQ4e","bits":4,"engine":"TensorFold 1.4.2","daily":66.8,"coding":70.4,"top":88.1,"read":1975.0,"read_at":"4K","mem":184.2,"disk":false,"kl":"0.069","kl_to":"the maker's FP8 release","reply":"answer","fans":"max fans","date":"2026-12-12","finding":"66_glm53_flash_oq4e_tensorfold_142","run":false,"link":"https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"6-bit","bits":6,"engine":"oMLX 0.7.3","daily":57.8,"coding":null,"top":null,"read":1858.8,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"reasoning","fans":"stock fans","date":"2026-11-17","finding":"02_ten_models_4k_to_1m","run":false,"link":"https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"EXLR8 bit429","bits":4,"engine":"Tessera 0.7.6","daily":53.4,"coding":70.4,"top":83.9,"read":1351.7,"read_at":"32K","mem":179.8,"disk":false,"kl":"0.0439","kl_to":"BF16","reply":"mixed","fans":"max fans","date":"2026-12-14","finding":"75_tessera_glm53_flash_exlr8","run":false,"link":"https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4"},{"family":"GLM-5.3 Flash","index":63.4,"pack":"oQ8","bits":8,"engine":"mlx-serve 26.12.4","daily":45.1,"coding":58.4,"top":61.7,"read":2085.5,"read_at":"4K","mem":328.2,"disk":false,"kl":null,"kl_to":null,"reply":"mixed","fans":"max fans","date":"2026-12-14","finding":"76_glm53_flash_oq8_mlxserve_26124","run":false,"link":"https://huggingface.co/mlx-community/GLM-5.3-Flash-oQ8-mtp"},{"family":"DeepSeek V4.1 Flash 1017","index":77.0,"pack":"maker's files","bits":null,"engine":"TensorFold 1.4.2","daily":73.4,"coding":92.8,"top":108.6,"read":1541.0,"read_at":"64K","mem":475.3,"disk":true,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-12","finding":"62_dsv41_tensorfold_142","run":false,"link":"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"},{"family":"DeepSeek V4.1 Flash 1017","index":77.0,"pack":"Lossless","bits":null,"engine":"mlx-serve 26.11.4","daily":68.8,"coding":79.4,"top":104.5,"read":3316.8,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"stock fans","date":"2026-11-28","finding":"46_mlxserve_26114","run":false,"link":"https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless"},{"family":"DeepSeek V4.1 Flash 1017","index":77.0,"pack":"oQ4e-mtp","bits":4,"engine":"oMLX 0.8.5","daily":62.3,"coding":69.2,"top":86.2,"read":2968.5,"read_at":"4K","mem":405.6,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-13","finding":"69_dsv41_oq4e_omlx_085","run":false,"link":"https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp"},{"family":"Hy4-flash","index":64.6,"pack":"oQ4h","bits":4,"engine":"oMLX 0.8.5","daily":59.7,"coding":75.5,"top":86.9,"read":2555.5,"read_at":"4K","mem":128.2,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-12","finding":"67_hy4_flash_oq4h_omlx_085","run":false,"link":"https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp"},{"family":"Hy4-flash","index":64.6,"pack":"4-bit","bits":4,"engine":"TensorFold 1.3.4","daily":51.6,"coding":47.6,"top":79.0,"read":1658.6,"read_at":"1K","mem":121.0,"disk":true,"kl":null,"kl_to":null,"reply":"reasoning","fans":"stock fans","date":"2026-11-23","finding":"27_tensorfold_134_refresh","run":false,"link":"https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP"},{"family":"Hy4-flash","index":64.6,"pack":"8-bit","bits":8,"engine":"TensorFold 1.3.3","daily":44.8,"coding":null,"top":55.2,"read":1235.8,"read_at":"1K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"reasoning","fans":"stock fans","date":"2026-11-22","finding":"19_tensorfold_133_refresh","run":false,"link":"https://huggingface.co/TensorFold/Hy4-flash-MLX-8bit-MTP"},{"family":"Inkling 2 Small","index":72.1,"pack":"","bits":4,"engine":"oMLX 0.8.2","daily":41.3,"coding":null,"top":52.7,"read":1259.3,"read_at":"4K","mem":null,"disk":false,"kl":null,"kl_to":null,"reply":"mostly reasoning","fans":"stock fans","date":"2026-11-21","finding":"16_omlx_082_refresh","run":false,"link":"https://huggingface.co/mlx-community/Inkling-2-Small-oQ4e"},{"family":"GLM-5.3","index":66.9,"pack":"4-bit, draft head joined here","bits":4,"engine":"my own engine","daily":39.2,"coding":43.2,"top":51.7,"read":1019.2,"read_at":"4K","mem":396.2,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-12","finding":"63_glm53_own_engine_vs_omlx_085","run":false,"link":"https://huggingface.co/mlx-community/GLM-5.3-4bit"},{"family":"GLM-5.3","index":66.9,"pack":"4-bit, draft head joined here","bits":4,"engine":"oMLX 0.8.5","daily":26.1,"coding":28.7,"top":35.3,"read":705.5,"read_at":"4K","mem":402.7,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-12","finding":"63_glm53_own_engine_vs_omlx_085","run":false,"link":"https://huggingface.co/mlx-community/GLM-5.3-4bit"},{"family":"GLM-5.3","index":66.9,"pack":"4-bit","bits":4,"engine":"oMLX 0.8.0","daily":24.5,"coding":24.4,"top":24.6,"read":648.4,"read_at":"4K","mem":397.5,"disk":false,"kl":null,"kl_to":null,"reply":"reasoning","fans":"stock fans","date":"2026-11-20","finding":"09_omlx_080_four_models","run":false,"link":"https://huggingface.co/mlx-community/GLM-5.3-4bit"},{"family":"Ergo","index":74.2,"pack":"FITQ 3.31 bpw","bits":3,"engine":"botdevhq mlx_tf fork at f9a2bd71","daily":35.6,"coding":45.6,"top":52.3,"read":1224.3,"read_at":"4K","mem":443.0,"disk":false,"kl":"0.0137","kl_to":"MXFP8","reply":"reasoning","fans":"max fans","date":"2026-12-12","finding":"61_ergo_fitq_331","run":false,"link":"https://huggingface.co/botdevhq/Ergo-1.1T-FITQ-3.31bpw"},{"family":"Ergo","index":74.2,"pack":"SiOQ 3.43 bpw","bits":3,"engine":"gilby mlx_tf sioq branch at 9970dbf9","daily":22.5,"coding":43.9,"top":49.1,"read":539.6,"read_at":"32K","mem":446.2,"disk":false,"kl":"0.0342","kl_to":"BF16","reply":"answer","fans":"max fans","date":"2026-12-13","finding":"70_ergo_sioq_343","run":false,"link":"https://huggingface.co/unigilby/Ergo-SiOQ-3.4bpw-nax"},{"family":"Ergo","index":74.2,"pack":"TFQ Balanced","bits":3,"engine":"TensorFold mlx_tf","daily":5.9,"coding":5.8,"top":6.1,"read":28.4,"read_at":"4K","mem":null,"disk":false,"kl":"0.0304","kl_to":"BF16","reply":"answer","fans":"max fans","date":"2026-12-04","finding":"54_ergo_tensorfold_main","run":false,"link":"https://huggingface.co/TensorFold/Ergo-TFQ-Balanced"},{"family":"Hy4","index":74.9,"pack":"oQ4h","bits":4,"engine":"oMLX 0.8.4","daily":18.0,"coding":21.3,"top":24.4,"read":684.0,"read_at":"4K","mem":427.9,"disk":false,"kl":null,"kl_to":null,"reply":"answer","fans":"max fans","date":"2026-12-13","finding":"68_hy4_oq4h_omlx_085","run":false,"link":"https://huggingface.co/Jundot/Hy4-oQ4h-mtp"}]};
+const $ = id => document.getElementById(id), R = D.rules;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const one = n => n == null ? 'not run' : n.toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const biggest = Math.max(...R.macs);
+const bitsOf = s => s.bits == null ? 16 : s.bits;
+const bitText = s => s.bits == null ? 'Original precision' : s.bits + '-bit';
+const fits = (s, mac) => s.mem == null ? mac === biggest : s.mem + R.spare_gib <= mac;
+const sound = s => bitsOf(s) >= R.pack_bits || (s.kl != null && +s.kl <= R.pack_kl);
+// Within one model KL ranks the copies. The original is 0. A copy with no published KL goes by bits, after every copy
+// with a good KL and before every copy with a poor one.
+const drift = s => s.bits == null ? 0 : s.kl == null ? null : +s.kl;
+const tier = s => drift(s) == null ? 1 : drift(s) <= R.pack_kl ? 0 : 2;
+const byCopy = (a, b) => tier(a) - tier(b) || (tier(a) === 1 ? bitsOf(b) - bitsOf(a) : drift(a) - drift(b)) || (b.daily || 0) - (a.daily || 0);
+const klText = s => s.bits == null ? 'original' : s.kl == null ? 'none published' : s.kl;
+const group = list => { const g = new Map(); list.forEach(s => g.set(s.family, [...(g.get(s.family) || []), s])); return [...g.values()]; };
+const bySpeed = (a, b) => (b.daily || 0) - (a.daily || 0) || b.index - a.index;
+// Plain explanations. Each is [title, text].
+const TIPS = {
+  deepswe: ['DeepSWE', 'Real coding jobs taken from software projects. The model works alone, and the score is the share it finished. This is the quality score on this page.'],
+  tb: ['Terminal-Bench', 'Long, hard jobs done by typing commands, the way an engineer works. Scores run low because the jobs are difficult. These come from the official board, version 4.1, unless the page names someone else.'],
+  tie: ['Tied', `Quality scores within ${R.tie_points} points are too close to call, so a second test decides.`],
+  auto: ['AutomationBench', 'Office chores across many apps, such as moving a lead from an email into a sales list. The score is the share done right.'],
+  ram: ['Memory', 'The model has to fit in here to run. To check yours, click the Apple menu, then About This Mac.'],
+  quality: ['Quality', `The share of real coding jobs the model finished in DeepSWE, a public test. Higher is smarter. The best model here scores ${one(Math.max(...D.setups.map(s => s.index)))}%. The figure comes from the model's maker.`],
+  speed: ['Speed', 'How fast the model writes its answer. A token is about three quarters of a word, so 100 tok/s is roughly 75 words a second. Most people read about 4.'],
+  usable: ['Usable speed', `${R.usable_tps} tok/s or more. That is many times faster than you can read.`],
+  good: ['Good quality', `A quality score of ${R.good_index}% or more, so it finished at least half of the coding jobs in the test.`],
+  bits: ['Bits', 'This is a compressed copy. A model is billions of numbers, and the bits are how much space each one gets. Fewer bits makes it smaller and usually faster, but less exact. 8-bit is closer to the original than 4-bit.'],
+  original: ['Original precision', 'The model as its maker released it. Nobody has compressed it further, so nothing is lost.'],
+  engine: ['Engine', 'The app that runs the model on your Mac. The same model can be faster on one engine than on another.'],
+  kl: ['KL', `How far this compressed copy drifts from the original model. 0 means no drift, and lower is better. I count ${R.pack_kl} or lower as close.`],
+  nokl: ['No published KL', 'KL measures how far a compressed copy drifts from the original. I found no published figure for this copy, so its drift is unknown.'],
+  gib: ['GiB', 'A unit of memory. It is the same thing Apple calls a GB when it sells you a 256 GB Mac, so you can compare them directly.'],
+  ssd: ['SSD', "Your Mac's storage. The model leaves part of itself there so that it takes up less memory."],
+  think: ['Thinking', 'Some models work through a problem before they answer. It makes them smarter, but you wait longer.'],
+  fans: ['Fans', 'Max fans means I held both fans at full speed during the test. Stock fans means macOS ran them as usual. A long, heavy job can run slower on stock fans.'],
+  daily: ['Daily use', 'Writing speed in tok/s on ordinary text, with the normal settings. The best guide to how it will feel.'],
+  coding: ['Coding', 'Writing speed in tok/s when it writes code, with the normal settings.'],
+  top: ['Top speed', 'The best case, in tok/s. It writes code and always picks its most likely next word.'],
+  read: ['Reads prompts', 'How fast it reads what you send, in tok/s, before it starts to answer. This matters most for long documents.'],
+  mem: ['Memory', `The most memory the engine used in my test, in GiB. Leave about ${R.spare_gib} GiB more for macOS.`],
+};
+const tip = (key, text) => `<button class="tip" data-tip="${key}">${text}</button>`;
+const state = {mac: null, more: false, sort: 'index', open: new Set()};
+
+const board = s => { const b = D.scores.models[s.family].tb; return b && b.by === 'board' ? b : null; };
+function picks(mac) {
+  D.setups.forEach(s => delete s.over);
+  const ok = D.setups.filter(s => s.mem != null && fits(s, mac) && s.daily != null && sound(s));
+  // DeepSWE ranks the models, each shown by its closest copy to the original. Scores within tie_points of the best are a
+  // tie. The official Terminal-Bench board breaks it, and inside that board's error bar, or with no board score, the faster wins.
+  const closest = group(ok.filter(s => s.daily >= R.usable_tps)).map(list => list.sort(byCopy)[0]).sort((a, b) => b.index - a.index || b.daily - a.daily);
+  const tied = closest.filter(s => closest[0].index - s.index <= R.tie_points);
+  const scored = tied.filter(s => board(s)).sort((a, b) => board(b).score - board(a).score);
+  const level = scored.length ? scored.filter(s => board(scored[0]).score - board(s).score <= board(scored[0]).error) : tied;
+  const best = level.sort(bySpeed)[0];
+  if (best && best !== closest[0]) best.over = [closest[0].family, scored.length > 0];
+  return [best, ok.filter(s => s.index >= R.good_index).sort(bySpeed)[0]];
+}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = d => { const [y, m, n] = d.split('-'); return `${+n} ${MONTHS[m - 1]} ${y}`; };
+const when = s => `Tested ${day(s.date)} on ${tip('fans', s.fans)}.`;
+const REPLY = {reasoning: ', not its final answer', 'mostly reasoning': ' for the most part', mixed: ' and its answer together'};
+const reasoning = s => REPLY[s.reply] ? ` Daily speed was timed on its ${tip('think', 'reasoning')}${REPLY[s.reply]}.` : '';
+const page = s => `${D.repo}/tree/main/findings/${s.finding}` + (s.run ? '#run-it-yourself' : '');
+const memory = s => s.mem == null ? 'not measured' : one(s.mem) + ' GiB' + (s.disk ? ' on disk' : '');
+
+function card(s, big, small) {
+  const kl = s.bits == null ? s.disk ? '' : 'These are the original weights. ' : s.kl == null ? `${tip('nokl', 'No published KL')}. ` : `${tip('kl', 'KL')} ${s.kl}. `;
+  const uses = s.disk ? `${s.bits == null ? 'Original weights' : 'Weights'}, ${one(s.mem)} ${tip('gib', 'GiB')}, with part read from the ${tip('ssd', 'SSD')}.` : `Uses ${one(s.mem)} ${tip('gib', 'GiB')} of memory.`;
+  const why = big === 'Highest quality' && s.over ? ` ${tip('tie', 'Tied')} with ${esc(s.over[0])} on quality, ahead on ${s.over[1] ? tip('tb', 'Terminal-Bench') : 'speed'}.` : '';
+  const mode = s.reply === 'answer' ? ` Timed with ${tip('think', 'thinking')} off. The score is with it on.` : reasoning(s);
+  return `<article class="pick"><p class="role"><b>${big}</b>${small}</p>
+  <h2 class="name">${esc(s.family)}</h2><p class="how">${tip(s.bits == null ? 'original' : 'bits', bitText(s))} on ${tip('engine', esc(s.engine))}</p>
+  <dl class="nums"><div><dt>${tip('quality', 'Quality')}</dt><dd>${one(s.index)}<small>%</small></dd></div><div><dt>${tip('speed', 'Speed')}</dt><dd>${one(s.daily)}<small>tok/s</small></dd></div></dl>
+  <p class="note">${kl}${uses}${mode}${why} ${when(s)}</p><a class="go" href="${page(s)}">${s.run ? 'How to run it' : 'See the test'}</a></article>`;
+}
+function tests(name) {
+  const m = D.scores.models[name], who = v => v == null ? 'not published' : one(v[0]) + '%' + (v[1] === 'maker' ? '' : `, by ${esc(v[1])}`);
+  const tb = m.tb == null ? 'not on the board' : one(m.tb.score) + '%' + (m.tb.by === 'board' ? '' : `, v${m.tb.version} by ${esc(m.tb.by)}`);
+  const cells = [['deepswe', one(m.deepswe) + '%'], ['tb', tb], ['auto', who(m.auto)]];
+  return `<div class="tests"><dl>${cells.map(([k, v]) => `<div><dt>${tip(k, TIPS[k][0])}</dt><dd>${v}</dd></div>`).join('')}</dl><a href="${m.card}">Model card</a></div>`;
+}
+function pack(s) {
+  const cells = [['daily', one(s.daily)], ['coding', one(s.coding)], ['top', one(s.top)],
+    ['read', one(s.read)], ['mem', memory(s)], [s.bits != null && s.kl == null ? 'nokl' : 'kl', klText(s)]];
+  const name = s.bits == null ? (s.pack && s.pack !== 'full' ? `${bitText(s)}, ${s.pack}` : bitText(s)) : s.pack && s.pack !== bitText(s) ? (s.pack.startsWith(bitText(s)) ? s.pack : `${bitText(s)}, ${s.pack}`) : bitText(s);
+  return `<div class="pack"><header><b>${tip(s.bits == null ? 'original' : 'bits', esc(name))}</b><span>${tip('engine', esc(s.engine))}, <a href="${page(s)}">${s.run ? 'run it' : 'see the test'}</a></span></header>
+  <dl>${cells.map(([k, v]) => `<div><dt>${tip(k, k === 'nokl' ? 'KL' : TIPS[k][0])}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="when">${when(s)}${s.daily == null ? '' : reasoning(s)}</p></div>`;
+}
+function draw() {
+  const {mac} = state;
+  $('macs').innerHTML = R.macs.map(m => `<button data-m="${m}" aria-pressed="${m === mac}">${m} GB</button>`).join('');
+  $('picks').hidden = $('more').hidden = !mac;
+  $('rest').hidden = !mac || !state.more;
+  if (!mac) return;
+  const [q, f] = picks(mac);
+  $('picks').innerHTML = q === f ? card(q, 'Best on both', 'highest quality and highest speed')
+    : (q ? card(q, 'Highest quality', `at a ${tip('usable', 'usable speed')}`) : '') + (f ? card(f, 'Highest speed', `at ${tip('good', 'good quality')}`) : '');
+  $('more').textContent = state.more ? 'See less' : 'See more';
+  $('more').setAttribute('aria-expanded', state.more);
+  const fit = D.setups.filter(s => fits(s, mac));
+  const rows = group(fit).map(list => ({name: list[0].family, list: list.sort(state.sort === 'index' ? byCopy : bySpeed), index: list[0].index, daily: Math.max(...list.map(s => s.daily || 0))}));
+  rows.sort(state.sort === 'index' ? byQualityRow : bySpeed);
+  $('title').textContent = `${rows.length} models fit ${mac} GB`;
+  document.querySelectorAll('.sort button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === state.sort));
+  const away = D.setups.length - fit.length, blind = D.setups.filter(s => s.mem == null).length;
+  $('list').innerHTML = rows.map(r => { const on = state.open.has(r.name); return `<div class="model">
+   <button class="row" data-f="${esc(r.name)}" aria-expanded="${on}"><span class="t">${esc(r.name)}</span><span class="r">${one(r.index)}</span><span class="r">${one(r.daily)}</span><span class="chev"></span></button>
+   ${on ? `<div class="packs">${tests(r.name)}${r.list.map(pack).join('')}</div>` : ''}</div>`; }).join('') +
+   (mac === biggest ? '' : `<p class="left">${away} setups are left out. ${away - blind} need more memory, and I have not measured the memory of the other ${blind}.</p>`);
+}
+const byQualityRow = (a, b) => b.index - a.index || b.daily - a.daily;
+function save() { history.replaceState(null, '', state.mac ? `#${state.mac}${state.more ? '-more' : ''}` : location.pathname); }
+function load() {
+  const [m, more] = location.hash.slice(1).split('-');
+  state.mac = R.macs.includes(+m) ? +m : null; state.more = more === 'more'; draw();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  let back;
+  if (b.dataset.m) { state.mac = +b.dataset.m; state.open.clear(); back = `[data-m="${b.dataset.m}"]`; }
+  else if (b.id === 'more') state.more = !state.more;
+  else if (b.dataset.s) state.sort = b.dataset.s;
+  else if (b.dataset.f) { const f = b.dataset.f; state.open.has(f) ? state.open.delete(f) : state.open.add(f); back = `[data-f="${CSS.escape(f)}"]`; }
+  else return;
+  draw(); save();
+  if (back) document.querySelector(back).focus({preventScroll: true});
+});
+$('repo').href = D.repo;
+$('rules').innerHTML = [
+  `<b>Speed</b> is how fast the model writes, in tokens a second, for one person on mixed text. I measured every one on a Mac Studio M5 Ultra 512 GB. A Mac with a smaller chip will be slower.`,
+  `<b>Usable speed</b> means ${R.usable_tps} tok/s or more.`,
+  `<b>Quality</b> is the DeepSWE score that each maker prints on its model card, read ${D.scores.read}. It tests coding, so a model that writes or chats well can still score low. I did not test it myself. Makers run it in slightly different ways, so a gap of a few points means little.`,
+  `<b>A tie</b> is two quality scores within ${R.tie_points} points. The official <a href="${D.scores.tbench}">Terminal-Bench 4.1 board</a> breaks it, read ${D.scores.read}. If that is too close as well, the faster model wins.`,
+  `<b>Good quality</b> means a score of ${R.good_index}% or more, and a copy of at least ${R.pack_bits} bits. A smaller copy counts only if its published KL is ${R.pack_kl} or lower.`,
+  `<b>KL</b> ranks the copies of one model. It is how far a compressed copy drifts from the original, as published, and lower is closer. A copy with no published KL is ranked by its bits, behind any copy with a KL of ${R.pack_kl} or lower. Testers use different text, so a small gap means little.`,
+  `<b>It fits</b> when the peak memory I measured at a 4K prompt plus ${R.spare_gib} GiB for macOS is within your Mac's memory. Longer prompts need more, and a close fit may need the Mac's GPU memory limit raised. I have only the 512 GB Mac, so I worked out the smaller ones.`,
+].map(t => `<li>${t}</li>`).join('');
+const bubble = $('bubble');
+let held = null, timer;
+function show(el) {
+  clearTimeout(timer);
+  if (held && held !== el) held.removeAttribute('aria-describedby');
+  held = el; el.setAttribute('aria-describedby', 'bubble');
+  const [title, text] = TIPS[el.dataset.tip];
+  bubble.innerHTML = `<b>${esc(title)}</b>${esc(text)}`; bubble.hidden = false;
+  const a = el.getBoundingClientRect(), b = bubble.getBoundingClientRect(), wide = document.documentElement.clientWidth;
+  const above = a.top - b.height - 8;
+  bubble.style.left = Math.max(16, Math.min(a.left + a.width / 2 - b.width / 2, wide - b.width - 16)) + scrollX + 'px';
+  bubble.style.top = (above > 8 ? above : a.bottom + 8) + scrollY + 'px';
+}
+function hide() { clearTimeout(timer); if (held) held.removeAttribute('aria-describedby'); held = null; bubble.hidden = true; }
+const later = () => { clearTimeout(timer); timer = setTimeout(hide, 120); };
+document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('.tip'); if (el) show(el); else if (e.target.closest('#bubble')) clearTimeout(timer); else if (held) later(); });
+document.addEventListener('focusin', e => { if (e.target.matches('.tip') && e.target.matches(':focus-visible')) show(e.target); else if (held && e.target !== held) hide(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+document.addEventListener('click', e => { const el = e.target.closest('.tip'); if (el) show(el); else if (!e.target.closest('#bubble')) hide(); });
+addEventListener('hashchange', load);
+load();
+</script>
+</body>
+</html>
