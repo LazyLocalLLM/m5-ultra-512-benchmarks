@@ -71,7 +71,6 @@ Prefill, tok/s.
 
 - **The biggest gain in daily use is on long prompts.** 2.13.3 slowed to 70.6 tok/s on mixed text at 128K. 3.0.1 held 99.3 there. 99.3 ÷ 70.6 = 1.41.
 - **A 128K prompt starts about 11 s sooner.** The first token of a mixed text reply took 41.1 s on 2.13.3, and 30.1 and 29.6 s on the two starts of 3.0.1.
-- **The author claims 1.29 times on this pack.** That is for long coding replies at temperature 1.0, in the [3.0.0 release notes](https://github.com/youssofal/MTPLX/releases/tag/v3.0.0). My eleven tests are not that test. Their gains sit on both sides of it.
 
 ## Where part of the gain may come from
 
@@ -100,7 +99,6 @@ Decode, tok/s, middle and range.
 
 - **It helped greedy code most,** by 1.08 to 1.11 times. 145.6 ÷ 130.8 = 1.11 at 4K.
 - **Code with the own sampler was level,** 1.00 to 1.01 times. Mixed text was 1.04 to 1.09 times, with ranges that overlap.
-- **The author claims little for it on this pack,** 126.8 against 125.5 tok/s. That fits.
 - **I know of no published accuracy figure for S-Mode on this pack.** It stays off my summary page for that reason.
 
 ## Does temperature 0 repeat itself

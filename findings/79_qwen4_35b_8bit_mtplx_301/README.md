@@ -41,14 +41,6 @@ ELI5: MTPLX guesses several tokens ahead with a small helper model called DFlash
 - **On mixed text at 4K that is 143.9 against 195.7 tok/s.** The sampler and the kind of reply also differ between those two, so the gap is not the draft model alone.
 - **To use DFlash2,** send no presence penalty. I did not test a frequency penalty.
 
-## Against the author's own figures
-
-ELI5: The pack's author gives speeds for the same kind of Mac. The prompts and reply lengths are not the same as mine.
-
-- **The author gives 250.6 tok/s** on long coding replies with no limit, and 210.7 on a 4K coding prompt, at temperature 1.0. They are on the [pack's card](https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality), read 14 Dec 2026.
-- **My nearest test gave 175.9 tok/s** (173.0 to 215.2). It is a 4K code prompt at the same sampler with thinking on, stopped at 512 tokens, so all of it was reasoning. I did not run the author's prompt.
-- **Prefill at 4K was 8,543.9 to 8,939.7 tok/s.** The card gives 7,516.
-
 ## Beside the 4-bit pack on oMLX
 
 ELI5: A 4-bit copy is smaller, so it has less to read for every word. An 8-bit copy keeps more of the original.
