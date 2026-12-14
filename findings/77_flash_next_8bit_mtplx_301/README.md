@@ -2,7 +2,7 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
-ELI5: MTPLX's author makes an 8-bit version of Qwen3.8 Flash Next for Macs with 256 GB or more. On 14 Dec 2026 its card said the speed on those Macs had not been measured yet. I measured it on a 512 GB Mac at 4K, 32K and 128K prompts, on MTPLX 3.0.1.
+ELI5: MTPLX's author makes an 8-bit version of Qwen3.8 Flash Next for Macs with 256 GB or more. I ran it on a 512 GB Mac at 4K, 32K and 128K prompts, on MTPLX 3.0.1, to check the author's figure and see whether the speed holds when the prompt is long.
 
 **MTPLX 3.0.1 wrote Qwen3.8 Flash Next Optimized Quality at 97.8, 93.4 and 99.7 tok/s on mixed text with the model's own sampler at 4K, 32K and 128K prompts, and at 128.7, 116.1 and 111.8 tok/s on greedy code. It read cold prompts of 4K and longer at about 4,490 to 4,860 tok/s, so a 128K prompt reached its first token in about 30 s. Temperature 0 repeated itself on 50 of 50 fixed prompts. Peak memory 192.0 GiB. The middle of 5 runs from one start. Mac Studio M5 Ultra 512 GB, max fans, one user, thinking off, 14 Dec 2026.**
 
@@ -31,6 +31,13 @@ Replies of up to 2,048 tokens.
 
 - Each figure is the middle of 5 timed runs from one start. Greedy is temperature 0. The own sampler is temperature 1.0, top-p 0.95 and top-k 20.
 - **Mixed text did not slow down with a longer prompt** that I can call. The ranges overlap, 81.6 to 99.4 at 4K and 87.1 to 103.9 at 128K.
+
+## Against the author's own figure
+
+ELI5: The MTPLX 3.0.0 release notes give a speed for this pack on the same kind of Mac. Mine is close to it.
+
+- **The author's figure is 125.5 tok/s** on a coding prompt with no reply limit, at temperature 1.0 on an M5 Ultra 512 GB, with prefill of 5,030 tok/s at 4K. It is in the [3.0.0 release notes](https://github.com/youssofal/MTPLX/releases/tag/v3.0.0).
+- **Mine is 127.5 tok/s** on new code at a 4K prompt with the model's own sampler and 512-token replies, with prefill of 4,603.6 tok/s. The prompts and reply lengths differ, so read it as about level.
 
 ## What 8 bits cost in speed
 
@@ -70,7 +77,7 @@ ELI5: I send 50 fixed short prompts at temperature 0, five times each. An engine
 ## Memory and heat
 
 - **Peak memory.** 165.8 GiB through the 4K mixed test and 192.0 GiB through 128K, less the 20.7 GiB in use before the start. `vm_stat` once a second, app plus wired plus compressed memory.
-- **What that leaves out.** MTPLX reads the 32 GB n-gram table from the SSD. macOS may keep parts of it in its file cache, which I do not count.
+- **The n-gram table is in that figure.** On this Mac MTPLX put the 29.8 GiB table in GPU memory by its own choice, by its log. On a smaller Mac it can stream the table from the SSD and use less.
 - **What it includes.** MTPLX keeps past prompts in memory, up to 30.7 GB here by its own log. Every timed prompt was new, so none of that sped anything up.
 - **Fans were held at maximum.** The GPU did not throttle.
 
@@ -88,6 +95,10 @@ ELI5: I send 50 fixed short prompts at temperature 0, five times each. An engine
 - **Decode** is tokens written less one, over the time from the first streamed piece to the last, by my client's clock.
 - **Prefill** is the prompt's tokens, as the server counted them, over the time to the first token.
 - **Every row is good.** 65 of 65 speed rows, which is 55 timed runs and 10 warm-ups.
+
+## Corrections
+
+- **14 Dec 2026.** The first version of this page said MTPLX read the n-gram table from the SSD. Its log shows the table was held in GPU memory. The first version also quoted the pack's card, which says the speed on 256 GB and 512 GB Macs is not measured. The 3.0.0 release notes do give one.
 
 ## Check it yourself
 
