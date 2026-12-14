@@ -233,3 +233,10 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4629.9,4589.2,4974.2,5,1,mixed,32768,MTPLX 3.0.1,2026-12-14,78_mtplx_2133_vs_301_flash_next,86e71a590cc0
 "Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4600.9,3778.2,4636.2,10,1,code,131072,MTPLX 3.0.1,2026-12-14,78_mtplx_2133_vs_301_flash_next,86e71a590cc0
 "Qwen3.8 Flash Next, 8-bit",Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality,,4613.9,3752.1,4630.1,5,1,mixed,131072,MTPLX 3.0.1,2026-12-14,78_mtplx_2133_vs_301_flash_next,86e71a590cc0
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,,4802.1,4348.8,7305.9,10,2,code,1024,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,,8909.5,3150.5,9195.5,30,2,code,4096,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,,8779.2,8415.6,9169.8,10,2,mixed,4096,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,yes,10638.8,9178.6,10888.7,20,2,code,32768,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,,10511.7,10290.7,10864.8,10,2,mixed,32768,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,,10147.8,9844.7,10276.7,20,2,code,131072,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a
+"Qwen4 35B-A3B, 8-bit",Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality,,10153.0,10113.0,10224.0,10,2,mixed,131072,MTPLX 3.0.1,2026-12-14,79_qwen4_35b_8bit_mtplx_301,314bfee27d5f d634e6cba14a

@@ -8,15 +8,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 14 Dec 2026 22:41 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 14 Dec 2026 23:47 SGT. Decode speed in tok/s, one user, one Mac.
 
-- **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, oQ4e at 252.7 and Qwen3.8 Flash Next, 4-bit at 229.8.
-- **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen3.8 Flash Next, 4-bit at 157.9 and Qwen3.8 27B, 4-bit at 140.4.
+- **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
+- **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 38 models, 665 setups and 77 findings.
-- **Newest finding.** Finding 78, 14 Dec 2026. [MTPLX 3.0.1 writes Qwen3.8 Flash Next 1.16 to 1.41 times as fast as 2.13.3](findings/78_mtplx_2133_vs_301_flash_next).
+- **Coverage.** 39 models, 672 setups and 78 findings.
+- **Newest finding.** Finding 79, 14 Dec 2026. [Qwen4 35B-A3B at 8 bits on MTPLX 3.0.1 writes greedy code at up to 299.1 tok/s](findings/79_qwen4_35b_8bit_mtplx_301).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -45,6 +45,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | oMLX 0.8.5 with its kernels | [0.073](https://github.com/jundot/omlx/releases/tag/v0.8.6rc2) against BF16, measured by oMLX's author. That is on FLORES text, with 0.087 on Aya and 0.034 on code, for oMLX's own oQ4e build, 32.80 GiB as this pack is. I have not checked that the files are the same | **252.7** | **207.5** | **212.7** | **10,389.5**, 32K mixed prompt | not measured yet |  | answer for max, reasoning for median, answer for code | max fans | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+| [8-bit](https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality) | MTPLX 3.0.1 | [0.0213](https://huggingface.co/Youssofal/Qwen4-35B-A3B-MTPLX-Optimized-Quality) against BF16, measured by the pack's author. That is on the author's 12K test. The same card gives 0.0094 on 40 coding chats | **299.1** | **195.7** | **175.9** | **10,638.8**, 32K code prompt | **56.5** | 96 GB | answer for max, reasoning for median, reasoning for code | max fans | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
 | [NVFP4 GGUF](https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF) | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve | none | **160.6** | **82.1** | **114.3** | **5,039.3**, 4K code prompt | not measured yet |  | answer | max fans | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
 
 #### Qwen3.8 Flash Next
@@ -239,6 +240,21 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking on, reply is reasoning text, INT8 activation prefill off, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 207.5 | 197.8 to 244.6 | 5 | 2026-12-05 | `0008e5c11959` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
 | median | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 192.2 | 190.4 to 196.4 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
 | code, own sampler | oMLX 0.8.5 with its kernels, MTP draft on, default depth, thinking switched off, INT8 activation prefill off, start b, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 212.7 | 199.7 to 224.3 | 5 | 2026-12-05 | `b8c249c9c50c` | [56](findings/56_qwen4_35b_a3b_omlx_085) |
+
+</details>
+
+<details>
+<summary><b>Qwen4 35B-A3B, 8-bit</b>, 7 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, DFlash2 draft model loaded, thinking off, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 299.1 | 270.2 to 335.8 | 5 | 2026-12-14 | `d634e6cba14a` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
+| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, DFlash2 draft model loaded, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 291.7 | 221.7 to 314.1 | 5 | 2026-12-14 | `d634e6cba14a` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
+| max | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, DFlash2 draft model loaded, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 243.0 | 198.9 to 280.9 | 5 | 2026-12-14 | `d634e6cba14a` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
+| median | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, DFlash2 draft model, thinking on, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K mixed | 512 | 195.7 | 159.0 to 220.4 | 5 | 2026-12-14 | `314bfee27d5f` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
+| median | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, built-in draft head because the sampler has a presence penalty, thinking off, one start, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K mixed | 512 | 143.9 | 126.9 to 153.0 | 5 | 2026-12-14 | `d634e6cba14a` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
+| code, own sampler | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, DFlash2 draft model, thinking on, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 20 | 4K code | 512 | 175.9 | 173.0 to 215.2 | 5 | 2026-12-14 | `314bfee27d5f` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
+| code, own sampler | MTPLX 3.0.1, Optimized Quality pack, default lossless mode, built-in draft head because the sampler has a presence penalty, thinking off, one start, max fans | temperature 0.7, top-p 0.8, top-k 20 | 4K code | 512 | 165.6 | 157.5 to 171.6 | 5 | 2026-12-14 | `d634e6cba14a` | [79](findings/79_qwen4_35b_8bit_mtplx_301) |
 
 </details>
 
@@ -1199,6 +1215,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 79. [Qwen4 35B-A3B at 8 bits on MTPLX 3.0.1 writes greedy code at up to 299.1 tok/s](findings/79_qwen4_35b_8bit_mtplx_301)
+
+Runs of 14 Dec 2026. Qwen4 35B-A3B Optimized Quality, 8-bit, lossless, on MTPLX 3.0.1. Greedy code wrote 299.1 tok/s at a 1K prompt, thinking off. Mixed text wrote 195.7, 173.8 and 174.8 tok/s at 4K, 32K and 128K with thinking on, and 143.9, 140.2 and 125.1 with thinking off, where the sampler's presence penalty switches the DFlash2 draft model off. KL 0.0213 against BF16 by the pack's author. Peak memory 131.0 GiB. The middle of 5 runs from one start. Max fans, no throttling. 14 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text only, Qwen4 35B-A3B 8-bit on MTPLX 3.0.1. Prefill on the left, thinking off then on, is 8,543.9 and 8,844.4 tok/s at 4K, 10,361.1 and 10,756.4 at 32K, 10,166.6 and 10,129.1 at 128K. Decode on the right is 143.9 and 195.7 tok/s at 4K, 140.2 and 173.8 at 32K, 125.1 and 174.8 at 128K. Each side has its own scale.](findings/79_qwen4_35b_8bit_mtplx_301/chart_mixed.png)
+
+</details>
 
 ### 78. [MTPLX 3.0.1 writes Qwen3.8 Flash Next 1.16 to 1.41 times as fast as 2.13.3](findings/78_mtplx_2133_vs_301_flash_next)
 
