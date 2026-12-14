@@ -141,6 +141,42 @@ ELI5: I started 3.0.1 twice, about three hours apart.
 - **Order.** 3.0.1 at 17:33, 2.13.3 at 20:16, 3.0.1 again at 20:50, then S-Mode at 21:17 SGT, 14 Dec 2026. Nothing of mine timed ran beside them. The Qwen4 download ended before 2.13.3 started.
 - **Runs.** `7d39589c91b2` is 2.13.3. `898dec7c8978` and `86e71a590cc0` are 3.0.1, and the first is the run in finding 77. `994d82ded51a` is S-Mode.
 
+## Run it yourself
+
+ELI5: Copy these lines into Terminal one block at a time. You need [uv](https://docs.astral.sh/uv/) and git.
+
+Install the version I ran.
+
+```bash
+git clone https://github.com/youssofal/MTPLX mtplx-3.0.1
+git -C mtplx-3.0.1 checkout 3657ab9c106bcea5ec00a9b6b76f9f363c34407b
+(cd mtplx-3.0.1 && uv sync --locked --no-dev --extra server --python 3.12)
+```
+
+Fetch the weights I ran.
+
+```bash
+uvx --from huggingface_hub hf download Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality --revision 56b2d9ffcf04b6fb33617af8f9d6523cfbafa573 --local-dir flash-next-8bit
+```
+
+Start the server.
+
+```bash
+mtplx-3.0.1/.venv/bin/mtplx serve --model flash-next-8bit --host 127.0.0.1 --port 8000 --context-window 196608 --ssd-session-cache off
+```
+
+Send one request from a second Terminal window.
+
+```bash
+curl -s http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{"model": "flash-next-8bit", "messages": [{"role": "user", "content": "Write a Python function that merges two sorted lists, with tests."}], "max_tokens": 512, "temperature": 1.0, "top_p": 0.95, "top_k": 20, "chat_template_kwargs": {"enable_thinking": false}}' | python3 -m json.tool
+```
+
+- **Read the speed.** `predicted_per_second` in the `timings` block is decode and `prompt_per_second` is prefill, by the server's own clock. Mine in this finding are by my client's clock.
+- **For 2.13.3,** check out `b16e30ee3f9650617eaa1563238f0e41526ccca5` into a second folder, install it the same way and add `--no-stats-footer` to the serve line.
+- **For S-Mode,** add `--s-mode` to the 3.0.1 serve line.
+- **The weights are 158.3 GiB.** The server peaked at 197.8 GiB or less in my runs.
+- **Expect a different figure from one short request.** My tables use prompts of 1K to 128K tokens, the middle of 5 runs or more, and fans held at maximum.
+
 ## How I measured
 
 - **Decode** is tokens written less one, over the time from the first streamed piece to the last, by my client's clock.

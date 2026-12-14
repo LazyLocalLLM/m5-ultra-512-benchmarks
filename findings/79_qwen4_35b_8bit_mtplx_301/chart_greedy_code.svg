@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1600" height="900" fill="#14161F"/>
+<rect width="1600" height="10" fill="#F5D600"/>
+<text x="70.0" y="110.0" font-size="56" font-weight="650" fill="#F4F4F6" text-anchor="start">Qwen4 35B-A3B, my fastest greedy code so far</text>
+<text x="70.0" y="162.0" font-size="30" font-weight="400" fill="#C5C9D6" text-anchor="start">MTPLX at 8 bits against oMLX at 4 bits. Mac Studio M5 Ultra 512 GB.</text>
+<rect x="70" y="222" width="26" height="26" rx="4" fill="#8E93A3"/>
+<text x="108.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">oMLX 0.8.5, 4-bit, 5 Dec</text>
+<rect x="508" y="222" width="26" height="26" rx="4" fill="#F5D600"/>
+<text x="546.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">MTPLX 3.0.1, 8-bit, 14 Dec</text>
+<text x="710.0" y="300.0" font-size="30" font-weight="650" fill="#F4F4F6" text-anchor="end">Prefill, reading the prompt</text>
+<text x="890.0" y="300.0" font-size="30" font-weight="650" fill="#F4F4F6" text-anchor="start">Decode, writing the reply</text>
+<text x="800.0" y="330.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">Context length</text>
+<line x1="710.0" y1="340" x2="710.0" y2="690" stroke="#8A90A2" stroke-width="2"/>
+<text x="710.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">0</text>
+<line x1="550.0" y1="340" x2="550.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="550.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">4,000</text>
+<line x1="390.0" y1="340" x2="390.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="390.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">8,000</text>
+<line x1="230.0" y1="340" x2="230.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="230.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">12,000</text>
+<text x="470.0" y="754.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">tok/s</text>
+<line x1="890.0" y1="340" x2="890.0" y2="690" stroke="#8A90A2" stroke-width="2"/>
+<text x="890.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">0</text>
+<line x1="1050.0" y1="340" x2="1050.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="1050.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">100</text>
+<line x1="1210.0" y1="340" x2="1210.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="1210.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">200</text>
+<line x1="1370.0" y1="340" x2="1370.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="1370.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">300</text>
+<text x="1130.0" y="754.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">tok/s</text>
+<text x="800.0" y="439.5" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">1K</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,382.5 h169.5 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-169.5 z" fill="#8E93A3"/></g>
+<path d="M890.0,382.5 h396.4 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-396.4 z" fill="#8E93A3"/>
+<text x="548.5" y="414.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">4,436.8</text>
+<text x="1278.4" y="414.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">252.7</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,428.5 h180.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-180.2 z" fill="#F5D600"/></g>
+<path d="M890.0,428.5 h470.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-470.6 z" fill="#F5D600"/>
+<text x="537.8" y="460.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">4,704.9</text>
+<text x="1352.6" y="460.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">299.1</text>
+<text x="800.0" y="614.5" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">4K</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,557.5 h387.3 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-387.3 z" fill="#8E93A3"/></g>
+<path d="M890.0,557.5 h358.1 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-358.1 z" fill="#8E93A3"/>
+<text x="330.7" y="589.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">9,881.7</text>
+<text x="1240.1" y="589.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">228.8</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,603.5 h348.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-348.6 z" fill="#F5D600"/></g>
+<path d="M890.0,603.5 h458.7 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-458.7 z" fill="#F5D600"/>
+<text x="369.4" y="635.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">8,914.6</text>
+<text x="1340.7" y="635.5" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">291.7</text>
+<text x="70.0" y="808.0" font-size="22" font-weight="400" fill="#8A90A2" text-anchor="start">Greedy code at temperature 0, thinking off, replies of up to 2,048 tokens. The weights differ. Each side has its own scale.</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#8A90A2" text-anchor="start">One user, middle of 5 runs, one start each, max fans, 2026.</text>
+<text x="1530.0" y="848.0" font-size="26" font-weight="600" fill="#42FCF9" text-anchor="end">@LazyLocalLLM</text>
+</svg>
