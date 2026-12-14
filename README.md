@@ -8,7 +8,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 15 Dec 2026 02:31 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 15 Dec 2026 02:58 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
@@ -42,14 +42,14 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Qwen4 35B-A3B
 
-##### 4-bit
+##### Qwen4 35B-A3B - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4e](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | oMLX 0.8.5 with its kernels | [0.073](https://github.com/jundot/omlx/releases/tag/v0.8.6rc2) against BF16, measured by oMLX's author. That is on FLORES text, with 0.087 on Aya and 0.034 on code, for oMLX's own oQ4e build, 32.80 GiB as this pack is. I have not checked that the files are the same | **252.7** | **207.5** | **212.7** | **10,389.5**, 32K mixed prompt | not measured yet |  | answer for max, reasoning for median, answer for code | max fans | [56](findings/56_qwen4_35b_a3b_omlx_085) |
 | [NVFP4 GGUF](https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF) | Magnitude cli 0.3.24, inference program started directly, not through magnitude serve | none | **160.6** | **82.1** | **114.3** | **5,039.3**, 4K code prompt | not measured yet |  | answer | max fans | [58](findings/58_qwen4_35b_a3b_magnitude_0324) |
 
-##### 8-bit
+##### Qwen4 35B-A3B - 8-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -57,7 +57,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Qwen3.8 Flash Next
 
-##### 3-bit
+##### Qwen3.8 Flash Next - 3-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -65,25 +65,25 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [IQ3_S](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | llama.cpp b12359 | [0.147](https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF) against BF16, 51,200 tokens, measured by UkisAI | **58.2** | **55.7** |  | **1,403.2**, 4K code prompt | not measured yet |  | answer | stock fans | [24](findings/24_qwen38_flash_next_strata_0219) |
 | [TFQ3](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-TFQ3) | TensorFold 1.4.1 | none | **198.5** | **124.2** | **183.4** | **3,488.1**, 4K code prompt | **107.0**, on TensorFold 1.3.7 | 256 GB | answer | max fans | [57](findings/57_tensorfold_141_refresh), [51](findings/51_peak_memory) |
 
-##### 4-bit
+##### Qwen3.8 Flash Next - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [4-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-4bit-MTP) | TensorFold 1.4.1 | none | **229.8** | **157.9** | **191.9** | **3,725.9**, 4K mixed prompt | **125.4**, on TensorFold 1.3.7 | 256 GB | answer | max fans | [57](findings/57_tensorfold_141_refresh), [51](findings/51_peak_memory) |
 
-##### 6-bit
+##### Qwen3.8 Flash Next - 6-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [6-bit](https://huggingface.co/TensorFold/Qwen3.8-Flash-Next-MLX-6bit-MTP) | TensorFold 1.3.3 | none | **201.3** | **114.5** |  | **3,841.0**, 4K mixed prompt | not measured yet |  | answer | stock fans | [19](findings/19_tensorfold_133_refresh) |
 
-##### 8-bit
+##### Qwen3.8 Flash Next - 8-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [8-bit](https://huggingface.co/Youssofal/Qwen3.8-Flash-Next-MTPLX-Optimized-Quality) | MTPLX 3.0.1 | none | **143.5** | **102.6** | **127.0** | **4,887.8**, 32K code prompt | **165.4** | 256 GB | answer | max fans | [78](findings/78_mtplx_2133_vs_301_flash_next) |
 
-##### Full or maker's precision
+##### Qwen3.8 Flash Next - Full or maker's precision
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -91,14 +91,14 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Qwen3.8 27B
 
-##### 4-bit
+##### Qwen3.8 27B - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [4-bit](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit) | TensorFold 1.4.2 | [0.054](https://huggingface.co/nace-ai/Qwen3.8-27B-MLX) against BF16, measured by Nace. Nace measured mlx-community/Qwen3.8-27B-4bit. I compared all 2,180 tensors and this pack is the same, byte for byte | **323.2** | **140.4** | **215.1** | **1,867.5**, 4K code prompt | **65.1**, on TensorFold 1.3.7 | 96 GB | answer | max fans | [59](findings/59_tensorfold_142_refresh), [51](findings/51_peak_memory) |
 | [4-bit](https://huggingface.co/TensorFold/Qwen3.8-27B-MLX-4bit) | mlx-lm 0.32.2 on MLX 0.32.5 | [0.054](https://huggingface.co/nace-ai/Qwen3.8-27B-MLX) against BF16, measured by Nace. Nace measured mlx-community/Qwen3.8-27B-4bit. I compared all 2,180 tensors and this pack is the same, byte for byte | **45.3** | **44.8** |  | **2,153.5**, 4K mixed prompt | not measured yet |  | answer | max fans | [49](findings/49_mlxlm_on_mlx_0325) |
 
-##### Full or maker's precision
+##### Qwen3.8 27B - Full or maker's precision
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -106,13 +106,13 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Inkling 2 Mini
 
-##### 3-bit
+##### Inkling 2 Mini - 3-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ3e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ3e-mtp) | oMLX 0.8.5 with its kernels | [0.0413](https://huggingface.co/Jundot/Inkling-2-Mini-oQ3h-mtp) against BF16, measured by oMLX's author. That is on Aya text, with 0.0042 on code, for oMLX's own oQ3e build. I have not checked that the files are the same | **175.3** | **126.7** | **129.6** | **4,807.8**, 4K code prompt | **19.0**, on oMLX 0.8.4 with its kernels | 96 GB | reasoning | max fans | [55](findings/55_inkling2_mini_omlx_085), [51](findings/51_peak_memory) |
 
-##### 4-bit
+##### Inkling 2 Mini - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -122,14 +122,14 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | Rapid-MLX 1.1.3 | none | **70.8** | **70.6** | **74.7** | **3,420.9**, 4K code prompt | **21.4**, on Rapid-MLX 1.1.1 | 96 GB | reasoning | stock fans | [52](findings/52_inkling2_mini_rapidmlx_113), [51](findings/51_peak_memory) |
 | [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | Strata 0.2.20 | [0.0000](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) against the original weights. The card gives no token count | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | **23.0** | 96 GB | answer | stock fans | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
-##### 8-bit
+##### Inkling 2 Mini - 8-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [8-bit](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) | mlx-serve 26.11.4 | [0.0040](https://huggingface.co/ddalcu/Inkling-2-Mini-MLX-8bit) against the maker's release, 7,318 tokens | **197.5** | **111.9** | **144.8** | **6,551.7**, 4K code prompt | **23.6** | 96 GB | reasoning | stock fans | [46](findings/46_mlxserve_26114), [51](findings/51_peak_memory) |
 | [UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) | Strata 0.2.20 | [0.0014](https://huggingface.co/kr4ckhe4d/inkling-2-mini-i8-u6e-dflash2-radiance) against BF16, 5,000 tokens, measured by kr4ckhe4d. From the top 20 tokens only | **60.1** | **58.2** | **57.2** | **3,216.4**, 4K mixed prompt | **39.3** | 96 GB | answer | stock fans | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
-##### Full or maker's precision
+##### Inkling 2 Mini - Full or maker's precision
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -138,7 +138,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### GLM-5.3 Flash
 
-##### 4-bit
+##### GLM-5.3 Flash - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -148,13 +148,13 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [oQ4e](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4e-mtp) | TensorFold 1.4.2 | [0.069](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ4h-mtp) against the maker's FP8 release, measured by the pack's author. That is on FLORES+ text. The same card gives 0.25 on Aya and 0.068 on code. Against BF16, Ciru measured 0.050 and wren6991 measured 0.142, each on its own text | **88.1** | **66.8** | **70.4** | **1,975.0**, 4K code prompt | **184.2** | 256 GB | answer | max fans | [66](findings/66_glm53_flash_oq4e_tensorfold_142) |
 | [EXLR8 bit429](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4) | Tessera 0.7.6 | [0.0439](https://huggingface.co/kindlingai/glm-5.3-flash-exlr8-k2-k3-k4) against BF16, 65,504 tokens | **83.9** | **53.4** | **70.4** | **1,351.7**, 32K mixed prompt | **179.8** | 256 GB | answer for max, mixed for median, answer for code | max fans | [75](findings/75_tessera_glm53_flash_exlr8) |
 
-##### 6-bit
+##### GLM-5.3 Flash - 6-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [6-bit](https://huggingface.co/Jundot/GLM-5.3-Flash-oQ6e-mtp) | oMLX 0.7.3 with its kernels | none | not run yet | **57.8** |  | **1,858.8**, 4K mixed prompt | not measured yet |  | reasoning | stock fans | [2](findings/02_ten_models_4k_to_1m) |
 
-##### 8-bit
+##### GLM-5.3 Flash - 8-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -162,13 +162,13 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### DeepSeek V4.1 Flash 1017
 
-##### 4-bit
+##### DeepSeek V4.1 Flash 1017 - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4e-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp) | oMLX 0.8.0 with its kernels for max, oMLX 0.8.5 with its kernels for median | none | **86.2** | **62.3** | **69.2** | **2,968.5**, 4K code prompt, on oMLX 0.8.5 with its kernels | **405.6** | 512 GB | answer | stock fans for max, max fans for median, max fans for code | [5](findings/05_dsv41_omlx_080_max_push), [69](findings/69_dsv41_oq4e_omlx_085) |
 
-##### Full or maker's precision
+##### DeepSeek V4.1 Flash 1017 - Full or maker's precision
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -177,14 +177,14 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Hy4-flash
 
-##### 4-bit
+##### Hy4-flash - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ4h](https://huggingface.co/Jundot/Hy4-flash-oQ4h-mtp) | oMLX 0.8.5 with its kernels | none | **86.9** | **59.7** | **75.5** | **2,555.5**, 4K mixed prompt | **128.2** | 256 GB | answer | max fans | [67](findings/67_hy4_flash_oq4h_omlx_085) |
 | [4-bit](https://huggingface.co/TensorFold/Hy4-flash-MLX-4bit-MTP) | TensorFold 1.3.4 for max, TensorFold 1.4.2 for code | none | **79.0** | **51.6** | **47.6** | **1,658.6**, 1K code prompt | **121.0**, weights on disk, on TensorFold 1.3.7 | 256 GB | reasoning | stock fans for max, stock fans for median, max fans for code | [27](findings/27_tensorfold_134_refresh), [59](findings/59_tensorfold_142_refresh), [51](findings/51_peak_memory) |
 
-##### 8-bit
+##### Hy4-flash - 8-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -192,7 +192,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Inkling 2 Small
 
-##### 4-bit
+##### Inkling 2 Small - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -200,7 +200,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### GLM-5.3
 
-##### 4-bit
+##### GLM-5.3 - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -210,7 +210,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Ergo
 
-##### 3-bit
+##### Ergo - 3-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -220,7 +220,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 
 #### Hy4
 
-##### 4-bit
+##### Hy4 - 4-bit
 
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
