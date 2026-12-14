@@ -8,7 +8,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 15 Dec 2026 02:58 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 15 Dec 2026 04:21 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
@@ -119,7 +119,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [Bare Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) | MTPLX 2.13.3 | [0.0297](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Bare-Speed) against the maker's release, 256 tokens | **154.8** | **127.0** | **125.4** | **4,684.1**, 4K code prompt | **20.9** | 96 GB | reasoning | stock fans | [39](findings/39_inkling2_mini_mtplx_2133), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [oQ4e](https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp) | oMLX 0.8.5 with its kernels | [0.0049](https://huggingface.co/Jundot/Inkling-2-Mini-oQ4h-mtp) against BF16, measured by oMLX's author. That is on Aya text, with 0.0007 on code, for oMLX's own oQ4e build. I have not checked that the files are the same | **161.9** | **123.8** | **133.8** | **5,113.4**, 4K code prompt | **21.9**, on oMLX 0.8.4 with its kernels | 96 GB | reasoning | max fans | [55](findings/55_inkling2_mini_omlx_085), [51](findings/51_peak_memory) |
 | [Optimized Speed](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | [0.0195](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Speed) against the maker's release, 256 tokens | **152.0** | **113.0** | **127.2** | **4,710.3**, 4K code prompt, on MTPLX 2.13.3 | **25.0** | 96 GB | reasoning | stock fans | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
-| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | Rapid-MLX 1.1.3 | none | **70.8** | **70.6** | **74.7** | **3,420.9**, 4K code prompt | **21.4**, on Rapid-MLX 1.1.1 | 96 GB | reasoning | stock fans | [52](findings/52_inkling2_mini_rapidmlx_113), [51](findings/51_peak_memory) |
+| [4-bit](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit) | Rapid-MLX 1.1.3 | [0.0237](https://huggingface.co/barozp/Inkling-2-Mini-MLX-3bit) against the maker's release, 61,240 tokens, measured by barozp. On 35 conversations the model wrote, answers only. The weights are the same files I ran | **70.8** | **70.6** | **74.7** | **3,420.9**, 4K code prompt | **21.4**, on Rapid-MLX 1.1.1 | 96 GB | reasoning | stock fans | [52](findings/52_inkling2_mini_rapidmlx_113), [51](findings/51_peak_memory) |
 | [SQ-20](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) | Strata 0.2.20 | [0.0000](https://huggingface.co/strata-engine/Inkling-2-Mini-Strata) against the original weights. The card gives no token count | **106.1** | **59.3** | **58.6** | **3,386.8**, 4K mixed prompt | **23.0** | 96 GB | answer | stock fans | [30](findings/30_inkling2_mini_strata_0220), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
 ##### Inkling 2 Mini - 8-bit
