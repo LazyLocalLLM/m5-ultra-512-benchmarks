@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, two rows ran a pre-release.** The two Inkling 2 Mini 8-bit rows on mlx-serve ran the 26.11.4 pre-release. Use the stable 26.11.4 of 27 Nov 2026 or later instead. Every other row ran on a tagged release.
+
 ELI5: The summary showed two speeds a model. Max is greedy decoding on code, the top speed. Median is the model's own sampler on mixed text, closer to daily use. Neither is how a coding agent runs, with the model's own sampler while it writes code. This adds that speed as a third column, for every model on this Mac's disk.
 
 **Qwen3.8 27B 4-bit on TensorFold 1.3.4 wrote 196.2 tok/s of new code with its own sampler, and Qwen3.8 Flash Next 4-bit 165.5. DeepSeek V4.1 Flash wrote 90.9 on TensorFold 1.3.4 with the maker's files and 69.2 on mlx-serve 26.11.3 with the Lossless pack. Inkling 2 Mini wrote 127.2 on MTPLX 2.13.3, as reasoning text. Mac Studio M5 Ultra 512 GB, one user, 4K code prompt, 512-token replies, middle of 5 runs, 25 Nov 2026.**

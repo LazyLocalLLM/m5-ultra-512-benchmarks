@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, an unreleased branch of a fork.** This page ran the `sioq` branch of gilby/TensorFold, a fork of TensorFold, at commit 9970dbf9. It is not in TensorFold's main and has no release. The branch has moved since, to 48b2d84d on 14 Dec 2026, and a newer commit may behave differently. To match these figures, build commit 9970dbf9.
+
 ELI5: Amazon Ergo is a 1.1 trillion parameter model. Its own files are too big for a 512 GB Mac. unigilby squeezed it to 441.7 GiB in a format called SiOQ, and a branch of TensorFold's small engine reads it. I ran that pack on that branch with the settings its card gives, on the same harness and prompts as every other model here. It is the second Ergo pack I have put through these tests, after FITQ in [finding 61](../61_ergo_fitq_331). This time each test also ran at 32K and 128K prompts.
 
 **The SiOQ 3.43 bpw pack of Amazon Ergo wrote 49.1 tok/s on greedy code and 22.5 tok/s with the model's own sampler on mixed text at a 4K prompt, the middle of 5 runs from one start, on the `sioq` branch of gilby/TensorFold's mlx_tf with the DSpark drafter and the card's own settings. It read a 4K prompt at about 527 tok/s. At a 32K prompt it wrote 30.0 and 17.5 tok/s. Peak memory was 446.2 GiB. Its author publishes a KL divergence of 0.0342 against the BF16 original. Every row was good and nothing throttled. Mac Studio M5 Ultra 512 GB, max fans, one user, thinking off, 13 Dec 2026.**

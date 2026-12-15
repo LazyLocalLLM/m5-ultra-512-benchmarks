@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, pre-release.** This page ran mlx-serve v26.11.4-pre-release.1, which its author marked pre-release. Use the stable release instead. mlx-serve 26.11.4 came out on 27 Nov 2026 and is timed in [finding 46](../46_mlxserve_26114).
+
 Updated on 22 Nov 2026 at 21:24 SGT with drafts off on the sampler and the text check, from a start at 21:16 SGT.
 
 ELI5: mlx-serve's author released a pre-release on 22 Nov 2026 that adds Inkling 2 Mini, with an 8-bit pack made for it. A pre-release is not a stable release yet. Its code is the project's main branch at commit 2fe9be83, so I ran it and label every figure with that. I'll rerun it when 26.11.4 ships. Max is greedy at temperature 0 while writing new code. Median is the model's own sampler on mixed text.

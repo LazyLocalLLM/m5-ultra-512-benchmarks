@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, experimental code, no release.** My own engine is a patched build of drowzeys' GLM-5.3 port of TensorFold. It is not part of TensorFold and has no release. It may change at any time. To match these figures, use commit 1ec8e92 with the patch named below.
+
 ELI5: I have my own engine build for the full GLM-5.3 model, published at [LazyLocalLLM/glm53-m5-ultra](https://github.com/LazyLocalLLM/glm53-m5-ultra). Until now it was only measured with its own scripts. Here it runs on the same harness, the same prompts and the same tests as every other engine on this page. It is my own work, so read it with that in mind. The rows are in this folder for anyone to check.
 
 **glm53-m5-ultra at profile opt-v8b wrote full GLM-5.3 4-bit at 39.0 tok/s with the model's own sampler on mixed text and 47.6 to 51.9 tok/s on greedy code, the middle of 10 runs over two starts. The summary's oMLX lines on the same weights are 23.4 to 25.0 tok/s, measured on older oMLX releases with stock fans, so that is not a like-for-like pair. The same-day pair with oMLX 0.8.5 is in [finding 63](../63_glm53_own_engine_vs_omlx_085). It read a cold 4K prompt at about 1,010 tok/s and peaked at 396.0 GiB of memory. Mac Studio M5 Ultra 512 GB, max fans, one user, 5 timed runs a cell, 12 Dec 2026.**

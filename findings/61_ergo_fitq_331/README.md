@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, a fork with no release.** This page ran botdevhq/tensorfold-fitq-m5, a fork of TensorFold's small engine, at commit f9a2bd71. It is not part of TensorFold and has no release. It may change at any time. To match these figures, build that exact commit.
+
 ELI5: Amazon Ergo is a 1.1 trillion parameter model. Its own files are too big for a 512 GB Mac. botdevhq squeezed it to 426 GiB in a format called FITQ and wrote an engine that reads it. I ran that pack on that engine, on the same harness and prompts as every other model on this page. It is the first of several Ergo packs I am putting through the same tests.
 
 **The FITQ 3.31 bpw pack of Amazon Ergo wrote 31.1 tok/s with the model's own sampler on mixed text and 43.9 to 51.8 tok/s on greedy code, the middle of 10 runs over two starts, on botdevhq's fork of TensorFold's mlx_tf with the DSpark drafter. It read a 4K prompt at about 1,220 tok/s and peaked at 443.0 GiB of memory. Its author publishes a KL divergence of 0.0137 against Amazon's MXFP8 files. Four of 40 greedy code replies ended early with a tool-call finish, and the GPU was throttled for about 3% of each long start with the fans at maximum. Mac Studio M5 Ultra 512 GB, one user, 5 timed runs a cell, 12 Dec 2026.**

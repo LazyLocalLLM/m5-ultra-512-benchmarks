@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, not a release.** h3.c has no tags or releases. This page ran its main branch at commit 8974cc05. Main may have moved since, and a newer commit may behave differently. To match these figures, build that exact commit.
+
 ELI5: h3.c is a MiniMax H3 engine written from scratch in C with Metal for Apple chips, by antirez. It reads the maker's own full-size files and, by its README, makes a video with sound from one command. I timed it at four of its settings, from its quickest to its slow reference, at two sizes.
 
 **h3.c made a 5-second MiniMax H3 clip at 832 by 480 in 61.5 s at 4 steps, 103.3 s with its README's balanced preset and 170.0 s at its default 20 steps. At 1344 by 768, H3's native size, it took 211.7 s at 4 steps, 413.0 s balanced, 749.3 s at 20 steps and 1760.6 s, 29.3 minutes, at the 50-step reference. One clip a process on the maker's bf16 files, main at 8974cc05, no release. Mac Studio M5 Ultra 512 GB, 24 Nov 2026 SGT.**

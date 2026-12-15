@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, not a release.** This page ran TensorFold main at commit fabe4c2f. No TensorFold release served this model when I ran it. Main may have moved since, and the pack itself has since been replaced. To match these figures, build that exact commit.
+
 ELI5: Ergo is a very large open model from Amazon. TensorFold packed it into 426.4 GiB, which just fits in this Mac's memory. The engine that runs it is TensorFold code that is not in a release yet. It loads and answers, slowly.
 
 **Ergo-TFQ-Balanced writes about 5.9 tok/s and reads a prompt at about 28 tok/s on TensorFold's `engines/mlx_tf`, main at `fabe4c2f`, not in a release yet. A 4K prompt waits 168.0 s for its first word. Mac Studio M5 Ultra 512 GB, max fans, one user, no draft model, thinking off, 5 timed runs a cell, 4 Dec 2026.**

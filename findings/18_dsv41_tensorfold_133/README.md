@@ -2,6 +2,8 @@
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
+> **Warning, experimental code.** TensorFold's DeepSeek server is marked experimental by its own project. It is turned on with `TF_EXPERIMENTAL=deepseek` and built from source as its own target, not the Homebrew program. Version 1.3.3 is a tagged release, but the server itself may change or stop working between releases.
+
 Updated on 23 Nov 2026 at 09:33 SGT. TensorFold 1.3.4 ran this model against 1.3.3 on one night, in [finding 27](../27_tensorfold_134_refresh). The speed and the text are the same. This page stays as the 1.3.3 record.
 
 ELI5: [Finding 17](../17_dsv41_tensorfold_main_1093b795) timed a change to TensorFold on the project's main branch, before any release held it. TensorFold 1.3.3 came out on 22 Nov 2026 at 04:58 SGT and holds that change. So I ran the same test again on the release, against 1.3.0 on the same night and the same texts, two server starts each. This is the page to use now.
