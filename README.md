@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 15 Dec 2026 07:39 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 16 Dec 2026 04:36 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 39 models, 672 setups and 78 findings.
-- **Newest finding.** Finding 79, 14 Dec 2026. [Qwen4 35B-A3B at 8 bits on MTPLX 3.0.1 writes greedy code at up to 299.1 tok/s](findings/79_qwen4_35b_8bit_mtplx_301).
+- **Coverage.** 39 models, 672 setups and 79 findings.
+- **Newest finding.** Finding 82, 15 Dec 2026. [DeepSeek V4.1 Flash 1214 on four engines, the same lossless weights](findings/82_dsv41_1214_four_engines).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1304,6 +1304,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 82. [DeepSeek V4.1 Flash 1214 on four engines, the same lossless weights](findings/82_dsv41_1214_four_engines)
+
+Runs of 15 Dec 2026. On mixed text with DeepSeek's sampler, SiOQ wrote fastest, at 75.4, 73.8 and 73.9 tok/s at 4K, 32K and 128K prompts. mlx-serve 26.12.4 read prompts fastest, at 3,368.5, 4,424.4 and 4,420.8 tok/s, about 3 to 4 times SiOQ and TensorFold. TensorFold 1.4.2 was second in decode, and oMLX 0.8.5 second in prefill. With 8 users at once, oMLX had the highest total, 91.6 tok/s, and with 4 users mlx-serve did, 81.0 tok/s. SiOQ is an unreleased branch, gilby/TensorFold `sioq-v093` at `651f0b37`. The middle of 5 runs from one start at each size. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 15 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two panels of horizontal bars, mixed text at temperature 1.0, one user. Prefill on the left, at 4K mlx-serve 3,368.5, oMLX 2,487.6, TensorFold 1,173.8, SiOQ 1,161.9 tok/s. At 32K mlx-serve 4,424.4, oMLX 3,909.6, TensorFold 1,522.9, SiOQ 1,162.8. At 128K mlx-serve 4,420.8, oMLX 3,973.9, TensorFold 1,519.5, SiOQ 1,308.7. Decode on the right, at 4K SiOQ 75.4, TensorFold 75.3, mlx-serve 63.4, oMLX 61.6 tok/s. At 32K SiOQ 73.8, TensorFold 70.1, oMLX 61.4, mlx-serve 59.5. At 128K SiOQ 73.9, oMLX 60.0, mlx-serve 59.6, TensorFold 59.5.](findings/82_dsv41_1214_four_engines/chart_mixed.png)
+
+</details>
 
 ### 79. [Qwen4 35B-A3B at 8 bits on MTPLX 3.0.1 writes greedy code at up to 299.1 tok/s](findings/79_qwen4_35b_8bit_mtplx_301)
 
