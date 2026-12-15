@@ -213,6 +213,6 @@ ELI5: What the runs suggest each engine could look at. These are measurements, n
 
 ## Credit
 
-SiOQ and its pack are by gilby. mlx-serve and its lossless pack are by [@ddalcu](https://github.com/ddalcu). TensorFold is by [@ashxhart](https://x.com/ashxhart). oMLX is by [@jundotkim](https://x.com/jundotkim), and its pack is from mlx-community. DeepSeek V4.1 Flash is by DeepSeek. If I have set anything up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues) and I will rerun it.
+SiOQ and its pack are by [@unigilby](https://x.com/unigilby). mlx-serve and its lossless pack are by [@ddalcu](https://github.com/ddalcu). TensorFold is by [@ashxhart](https://x.com/ashxhart). oMLX is by [@jundotkim](https://x.com/jundotkim), and its pack is from mlx-community. DeepSeek V4.1 Flash is by DeepSeek. If I have set anything up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues) and I will rerun it.
 
 Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
