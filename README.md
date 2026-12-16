@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 16 Dec 2026 04:43 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 17 Dec 2026 04:30 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 43 models, 684 setups and 79 findings.
-- **Newest finding.** Finding 82, 15 Dec 2026. [DeepSeek V4.1 Flash 1214 on four engines, the same lossless weights](findings/82_dsv41_1214_four_engines).
+- **Coverage.** 43 models, 690 setups and 81 findings.
+- **Newest finding.** Finding 84, 17 Dec 2026. [DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes fastest of five engines](findings/84_dsv41_1214_ciru_rcs_beta34).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -138,6 +138,18 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | none. Its card calls it the original weights unchanged | **133.8** | **105.6** | **118.9** | **4,676.9**, 4K code prompt, on MTPLX 2.13.3 | **25.3** | 96 GB | reasoning | stock fans | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | Ollama 0.40.17 | original weights | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | stock fans | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
+#### DeepSeek V4.1 Flash 1214
+
+##### DeepSeek V4.1 Flash 1214 - Full or maker's precision
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | Ciru RCS 0.2.0-beta.34, unreleased build | original weights | **115.2** | **86.1** | **97.6** | **4,752.9**, 32K code prompt | **337.5** | 512 GB | answer | max fans | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
+| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | TensorFold 1.4.2 | original weights | **97.1** | **75.3** | **90.2** | **1,173.9**, 4K code prompt | **316.7** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
+| [SiOQ L0](https://huggingface.co/unigilby/DeepSeek-V4.1-Flash-1214-SiOQ-L0-nax) | gilby TensorFold sioq-v093 branch at 2f5b8c1e (SiOQ v0.9.6), unreleased branch | none. The same bytes as DeepSeek's release, 96,081 of 96,081 tensors, by my check | **106.9** | **81.3** | **102.0** | **2,156.3**, 4K code prompt | **335.1** | 512 GB | answer | max fans | [83](findings/83_dsv41_1214_sioq_096) |
+| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless) | mlx-serve 26.12.4 | none. The same values as DeepSeek's release, 1,832 of 1,832 main tensors, by my check | **89.9** | **63.4** | **73.0** | **3,368.5**, 4K mixed prompt | **309.2** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
+| [oQ4e-ngram-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp) | oMLX 0.8.5 with its kernels | none. The same values as the ddalcu pack on 1,832 shared tensors, by my check | **69.0** | **61.6** | **71.7** | **2,851.4**, 4K code prompt | **308.8** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
+
 #### GLM-5.3 Flash
 
 ##### GLM-5.3 Flash - 4-bit
@@ -161,17 +173,6 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ8](https://huggingface.co/mlx-community/GLM-5.3-Flash-oQ8-mtp) | mlx-serve 26.12.4 | none | **61.7** | **45.1** | **58.4** | **2,085.5**, 4K code prompt | **328.2** | 512 GB | answer for max, mixed for median, answer for code | max fans | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
-
-#### DeepSeek V4.1 Flash 1214
-
-##### DeepSeek V4.1 Flash 1214 - Full or maker's precision
-
-| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [SiOQ L0](https://huggingface.co/unigilby/DeepSeek-V4.1-Flash-1214-SiOQ-L0-nax) | gilby TensorFold sioq-v093 branch at 651f0b37 | none. The same bytes as DeepSeek's release, 96,081 of 96,081 tensors, by my check | **100.5** | **75.4** | **93.9** | **1,189.0**, 4K code prompt | **321.7** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
-| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | TensorFold 1.4.2 | original weights | **97.1** | **75.3** | **90.2** | **1,173.9**, 4K code prompt | **316.7** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
-| [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless) | mlx-serve 26.12.4 | none. The same values as DeepSeek's release, 1,832 of 1,832 main tensors, by my check | **89.9** | **63.4** | **73.0** | **3,368.5**, 4K mixed prompt | **309.2** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
-| [oQ4e-ngram-mtp](https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp) | oMLX 0.8.5 with its kernels | none. The same values as the ddalcu pack on 1,832 shared tensors, by my check | **69.0** | **61.6** | **71.7** | **2,851.4**, 4K code prompt | **308.8** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
 
 #### DeepSeek V4.1 Flash 1017
 
@@ -851,6 +852,56 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>DeepSeek V4.1 Flash 1214, maker's files</b>, 6 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | Ciru RCS 0.2.0-beta.34, unreleased build, Balanced preset, INT8 off (RCS_PREFILL_INT8=0 RCS_IDX_INT8=0), DeepSeek's encoding.py, its own drafts, thinking off, second start, max fans | greedy, temperature 0 | 4K code | 512 | 115.2 | 105.0 to 130.5 | 5 | 2026-12-17 | `c3092a8cf659` | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
+| max | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 97.1 | 90.8 to 110.1 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
+| median | Ciru RCS 0.2.0-beta.34, unreleased build, Balanced preset, INT8 off (RCS_PREFILL_INT8=0 RCS_IDX_INT8=0), DeepSeek's encoding.py, its own drafts, thinking off, second start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 86.1 | 85.1 to 91.3 | 5 | 2026-12-17 | `c3092a8cf659` | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
+| median | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 75.3 | 69.6 to 78.7 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
+| code, own sampler | Ciru RCS 0.2.0-beta.34, unreleased build, Balanced preset, INT8 off (RCS_PREFILL_INT8=0 RCS_IDX_INT8=0), DeepSeek's encoding.py, its own drafts, thinking off, second start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 97.6 | 93.1 to 116.8 | 5 | 2026-12-17 | `c3092a8cf659` | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
+| code, own sampler | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 90.2 | 77.3 to 104.5 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
+
+</details>
+
+<details>
+<summary><b>DeepSeek V4.1 Flash 1214, SiOQ L0</b>, 6 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | gilby TensorFold sioq-v093 branch at 2f5b8c1e (SiOQ v0.9.6), unreleased branch, the pack card's flags, DSpark drafts, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 106.9 | 103.0 to 136.3 | 5 | 2026-12-16 | `6b2dd8f003f9` | [83](findings/83_dsv41_1214_sioq_096) |
+| max | gilby TensorFold sioq-v093 branch at 651f0b37, the pack card's flags, DSpark drafts, thinking off, one start, max fans, older release | greedy, temperature 0 | 4K code | 512 | 100.5 | 92.6 to 128.1 | 5 | 2026-12-15 | `35bba99bdb12` | [82](findings/82_dsv41_1214_four_engines) |
+| median | gilby TensorFold sioq-v093 branch at 2f5b8c1e (SiOQ v0.9.6), unreleased branch, the pack card's flags, DSpark drafts, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 81.3 | 73.5 to 85.2 | 5 | 2026-12-16 | `6b2dd8f003f9` | [83](findings/83_dsv41_1214_sioq_096) |
+| median | gilby TensorFold sioq-v093 branch at 651f0b37, the pack card's flags, DSpark drafts, thinking off, one start, max fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 75.4 | 70.5 to 80.5 | 5 | 2026-12-15 | `35bba99bdb12` | [82](findings/82_dsv41_1214_four_engines) |
+| code, own sampler | gilby TensorFold sioq-v093 branch at 2f5b8c1e (SiOQ v0.9.6), unreleased branch, the pack card's flags, DSpark drafts, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 102.0 | 87.0 to 133.0 | 5 | 2026-12-16 | `6b2dd8f003f9` | [83](findings/83_dsv41_1214_sioq_096) |
+| code, own sampler | gilby TensorFold sioq-v093 branch at 651f0b37, the pack card's flags, DSpark drafts, thinking off, one start, max fans, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 93.9 | 87.2 to 130.8 | 5 | 2026-12-15 | `35bba99bdb12` | [82](findings/82_dsv41_1214_four_engines) |
+
+</details>
+
+<details>
+<summary><b>DeepSeek V4.1 Flash 1214, Lossless</b>, 3 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | mlx-serve 26.12.4, output layer kept as shipped (MLX_SERVE_DSV41_HEAD8=0), drafts at defaults, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 89.9 | 88.2 to 109.8 | 5 | 2026-12-15 | `3a2abf08322b` | [82](findings/82_dsv41_1214_four_engines) |
+| median | mlx-serve 26.12.4, output layer kept as shipped (MLX_SERVE_DSV41_HEAD8=0), drafts at defaults, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 63.4 | 60.3 to 63.5 | 5 | 2026-12-15 | `3a2abf08322b` | [82](findings/82_dsv41_1214_four_engines) |
+| code, own sampler | mlx-serve 26.12.4, output layer kept as shipped (MLX_SERVE_DSV41_HEAD8=0), drafts at defaults, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 73.0 | 68.7 to 96.5 | 5 | 2026-12-15 | `3a2abf08322b` | [82](findings/82_dsv41_1214_four_engines) |
+
+</details>
+
+<details>
+<summary><b>DeepSeek V4.1 Flash 1214, oQ4e-ngram-mtp</b>, 3 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, A8 prefill and fp16 off, lookup tables on the SSD, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 69.0 | 67.5 to 84.8 | 5 | 2026-12-15 | `7d1a6025674e` | [82](findings/82_dsv41_1214_four_engines) |
+| median | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, A8 prefill and fp16 off, lookup tables on the SSD, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 61.6 | 59.1 to 65.4 | 5 | 2026-12-15 | `7d1a6025674e` | [82](findings/82_dsv41_1214_four_engines) |
+| code, own sampler | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, A8 prefill and fp16 off, lookup tables on the SSD, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 71.7 | 63.7 to 80.1 | 5 | 2026-12-15 | `7d1a6025674e` | [82](findings/82_dsv41_1214_four_engines) |
+
+</details>
+
+<details>
 <summary><b>GLM-5.3 Flash, 4-bit</b>, 51 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1005,50 +1056,6 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 43.4 | 41.7 to 46.7 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
 | code, own sampler | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 58.4 | 41.6 to 66.0 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
 | code, own sampler | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 54.2 | 51.0 to 59.1 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
-
-</details>
-
-<details>
-<summary><b>DeepSeek V4.1 Flash 1214, SiOQ L0</b>, 3 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | gilby TensorFold sioq-v093 branch at 651f0b37, the pack card's flags, DSpark drafts, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 100.5 | 92.6 to 128.1 | 5 | 2026-12-15 | `35bba99bdb12` | [82](findings/82_dsv41_1214_four_engines) |
-| median | gilby TensorFold sioq-v093 branch at 651f0b37, the pack card's flags, DSpark drafts, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 75.4 | 70.5 to 80.5 | 5 | 2026-12-15 | `35bba99bdb12` | [82](findings/82_dsv41_1214_four_engines) |
-| code, own sampler | gilby TensorFold sioq-v093 branch at 651f0b37, the pack card's flags, DSpark drafts, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 93.9 | 87.2 to 130.8 | 5 | 2026-12-15 | `35bba99bdb12` | [82](findings/82_dsv41_1214_four_engines) |
-
-</details>
-
-<details>
-<summary><b>DeepSeek V4.1 Flash 1214, maker's files</b>, 3 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 97.1 | 90.8 to 110.1 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
-| median | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 75.3 | 69.6 to 78.7 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
-| code, own sampler | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 90.2 | 77.3 to 104.5 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
-
-</details>
-
-<details>
-<summary><b>DeepSeek V4.1 Flash 1214, Lossless</b>, 3 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | mlx-serve 26.12.4, output layer kept as shipped (MLX_SERVE_DSV41_HEAD8=0), drafts at defaults, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 89.9 | 88.2 to 109.8 | 5 | 2026-12-15 | `3a2abf08322b` | [82](findings/82_dsv41_1214_four_engines) |
-| median | mlx-serve 26.12.4, output layer kept as shipped (MLX_SERVE_DSV41_HEAD8=0), drafts at defaults, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 63.4 | 60.3 to 63.5 | 5 | 2026-12-15 | `3a2abf08322b` | [82](findings/82_dsv41_1214_four_engines) |
-| code, own sampler | mlx-serve 26.12.4, output layer kept as shipped (MLX_SERVE_DSV41_HEAD8=0), drafts at defaults, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 73.0 | 68.7 to 96.5 | 5 | 2026-12-15 | `3a2abf08322b` | [82](findings/82_dsv41_1214_four_engines) |
-
-</details>
-
-<details>
-<summary><b>DeepSeek V4.1 Flash 1214, oQ4e-ngram-mtp</b>, 3 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, A8 prefill and fp16 off, lookup tables on the SSD, thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 69.0 | 67.5 to 84.8 | 5 | 2026-12-15 | `7d1a6025674e` | [82](findings/82_dsv41_1214_four_engines) |
-| median | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, A8 prefill and fp16 off, lookup tables on the SSD, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 61.6 | 59.1 to 65.4 | 5 | 2026-12-15 | `7d1a6025674e` | [82](findings/82_dsv41_1214_four_engines) |
-| code, own sampler | oMLX 0.8.5 with its kernels, MTP drafts on, default depth, A8 prefill and fp16 off, lookup tables on the SSD, thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 71.7 | 63.7 to 80.1 | 5 | 2026-12-15 | `7d1a6025674e` | [82](findings/82_dsv41_1214_four_engines) |
 
 </details>
 
@@ -1359,6 +1366,28 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 84. [DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes fastest of five engines](findings/84_dsv41_1214_ciru_rcs_beta34)
+
+Runs of 17 Dec 2026. Ciru RCS 0.2.0-beta.34, an unreleased build, wrote mixed text at 86.1, 84.3 and 83.9 tok/s with DeepSeek's sampler at 4K, 32K and 128K prompts, the fastest of five engines at every size. The next best, SiOQ `2f5b8c1e`, wrote 81.3, 75.6 and 73.1. It read those prompts at 3,865.9, 4,716.6 and 4,731.5 tok/s, 1.15, 1.07 and 1.07 times mlx-serve 26.12.4, so its prefill lead is clear only at 4K. With 4 and 8 users at once it had the highest totals, 107.4 and 134.2 tok/s. INT8 was off by the maker's two switches, `RCS_PREFILL_INT8=0` and `RCS_IDX_INT8=0`, on DeepSeek's own FP8 and MXFP4 weights. The middle of 5 runs, the second of two starts. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 17 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two panels of horizontal bars, mixed text at temperature 1.0, one user, three engines. Prefill on the left, at 4K mlx-serve 3,368.5, SiOQ 2,008.8, Ciru 3,865.9 tok/s. At 32K mlx-serve 4,424.4, SiOQ 3,168.4, Ciru 4,716.6. At 128K mlx-serve 4,420.8, SiOQ 3,205.4, Ciru 4,731.5. Decode on the right, at 4K mlx-serve 63.4, SiOQ 81.3, Ciru 86.1 tok/s. At 32K 59.5, 75.6 and 84.3. At 128K 59.6, 73.1 and 83.9.](findings/84_dsv41_1214_ciru_rcs_beta34/chart_mixed.png)
+
+</details>
+
+### 83. [SiOQ v0.9.6 on DeepSeek V4.1 Flash 1214, prefill up 1.7 to 2.7 times](findings/83_dsv41_1214_sioq_096)
+
+Runs of 16 Dec 2026. SiOQ `2f5b8c1e` reads prompts 1.7 to 2.7 times as fast as `651f0b37`, the version in finding 82. On mixed text with DeepSeek's sampler it read 2,008.8, 3,168.4 and 3,205.4 tok/s at 4K, 32K and 128K prompts, up from 1,161.9, 1,162.8 and 1,308.7. It wrote 81.3, 75.6 and 73.1 tok/s, against 75.4, 73.8 and 73.9 before. Its prefill now ranks third of the four engines in finding 82, behind mlx-serve 26.12.4 and oMLX 0.8.5. With 4 and 8 users at once it had the highest totals of the four, 92.2 and 108.1 tok/s. One of its 40 replies in the 8 user rounds came back empty. The middle of 5 runs from one start at each size. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 16 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two panels of horizontal bars, mixed text at temperature 1.0, one user. Grey is 651f0b37 from 15 Dec, colour is 2f5b8c1e from 16 Dec. Prefill on the left, at 4K 1,161.9 and 2,008.8 tok/s, at 32K 1,162.8 and 3,168.4, at 128K 1,308.7 and 3,205.4. Decode on the right, at 4K 75.4 and 81.3 tok/s, at 32K 73.8 and 75.6, at 128K 73.9 and 73.1.](findings/83_dsv41_1214_sioq_096/chart_mixed.png)
+
+</details>
 
 ### 82. [DeepSeek V4.1 Flash 1214 on four engines, the same lossless weights](findings/82_dsv41_1214_four_engines)
 
