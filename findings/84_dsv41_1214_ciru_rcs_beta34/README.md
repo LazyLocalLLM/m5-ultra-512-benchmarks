@@ -108,7 +108,7 @@ Mixed text, DeepSeek's sampler. The middle of 5 rounds.
 - **Engine.** Ciru RCS 0.2.0-beta.34, Standard edition, a closed app and a private beta, ad-hoc signed and not notarized. Its disk image's SHA-256 matched the publisher's, `f59726d9eda6d9a40cb16c7130362db9fc7d7690076fc60fec875003d4646188`.
 - **INT8 off.** Ciru's own agent guide names two switches for this model. `RCS_PREFILL_INT8=0` gives pure FP16 prefill instead of the default block-128 INT8, and `RCS_IDX_INT8=0` turns off INT8 in the model's indexer. Ciru's maker named them in a reply on X. The app was quit and opened again with both set, and it passes them to its engine.
 - **What I checked about the switches.** With the default, Ciru's engine log printed an INT8 prefill line, `INT8-NAX prefill metadata ready (mode=2 ...)`. After the relaunch the same build printed no INT8 line, at both loads and at the end of every run. The indexer switch has no log line. I saw its name in the engine binary, and it was set in the same launch. That Ciru computes in FP16 is the maker's word.
-- **Weights.** DeepSeek's own files, [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214). My copy is at `1589ebaa`. Ciru's catalog pins `8108c1f4`, the commit before, which differs only in `README.md`. I added `encoding/encoding.py` from `8108c1f4`, whose SHA-256 matched Ciru's catalog. Ciru's status read quant `mxfp4` and output layer `bf16`. KL against the release is 0 for the weights, since they are the release.
+- **Weights.** DeepSeek's own files, [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214). My copy is at `1589ebaa`. Ciru's catalog pins `8108c1f4`, the commit before, which differs only in `README.md`. I added `encoding/encoding.py` from `8108c1f4`, whose SHA-256 matched Ciru's catalog. Ciru's status read quant `mxfp4` and output layer `bf16`. The files on disk are DeepSeek's release. I did not check what Ciru does to them in memory, and I have no KL for Ciru, so the outputs are not shown to be lossless.
 - **A closed box.** The app ran as a separate standard macOS account with every TCP and UDP connection off this Mac blocked by the packet filter, and with no access to my own account's files. Its API listened on 127.0.0.1 only.
 - **Loading.** I attached the folder and started the model through the app's own local control API, model `deepseek-v4.1-flash-1214`, preset `balanced`, which gives a 1M context and 32 slots. Ciru drafted tokens ahead at its own default, its DSpark stages in what it calls hybrid mode.
 - **How the harness reached it.** A small relay of mine on 127.0.0.1 passed each request through unchanged and named the model `main`, the only name the app serves.
@@ -181,6 +181,10 @@ ELI5: What the runs suggest. These are measurements, not a verdict.
 - Whether the answers are right. I read none of the timed replies.
 - That the indexer switch took effect. Nothing reports it.
 - How Ciru computes inside its closed engine, beyond its log and its maker's guide.
+- Whether Ciru converts any of DeepSeek's FP8 layers when it loads them. Its status reads `mxfp4` for the model and `bf16` for the output layer.
+- Whether Ciru stores its KV cache at fewer bits.
+- That its drafting keeps exactly the tokens the model would write alone.
+- How close its outputs are to the release. There is no KL and no token-by-token check against another engine yet.
 - Why the first start stalled.
 - Ciru with its default INT8 on these weights, so this page says nothing about how much INT8 adds.
 - What the app sends or stores beyond its API. Its network was blocked while it ran.
