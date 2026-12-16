@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1600" height="900" fill="#1a1a19"/>
+<rect width="1600" height="10" fill="#f5c400"/>
+<text x="70.0" y="110.0" font-size="46" font-weight="650" fill="#f0efec" text-anchor="start">State of DeepSeek V4.1 Flash 1214 on an M5 Ultra today, 17 Dec 2026</text>
+<text x="70.0" y="162.0" font-size="30" font-weight="400" fill="#c3c2b7" text-anchor="start">Mac Studio M5 Ultra 512 GB. One user, mixed text, temperature 1.0, top_p 1.0.</text>
+<text x="70.0" y="200.0" font-size="22" font-weight="400" fill="#898781" text-anchor="start">Ciru RCS 0.2.0-beta.34 with INT8 off (unreleased build), SiOQ 2f5b8c1e (unreleased branch),</text>
+<text x="70.0" y="230.0" font-size="22" font-weight="400" fill="#898781" text-anchor="start">mlx-serve 26.12.4, TensorFold 1.4.2, oMLX 0.8.5. The same weights as DeepSeek's release in all five.</text>
+<text x="70.0" y="285.0" font-size="30" font-weight="650" fill="#f0efec" text-anchor="start">Prefill, tok/s</text>
+<text x="70.0" y="333.0" font-size="22" font-weight="600" fill="#898781" text-anchor="start">4K prompt</text>
+<text x="70.0" y="359.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru</text>
+<path d="M210.0,343.0 h363.8 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-363.8 z" fill="#f5c400"/>
+<text x="591.8" y="359.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">3,865.9</text>
+<text x="70.0" y="382.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve</text>
+<path d="M210.0,366.0 h315.9 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-315.9 z" fill="#d95926"/>
+<text x="543.9" y="382.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">3,368.5</text>
+<text x="70.0" y="405.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX</text>
+<path d="M210.0,389.0 h231.2 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-231.2 z" fill="#c98500"/>
+<text x="459.2" y="405.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">2,487.6</text>
+<text x="70.0" y="428.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ</text>
+<path d="M210.0,412.0 h185.2 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-185.2 z" fill="#3987e5"/>
+<text x="413.2" y="428.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">2,008.8</text>
+<text x="70.0" y="451.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold</text>
+<path d="M210.0,435.0 h104.9 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-104.9 z" fill="#199e70"/>
+<text x="332.9" y="451.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">1,173.8</text>
+<text x="70.0" y="492.0" font-size="22" font-weight="600" fill="#898781" text-anchor="start">32K prompt</text>
+<text x="70.0" y="518.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru</text>
+<path d="M210.0,502.0 h445.6 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-445.6 z" fill="#f5c400"/>
+<text x="673.6" y="518.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">4,716.6</text>
+<text x="70.0" y="541.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve</text>
+<path d="M210.0,525.0 h417.5 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-417.5 z" fill="#d95926"/>
+<text x="645.5" y="541.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">4,424.4</text>
+<text x="70.0" y="564.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX</text>
+<path d="M210.0,548.0 h368.0 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-368.0 z" fill="#c98500"/>
+<text x="596.0" y="564.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">3,909.6</text>
+<text x="70.0" y="587.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ</text>
+<path d="M210.0,571.0 h296.7 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-296.7 z" fill="#3987e5"/>
+<text x="524.7" y="587.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">3,168.4</text>
+<text x="70.0" y="610.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold</text>
+<path d="M210.0,594.0 h138.4 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-138.4 z" fill="#199e70"/>
+<text x="366.4" y="610.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">1,522.9</text>
+<text x="70.0" y="651.0" font-size="22" font-weight="600" fill="#898781" text-anchor="start">128K prompt</text>
+<text x="70.0" y="677.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru</text>
+<path d="M210.0,661.0 h447.0 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-447.0 z" fill="#f5c400"/>
+<text x="675.0" y="677.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">4,731.5</text>
+<text x="70.0" y="700.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve</text>
+<path d="M210.0,684.0 h417.1 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-417.1 z" fill="#d95926"/>
+<text x="645.1" y="700.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">4,420.8</text>
+<text x="70.0" y="723.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX</text>
+<path d="M210.0,707.0 h374.1 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-374.1 z" fill="#c98500"/>
+<text x="602.1" y="723.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">3,973.9</text>
+<text x="70.0" y="746.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ</text>
+<path d="M210.0,730.0 h300.2 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-300.2 z" fill="#3987e5"/>
+<text x="528.2" y="746.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">3,205.4</text>
+<text x="70.0" y="769.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold</text>
+<path d="M210.0,753.0 h138.1 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-138.1 z" fill="#199e70"/>
+<text x="366.1" y="769.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">1,519.5</text>
+<text x="835.0" y="285.0" font-size="30" font-weight="650" fill="#f0efec" text-anchor="start">Decode, tok/s</text>
+<text x="835.0" y="333.0" font-size="22" font-weight="600" fill="#898781" text-anchor="start">4K prompt</text>
+<text x="835.0" y="359.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru</text>
+<path d="M975.0,343.0 h447.0 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-447.0 z" fill="#f5c400"/>
+<text x="1440.0" y="359.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">86.1</text>
+<text x="835.0" y="382.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ</text>
+<path d="M975.0,366.0 h421.6 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-421.6 z" fill="#3987e5"/>
+<text x="1414.6" y="382.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">81.3</text>
+<text x="835.0" y="405.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold</text>
+<path d="M975.0,389.0 h389.9 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-389.9 z" fill="#199e70"/>
+<text x="1382.9" y="405.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">75.3</text>
+<text x="835.0" y="428.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve</text>
+<path d="M975.0,412.0 h327.0 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-327.0 z" fill="#d95926"/>
+<text x="1320.0" y="428.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">63.4</text>
+<text x="835.0" y="451.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX</text>
+<path d="M975.0,435.0 h317.5 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-317.5 z" fill="#c98500"/>
+<text x="1310.5" y="451.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">61.6</text>
+<text x="835.0" y="492.0" font-size="22" font-weight="600" fill="#898781" text-anchor="start">32K prompt</text>
+<text x="835.0" y="518.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru</text>
+<path d="M975.0,502.0 h437.5 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-437.5 z" fill="#f5c400"/>
+<text x="1430.5" y="518.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">84.3</text>
+<text x="835.0" y="541.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ</text>
+<path d="M975.0,525.0 h391.5 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-391.5 z" fill="#3987e5"/>
+<text x="1384.5" y="541.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">75.6</text>
+<text x="835.0" y="564.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold</text>
+<path d="M975.0,548.0 h362.4 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-362.4 z" fill="#199e70"/>
+<text x="1355.4" y="564.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">70.1</text>
+<text x="835.0" y="587.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX</text>
+<path d="M975.0,571.0 h316.5 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-316.5 z" fill="#c98500"/>
+<text x="1309.5" y="587.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">61.4</text>
+<text x="835.0" y="610.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve</text>
+<path d="M975.0,594.0 h306.4 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-306.4 z" fill="#d95926"/>
+<text x="1299.4" y="610.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">59.5</text>
+<text x="835.0" y="651.0" font-size="22" font-weight="600" fill="#898781" text-anchor="start">128K prompt</text>
+<text x="835.0" y="677.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru</text>
+<path d="M975.0,661.0 h435.4 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-435.4 z" fill="#f5c400"/>
+<text x="1428.4" y="677.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">83.9</text>
+<text x="835.0" y="700.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ</text>
+<path d="M975.0,684.0 h378.3 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-378.3 z" fill="#3987e5"/>
+<text x="1371.3" y="700.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">73.1</text>
+<text x="835.0" y="723.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX</text>
+<path d="M975.0,707.0 h309.1 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-309.1 z" fill="#c98500"/>
+<text x="1302.1" y="723.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">60.0</text>
+<text x="835.0" y="746.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve</text>
+<path d="M975.0,730.0 h307.0 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-307.0 z" fill="#d95926"/>
+<text x="1300.0" y="746.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">59.6</text>
+<text x="835.0" y="769.0" font-size="19" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold</text>
+<path d="M975.0,753.0 h306.4 a8.0,8.0 0 0 1 8.0,8.0 v2.0 a8.0,8.0 0 0 1 -8.0,8.0 h-306.4 z" fill="#199e70"/>
+<text x="1299.4" y="769.0" font-size="19" font-weight="400" fill="#f0efec" text-anchor="start">59.5</text>
+<text x="70.0" y="815.0" font-size="20" font-weight="400" fill="#898781" text-anchor="start">Median of 5 runs a cell. Fans at maximum, thinking off. Bars start at zero. SiOQ is gilby/TensorFold branch sioq-v093, built here.</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#898781" text-anchor="start">Measured 15 to 17 Dec 2026 SGT.</text>
+<text x="1530.0" y="848.0" font-size="26" font-weight="600" fill="#f5c400" text-anchor="end">@LazyLocalLLM</text>
+</svg>

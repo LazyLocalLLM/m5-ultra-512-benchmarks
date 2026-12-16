@@ -12,6 +12,10 @@ ELI5: Ciru RCS is a closed Mac app that runs its own engine. By default it reads
 
 Bars start at zero. Each side has its own scale. mlx-serve led prefill in finding 82 and SiOQ `2f5b8c1e` led decode in finding 83.
 
+All five engines on one card, each prompt size sorted fastest first, for 17 Dec 2026.
+
+![Two panels of horizontal bars, mixed text, one user, five engines. Prefill in tok/s. At 4K Ciru 3,865.9, mlx-serve 3,368.5, oMLX 2,487.6, SiOQ 2,008.8, TensorFold 1,173.8. At 32K Ciru 4,716.6, mlx-serve 4,424.4, oMLX 3,909.6, SiOQ 3,168.4, TensorFold 1,522.9. At 128K Ciru 4,731.5, mlx-serve 4,420.8, oMLX 3,973.9, SiOQ 3,205.4, TensorFold 1,519.5. Decode in tok/s. At 4K Ciru 86.1, SiOQ 81.3, TensorFold 75.3, mlx-serve 63.4, oMLX 61.6. At 32K Ciru 84.3, SiOQ 75.6, TensorFold 70.1, oMLX 61.4, mlx-serve 59.5. At 128K Ciru 83.9, SiOQ 73.1, oMLX 60.0, mlx-serve 59.6, TensorFold 59.5.](chart_state_mixed.png)
+
 ## Prefill and decode at a glance
 
 ELI5: One cell for each engine and prompt size. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests. Ciru is the first column, run on 17 Dec 2026. The others are the runs of findings 82 and 83, on the same Mac and harness. The leader of each is bold.
