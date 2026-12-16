@@ -84,7 +84,7 @@ Mixed text, DeepSeek's sampler. The middle of 5 rounds, or of 4 for the new SiOQ
 | `651f0b37` | 321.7 to 328.2 GiB | 323.4 GiB |
 
 - **How I counted.** App plus wired plus compressed memory from `vm_stat` once a second. It leaves out files that macOS keeps in memory, and it includes everything else on the Mac.
-- The new version used about 13 GiB more at its peak. I did not check where it goes.
+- **The rise is the Mac, not SiOQ.** The peak rose 335.1 − 321.7 = 13.4 GiB at 4K. The Mac itself used 27.9 GiB before the new start and 14.7 GiB before the old one, a rise of 13.2 GiB. I did not check what else was holding memory.
 
 ## The setup
 

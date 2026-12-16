@@ -1,4 +1,4 @@
-# Finding 84. DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes fastest of five engines
+# Finding 84. DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes mixed text fastest of five engines
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
@@ -65,9 +65,9 @@ ELI5: I started Ciru twice on the same files. The first start had stalls in its 
 |---|---|---|---|
 | Prefill, tok/s | 2,050.1 | 3,445.0 | 4,731.5 |
 | Decode, tok/s | 83.9 | 79.3 | 80.2 |
-| Replies with a pause of more than 1 s | 2 of 5 | 0 of 5 | 0 of 5 |
+| Mixed text replies with a pause of more than 1 s | 2 of 5 | 0 of 5 | 0 of 5 |
 
-- **Greedy code was hit hardest.** At 4K in the first start, all 5 replies paused for 1.4 to 3.7 s, and the middle decode was 16.6 tok/s. At 128K the first start matched the second, at 4,270.5 prefill and 110.1 decode.
+- **Code was hit hardest.** On greedy code at 4K, all 5 replies paused for 1.3 to 3.7 s, and the middle was 1,370.8 prefill and 16.6 decode tok/s. At 32K, 2 of 5 greedy replies and 2 of 5 sampled code replies paused. At 128K no reply paused, and greedy code read 4,270.5 tok/s, against 4,713.5 in the second start.
 - **Two things changed between the starts, so I can't tell which caused it.** The first start used the model folder's `chat_template.jinja`, because DeepSeek's `encoding/encoding.py` was not yet on disk. The second used `encoding.py`, as Ciru's 1214 entry expects. The second also began right after the first, a 21-minute run on the same files, so more of them were likely in memory.
 - **Run ids.** First start `9f7c1ed7d423`, 03:30 to 03:51 SGT. Second start `c3092a8cf659`, 03:52 to 04:12 SGT. Both are in `rows.csv`.
 
@@ -99,6 +99,7 @@ Mixed text, DeepSeek's sampler. The middle of 5 rounds.
 | Users run | 338.7 GiB |
 
 - **How I counted.** App plus wired plus compressed memory from `vm_stat` once a second. It leaves out files that macOS keeps in memory, and it includes everything else on the Mac.
+- The Mac used 30.5 GiB with Ciru's app open and no model loaded, read at 04:30 SGT after the runs.
 - Ciru's own log at load says 291.87 GiB of weights and cache pinned, with DeepSeek's 189 GiB lookup tables read from the SSD.
 - The other engines peaked at 308.8 to 340.1 GiB in findings 82 and 83.
 
@@ -165,7 +166,7 @@ curl -sN http://127.0.0.1:18753/v1/chat/completions -H "Content-Type: applicatio
 ELI5: What the runs suggest. These are measurements, not a verdict.
 
 - **Prefill flattens after 32K,** at 4,716.6 and 4,731.5 tok/s on mixed text, about 1.07 times mlx-serve at both.
-- **The first start stalled at short prompts.** Up to 3.7 s inside one reply at 4K, gone by 128K and gone in the second start. The run ids above hold every row.
+- **The first start stalled at 4K and 32K.** Up to 3.7 s inside one reply. No reply paused at 128K or anywhere in the second start. The run ids above hold every row.
 - **Decode held up with prompt length.** Mixed text went from 86.1 to 83.9 tok/s from 4K to 128K.
 
 ## Check it yourself

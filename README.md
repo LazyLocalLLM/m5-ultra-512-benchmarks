@@ -10,7 +10,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 17 Dec 2026 04:30 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 17 Dec 2026 04:38 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
@@ -18,7 +18,7 @@ Updated 17 Dec 2026 04:30 SGT. Decode speed in tok/s, one user, one Mac.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
 - **Coverage.** 43 models, 690 setups and 81 findings.
-- **Newest finding.** Finding 84, 17 Dec 2026. [DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes fastest of five engines](findings/84_dsv41_1214_ciru_rcs_beta34).
+- **Newest finding.** Finding 84, 17 Dec 2026. [DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes mixed text fastest of five engines](findings/84_dsv41_1214_ciru_rcs_beta34).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1367,7 +1367,7 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
 
-### 84. [DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes fastest of five engines](findings/84_dsv41_1214_ciru_rcs_beta34)
+### 84. [DeepSeek V4.1 Flash 1214 on Ciru RCS beta.34 with INT8 off, an unreleased build, writes mixed text fastest of five engines](findings/84_dsv41_1214_ciru_rcs_beta34)
 
 Runs of 17 Dec 2026. Ciru RCS 0.2.0-beta.34, an unreleased build, wrote mixed text at 86.1, 84.3 and 83.9 tok/s with DeepSeek's sampler at 4K, 32K and 128K prompts, the fastest of five engines at every size. The next best, SiOQ `2f5b8c1e`, wrote 81.3, 75.6 and 73.1. It read those prompts at 3,865.9, 4,716.6 and 4,731.5 tok/s, 1.15, 1.07 and 1.07 times mlx-serve 26.12.4, so its prefill lead is clear only at 4K. With 4 and 8 users at once it had the highest totals, 107.4 and 134.2 tok/s. INT8 was off by the maker's two switches, `RCS_PREFILL_INT8=0` and `RCS_IDX_INT8=0`, on DeepSeek's own FP8 and MXFP4 weights. The middle of 5 runs, the second of two starts. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 17 Dec 2026.
 
