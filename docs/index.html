@@ -121,6 +121,9 @@ const sound = s => bitsOf(s) >= R.pack_bits || (s.kl != null && +s.kl <= R.pack_
 // with a good KL and before every copy with a poor one.
 const drift = s => s.bits == null ? 0 : s.kl == null ? null : +s.kl;
 const tier = s => drift(s) == null ? 1 : drift(s) <= R.pack_kl ? 0 : 2;
+// The quality card takes only a copy whose drift is known and small, the original or a KL of pack_kl or lower (the owner,
+// 17 Dec 2026). A copy with no KL may have lost more than a rival with a small one.
+const known = s => drift(s) != null && drift(s) <= R.pack_kl;
 const byCopy = (a, b) => tier(a) - tier(b) || (tier(a) === 1 ? bitsOf(b) - bitsOf(a) : drift(a) - drift(b)) || (b.daily || 0) - (a.daily || 0);
 const klText = s => s.bits == null ? 'original' : s.kl == null ? 'none published' : s.kl;
 const group = list => { const g = new Map(); list.forEach(s => g.set(s.family, [...(g.get(s.family) || []), s])); return [...g.values()]; };
@@ -161,7 +164,7 @@ function picks(mac) {
   const ok = D.setups.filter(s => s.mem != null && fits(s, mac) && s.daily != null && sound(s));
   // DeepSWE ranks the models, each shown by its closest copy to the original. Scores within tie_points of the best are a
   // tie. The Singularity Index breaks it (the owner, 17 Dec 2026), and inside the leader's 90% range, or with no SI, the faster wins.
-  const closest = group(ok.filter(s => s.daily >= R.usable_tps)).map(list => list.sort(byCopy)[0]).sort((a, b) => b.index - a.index || b.daily - a.daily);
+  const closest = group(ok.filter(s => s.daily >= R.usable_tps && known(s))).map(list => list.sort(byCopy)[0]).sort((a, b) => b.index - a.index || b.daily - a.daily);
   const tied = closest.filter(s => closest[0].index - s.index <= R.tie_points);
   const scored = tied.filter(s => board(s)).sort((a, b) => board(b).score - board(a).score);
   const level = scored.length ? scored.filter(s => board(s).score >= board(scored[0]).low) : tied;
@@ -246,6 +249,7 @@ $('rules').innerHTML = [
   `<b>Usable speed</b> means ${R.usable_tps} tok/s or more.`,
   `<b>Quality</b> is the DeepSWE score that each maker prints on its model card, read ${D.scores.read}. It tests coding, so a model that writes or chats well can still score low. I did not test it myself. Makers run it in slightly different ways, so a gap of a few points means little.`,
   `<b>A tie</b> is two quality scores within ${R.tie_points} points. The <a href="${D.scores.si_url}">Singularity Index</a> breaks it, read ${D.scores.si_read}. If a model is inside the leader's 90% range, or a model is not listed, the faster model wins.`,
+  `<b>Highest quality</b> counts only the original weights or a copy with a published KL of ${R.pack_kl} or lower, so a copy that may have drifted further cannot take it.`,
   `<b>Good quality</b> means a score of ${R.good_index}% or more, and a copy of at least ${R.pack_bits} bits. A smaller copy counts only if its published KL is ${R.pack_kl} or lower.`,
   `<b>KL</b> ranks the copies of one model. It is how far a compressed copy drifts from the original, as published, and lower is closer. A copy with no published KL is ranked by its bits, behind any copy with a KL of ${R.pack_kl} or lower. Testers use different text, so a small gap means little.`,
   `<b>It fits</b> when the peak memory I measured at a 4K prompt plus ${R.spare_gib} GiB for macOS is within your Mac's memory. Longer prompts need more, and a close fit may need the Mac's GPU memory limit raised. I have only the 512 GB Mac, so I worked out the smaller ones.`,
