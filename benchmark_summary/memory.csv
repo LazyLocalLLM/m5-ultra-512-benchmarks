@@ -30,8 +30,9 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "GLM-5.3 Flash, oQ8",328.2,16.9,4096,196608,mlx-serve 26.12.4,2026-12-14,94fb81db29ba,76_glm53_flash_oq8_mlxserve_26124,measured
 "Qwen3.8 Flash Next, 8-bit",165.4,20.8,4096,196608,MTPLX 3.0.1,2026-12-14,86e71a590cc0,78_mtplx_2133_vs_301_flash_next,measured
 "Qwen4 35B-A3B, 8-bit",56.5,24.2,4096,196608,MTPLX 3.0.1,2026-12-14,d634e6cba14a,79_qwen4_35b_8bit_mtplx_301,measured
-"DeepSeek V4.1 Flash 1214, SiOQ L0",335.1,27.9,4096,196608,"gilby TensorFold sioq-v093 branch at 2f5b8c1e (SiOQ v0.9.6), unreleased branch",2026-12-16,6b2dd8f003f9,83_dsv41_1214_sioq_096,measured
 "DeepSeek V4.1 Flash 1214, Lossless",309.2,15.9,4096,196608,mlx-serve 26.12.4,2026-12-15,3a2abf08322b,82_dsv41_1214_four_engines,measured
-"DeepSeek V4.1 Flash 1214, maker's files",316.7,15.9,4096,196608,TensorFold 1.4.2,2026-12-15,fa7be18d8342,82_dsv41_1214_four_engines,measured
 "DeepSeek V4.1 Flash 1214, maker's files",337.5,30.5,4096,262144,"Ciru RCS 0.2.0-beta.34, unreleased build",2026-12-17,c3092a8cf659,84_dsv41_1214_ciru_rcs_beta34,measured
 "DeepSeek V4.1 Flash 1214, oQ4e-ngram-mtp",308.8,13.2,4096,32768,oMLX 0.8.5 with its kernels,2026-12-15,15ff052eb2bf,82_dsv41_1214_four_engines,measured
+"DeepSeek V4.1 Flash 1214, Lossless",323.0,30.1,4096,196608,"botdevhq/mlx-serve fork v26.12.4-botdev.4, a fork",2026-12-18,9a74a6123fed,85_dsv41_1214_updates_1218,measured
+"DeepSeek V4.1 Flash 1214, maker's files",331.6,30.5,4096,196608,TensorFold 1.4.5,2026-12-18,3f6e60ac864d,85_dsv41_1214_updates_1218,measured
+"DeepSeek V4.1 Flash 1214, SiOQ L0",336.8,29.5,4096,196608,"gilby TensorFold sioq-v093 branch at 5747778c, unreleased branch",2026-12-18,0dd2f036094b,85_dsv41_1214_updates_1218,measured
