@@ -10,7 +10,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 18 Dec 2026 05:35 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 18 Dec 2026 05:43 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
@@ -18,7 +18,7 @@ Updated 18 Dec 2026 05:35 SGT. Decode speed in tok/s, one user, one Mac.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
 - **Coverage.** 43 models, 699 setups and 82 findings.
-- **Newest finding.** Finding 85, 18 Dec 2026. [Three engine updates on DeepSeek V4.1 Flash 1214. botdevhq's mlx-serve fork writes faster than stock mlx-serve, and TensorFold 1.4.5 is faster at 128K](findings/85_dsv41_1214_updates_1218).
+- **Newest finding.** Finding 85, 18 Dec 2026. [Three engine updates on DeepSeek V4.1 Flash 1214. TensorFold 1.4.5 is faster at 128K, and botdevhq's mlx-serve fork with DSpark drafts on writes faster than stock mlx-serve as run without them](findings/85_dsv41_1214_updates_1218).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1377,9 +1377,9 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
 
-### 85. [Three engine updates on DeepSeek V4.1 Flash 1214. botdevhq's mlx-serve fork writes faster than stock mlx-serve, and TensorFold 1.4.5 is faster at 128K](findings/85_dsv41_1214_updates_1218)
+### 85. [Three engine updates on DeepSeek V4.1 Flash 1214. TensorFold 1.4.5 is faster at 128K, and botdevhq's mlx-serve fork with DSpark drafts on writes faster than stock mlx-serve as run without them](findings/85_dsv41_1214_updates_1218)
 
-Runs of 18 Dec 2026. On mixed text with DeepSeek's sampler at a 128K prompt, the six engines wrote, first to last, Ciru RCS beta.34 83.9, SiOQ `5747778c` 73.5, botdevhq/mlx-serve `botdev.4` 69.7, TensorFold 1.4.5 68.3, oMLX 0.8.5 60.0 and mlx-serve 26.12.4 59.6 tok/s. Ciru is an unreleased build from finding 84. The fork wrote 1.16 times stock mlx-serve on mixed text at 32K and 1.11 to 1.18 times on code at 4K. It read prompts 1.01 to 1.04 times as fast, at up to 4,626.8 tok/s, second only to Ciru. TensorFold 1.4.5 wrote 1.11 to 1.28 times 1.4.2 at 128K and about the same elsewhere. SiOQ `5747778c` matched `2f5b8c1e` within 0.91 to 1.08. The middle of 5 runs. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 18 Dec 2026.
+Runs of 18 Dec 2026. On mixed text with DeepSeek's sampler at a 128K prompt, the six engines wrote, first to last, Ciru RCS beta.34 83.9, SiOQ `5747778c` 73.5, botdevhq/mlx-serve `botdev.4` 69.7, TensorFold 1.4.5 68.3, oMLX 0.8.5 60.0 and mlx-serve 26.12.4 59.6 tok/s. Ciru is an unreleased build from finding 84. The fork, at its pack card's settings with DSpark drafts on, wrote 1.16 times stock mlx-serve on mixed text at 32K and 1.11 to 1.18 times on code at 4K. Stock ran in finding 82 at its defaults, which leave DSpark off, so part of that gap may be DSpark and not the fork's code. The fork read prompts 1.01 to 1.04 times as fast, at up to 4,626.8 tok/s, second only to Ciru. TensorFold 1.4.5 wrote 1.11 to 1.28 times 1.4.2 at 128K and about the same elsewhere. SiOQ `5747778c` matched `2f5b8c1e` within 0.91 to 1.08. The middle of 5 runs. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 18 Dec 2026.
 
 <details>
 <summary>Chart</summary>

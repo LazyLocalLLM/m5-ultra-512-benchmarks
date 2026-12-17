@@ -1,4 +1,4 @@
-# Finding 85. Three engine updates on DeepSeek V4.1 Flash 1214. botdevhq's mlx-serve fork writes faster than stock mlx-serve, and TensorFold 1.4.5 is faster at 128K
+# Finding 85. Three engine updates on DeepSeek V4.1 Flash 1214. TensorFold 1.4.5 is faster at 128K, and botdevhq's mlx-serve fork with DSpark drafts on writes faster than stock mlx-serve as run without them
 
 By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) for new benchmarks.
 
@@ -6,7 +6,7 @@ By Loaf (LazyLocalLLM). Follow [@LazyLocalLLM on X](https://x.com/LazyLocalLLM) 
 
 ELI5: Three engines changed on 17 and 18 Dec. I ran each on the same Mac, prompts and job as [findings 82](../82_dsv41_1214_four_engines/README.md) to [84](../84_dsv41_1214_ciru_rcs_beta34/README.md) and set it beside its older build. botdevhq's fork of mlx-serve runs DeepSeek's own weights. Its lossless pack card names it for faster serving on an M5 Ultra.
 
-**On mixed text with DeepSeek's sampler at a 128K prompt, the six engines wrote, first to last, Ciru RCS beta.34 83.9, SiOQ `5747778c` 73.5, botdevhq/mlx-serve `botdev.4` 69.7, TensorFold 1.4.5 68.3, oMLX 0.8.5 60.0 and mlx-serve 26.12.4 59.6 tok/s. Ciru is an unreleased build from finding 84. The fork wrote 1.16 times stock mlx-serve on mixed text at 32K and 1.11 to 1.18 times on code at 4K. It read prompts 1.01 to 1.04 times as fast, at up to 4,626.8 tok/s, second only to Ciru. TensorFold 1.4.5 wrote 1.11 to 1.28 times 1.4.2 at 128K and about the same elsewhere. SiOQ `5747778c` matched `2f5b8c1e` within 0.91 to 1.08. The middle of 5 runs. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 18 Dec 2026.**
+**On mixed text with DeepSeek's sampler at a 128K prompt, the six engines wrote, first to last, Ciru RCS beta.34 83.9, SiOQ `5747778c` 73.5, botdevhq/mlx-serve `botdev.4` 69.7, TensorFold 1.4.5 68.3, oMLX 0.8.5 60.0 and mlx-serve 26.12.4 59.6 tok/s. Ciru is an unreleased build from finding 84. The fork, at its pack card's settings with DSpark drafts on, wrote 1.16 times stock mlx-serve on mixed text at 32K and 1.11 to 1.18 times on code at 4K. Stock ran in finding 82 at its defaults, which leave DSpark off, so part of that gap may be DSpark and not the fork's code. The fork read prompts 1.01 to 1.04 times as fast, at up to 4,626.8 tok/s, second only to Ciru. TensorFold 1.4.5 wrote 1.11 to 1.28 times 1.4.2 at 128K and about the same elsewhere. SiOQ `5747778c` matched `2f5b8c1e` within 0.91 to 1.08. The middle of 5 runs. Mac Studio M5 Ultra 512 GB, max fans, one user unless stated, thinking off, 18 Dec 2026.**
 
 ![Two panels of horizontal bars, mixed text at temperature 1.0, one user, six engines, each prompt size sorted fastest first. Prefill in tok/s. At 4K Ciru 3,865.9, botdevhq fork 3,393.5, mlx-serve 3,368.5, oMLX 2,487.6, SiOQ 2,023.6, TensorFold 1,173.7. At 32K Ciru 4,716.6, botdevhq fork 4,527.7, mlx-serve 4,424.4, oMLX 3,909.6, SiOQ 3,210.4, TensorFold 1,521.7. At 128K Ciru 4,731.5, botdevhq fork 4,608.5, mlx-serve 4,420.8, oMLX 3,973.9, SiOQ 3,255.3, TensorFold 1,519.1. Decode in tok/s. At 4K Ciru 86.1, SiOQ 84.6, TensorFold 71.5, botdevhq fork 64.0, mlx-serve 63.4, oMLX 61.6. At 32K Ciru 84.3, SiOQ 74.9, TensorFold 72.7, botdevhq fork 69.0, oMLX 61.4, mlx-serve 59.5. At 128K Ciru 83.9, SiOQ 73.5, botdevhq fork 69.7, TensorFold 68.3, oMLX 60.0, mlx-serve 59.6.](chart_state_mixed.png)
 
@@ -46,7 +46,7 @@ Code with DeepSeek's sampler, replies of 512 tokens.
 
 ## What each update changed, as multiples
 
-ELI5: The new build's figure over its older build's, on the same test, weights and job.
+ELI5: The new build's figure over its older build's, on the same test, weights and job. For the fork, the older build is stock mlx-serve as finding 82 ran it, with DSpark drafts off.
 
 | Decode, new over old | Test | 4K | 32K | 128K |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ ELI5: The new build's figure over its older build's, on the same test, weights a
 | | Greedy code | 0.97 | 1.00 | 0.91 |
 | | Code, DeepSeek's sampler | 1.08 | 1.00 | 1.00 |
 
-- **The fork.** Mixed text at 32K is 69.0 / 59.5 = 1.16. Greedy code at 4K is 99.5 / 89.9 = 1.11, and code with DeepSeek's sampler at 4K is 85.8 / 73.0 = 1.18. Its prefill is 1.01 to 1.04 times stock, for example 4,527.7 / 4,424.4 = 1.02 on mixed text at 32K.
+- **The fork, with one setting changed.** The fork ran `--dspark`, as its pack card says. Stock mlx-serve 26.12.4 also has `--dspark`, off by default, and finding 82 left it off. So these multiples are the fork's code and DSpark together. Mixed text at 32K is 69.0 / 59.5 = 1.16. Greedy code at 4K is 99.5 / 89.9 = 1.11, and code with DeepSeek's sampler at 4K is 85.8 / 73.0 = 1.18. Its prefill is 1.01 to 1.04 times stock, for example 4,527.7 / 4,424.4 = 1.02 on mixed text at 32K.
 - **TensorFold 1.4.5.** Mixed text at 128K is 68.3 / 59.5 = 1.15. Greedy code is 88.4 / 79.7 = 1.11, and code with DeepSeek's sampler is 86.1 / 67.5 = 1.28. TensorFold 1.4.2's 128K start did not throttle. Prefill is the same at every size, 1,519.1 against 1,519.5 tok/s on mixed text at 128K.
 - **SiOQ `5747778c`.** Prefill is 1.01 to 1.02 times `2f5b8c1e`, for example 3,255.3 / 3,205.4 = 1.02 on mixed text at 128K. Greedy code at 128K, 96.1 against 105.7, has ranges of 80.9 to 103.2 and 92.0 to 107.8, which overlap.
 - **The older builds** are TensorFold 1.4.2 from [finding 82](../82_dsv41_1214_four_engines/README.md), 15 Dec, and SiOQ `2f5b8c1e` from [finding 83](../83_dsv41_1214_sioq_096/README.md), 16 Dec.
@@ -102,8 +102,8 @@ Mixed text, DeepSeek's sampler. The middle of 5 rounds.
   - **What it adds for DeepSeek, from its source.** Batched decode attention across users, MXFP4 decode fused across up to 16 rows, Engram reads moved earlier, and a grouped MXFP8 kernel on the M5's matrix units.
   - **In that kernel, activations stay in bf16.** The weights are read as shipped and the sums are kept in f32, in `src/plugins/deepseek_v41/decode/wo_a.zig`.
   - **Its INT8 prefill is not used.** The fork's BG4 and FITQ INT8 paths switch on only for a pack whose `config.json` declares them, and this pack's has no such keys. My job would have stopped on any of their load lines, and none appeared.
-  - **Serve line.** The pack card's `--prefill-chunk 8192 --dspark`, with `MLX_SERVE_DSV41_HEAD8=0` so the output layer stays as shipped, plus `--no-decode-attn-quant` and `--kv-quant off`. The log said `lm head dense, as shipped`. KV quant off is the fork's default, set outright here. The card's own line sets a 262,144 context and 4 slots. I used the context and slots of every engine here, 196,608 and 1 for speed and 8 for users.
-  - **Weights.** My copy of [ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless) at `460273ee`, the files stock mlx-serve ran in finding 82. Its 1,844 tensors and `config.json` match [botdevhq/DeepSeek-V4.1-Flash-1214-MLX-Lossless](https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-Lossless) byte for byte. botdevhq's newest commit there, `0d273e2e`, changes only its README.
+  - **Serve line.** The pack card's `--prefill-chunk 8192 --dspark`. `--dspark` turns on DeepSeek's DSpark draft stages, off by default in stock mlx-serve 26.12.4 too. I added `MLX_SERVE_DSV41_HEAD8=0` so the output layer stays as shipped, plus `--no-decode-attn-quant` and `--kv-quant off`. The log said `lm head dense, as shipped`. KV quant off is the fork's default, set outright here. The card's own line sets a 262,144 context and 4 slots. I used the context and slots of every engine here, 196,608 and 1 for speed and 8 for users.
+  - **Weights.** My copy of [ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless) at `460273ee`, the files stock mlx-serve ran in finding 82. Its 1,844 tensors match [botdevhq/DeepSeek-V4.1-Flash-1214-MLX-Lossless](https://huggingface.co/botdevhq/DeepSeek-V4.1-Flash-1214-MLX-Lossless) byte for byte, and the two `config.json` files say the same. botdevhq's newest commit there, `0d273e2e`, changes only its README.
 - **TensorFold 1.4.5, tag commit `c922e139`, released 18 Dec 2026.** Built here from source at the tag, `zig build dsv41-metal-serve`. Its changelog lists one default change on the Mac for DeepSeek V4.1, long-context top-k and indexer decode run in parallel (#9905). Drafts at its defaults, DSpark and copies, on [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) at `1589ebaa`, as in finding 82.
 - **SiOQ, gilby/TensorFold branch `sioq-v093` at `5747778c`, 17 Dec 2026.** Two commits after `2f5b8c1e`.
   - The first adds a streaming pacer, on by default, that spaces out the streamed tokens. It also caps prompt rows while other users are writing.
@@ -148,10 +148,10 @@ MLX_SERVE_DSV41_HEAD8=0 ./zig-out/bin/mlx-serve --model dsv41-1214-lossless --se
 4. Ask it something:
 
 ```bash
-curl -sN http://127.0.0.1:11234/v1/chat/completions -H "Content-Type: application/json" -d '{"model":"dsv41-1214-lossless","messages":[{"role":"user","content":"Explain how a hash map works, then write one in Python."}],"max_tokens":512,"temperature":1.0,"top_p":1.0,"stream":true,"chat_template_kwargs":{"enable_thinking":false}}'
+curl -sN http://127.0.0.1:11234/v1/chat/completions -H "Content-Type: application/json" -d '{"model":"MODEL","messages":[{"role":"user","content":"Explain how a hash map works, then write one in Python."}],"max_tokens":512,"temperature":1.0,"top_p":1.0,"stream":true,"chat_template_kwargs":{"enable_thinking":false}}'
 ```
 
-- For greedy, use `"temperature": 0`.
+- Put the server's model name in place of `MODEL`. For greedy, use `"temperature": 0`.
 - **TensorFold 1.4.5** comes from [its releases](https://github.com/ashhart/TensorFold/releases/tag/v1.4.5), with the serve line of [finding 82](../82_dsv41_1214_four_engines/README.md).
 - **SiOQ.** Check out `5747778c` on gilby/TensorFold branch `sioq-v093` and build as [finding 83](../83_dsv41_1214_sioq_096/README.md) says. **It is an unreleased branch.**
 - **Expect a different figure from one short request.** My tables use prompts of 4K to 128K tokens, the middle of 5 runs, with fans held at maximum.
@@ -166,7 +166,7 @@ curl -sN http://127.0.0.1:11234/v1/chat/completions -H "Content-Type: applicatio
 
 ELI5: What the runs suggest. These are measurements, not a verdict.
 
-- **botdevhq.** The fork's gains over stock show on code at 4K and on mixed text at 32K and above. Mixed text at 4K is level, 64.0 against 63.4 tok/s. With 8 users the fork's total is 1.11 times stock's, but at 4 users the two are level.
+- **botdevhq.** The fork with DSpark on is ahead of stock without it on code at 4K and on mixed text at 32K and above. I have not run stock with `--dspark`, so I can't split the gain between the fork and DSpark. Mixed text at 4K is level, 64.0 against 63.4 tok/s. With 8 users the fork's total is 1.11 times stock's, but at 4 users the two are level.
 - **TensorFold.** 1.4.5's gain is all at 128K. Prefill is unchanged at about 1,173 tok/s at 4K and 1,520 tok/s at 32K and 128K, about a third of the fork's.
 - **gilby.** With the pacer on, decode and the user totals match `2f5b8c1e`. Greedy code at 128K is the one cell lower, 96.1 against 105.7, with overlapping ranges.
 
@@ -182,6 +182,7 @@ ELI5: What the runs suggest. These are measurements, not a verdict.
 - Whether the answers are right. I read none of the timed replies.
 - That the fork's outputs match stock mlx-serve token for token. Its new kernels add in a different order, so they may not be bit-identical. I have no KL for it.
 - The 50-prompt identity checks against the older builds. They ran, and I have not compared them.
+- How much of the fork's lead is DSpark. Stock mlx-serve 26.12.4 with `--dspark` would show it, and I have not run that.
 - How much of the fork's 128K mixed text lead comes from stock mlx-serve's throttled start.
 - How SiOQ's pacer changes the time a person waits for a whole reply, beyond the decode figure above.
 - Ciru again on 18 Dec. Its column is the 17 Dec run of finding 84, and it is an unreleased build.
