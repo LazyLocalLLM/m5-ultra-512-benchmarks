@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 18 Dec 2026 05:43 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 21 Dec 2026 06:33 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 43 models, 699 setups and 82 findings.
-- **Newest finding.** Finding 85, 18 Dec 2026. [Three engine updates on DeepSeek V4.1 Flash 1214. TensorFold 1.4.5 is faster at 128K, and botdevhq's mlx-serve fork with DSpark drafts on writes faster than stock mlx-serve as run without them](findings/85_dsv41_1214_updates_1218).
+- **Coverage.** 46 models, 711 setups and 83 findings.
+- **Newest finding.** Finding 86, 21 Dec 2026. [Muse Glimmer 1.5 30B at 6 bits writes 58.0 to 69.9 tok/s on oMLX 0.8.7, where Meta's full-size files write 37.4](findings/86_muse_glimmer15_6bit_omlx_087).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -189,6 +189,27 @@ The exact setup behind each figure is one click away, under "Every setup measure
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | TensorFold 1.4.2 | original weights | **108.6** | **73.4** | **92.8** | **1,541.0**, 64K code prompt | **475.3**, weights on disk | 512 GB | answer | max fans | [62](findings/62_dsv41_tensorfold_142) |
 | [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1017-MLX-Serve-Lossless) | mlx-serve 26.11.4 | none. Its card calls it a bit-exact repack of the original | **104.5** | **68.8** | **79.4** | **3,316.8**, 4K mixed prompt | not measured yet |  | answer | stock fans | [46](findings/46_mlxserve_26114) |
+
+#### Muse Glimmer 1.5 30B
+
+##### Muse Glimmer 1.5 30B - 6-bit
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [6-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit) | oMLX 0.8.7 | [0.0042](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **101.0** | **69.9** | **74.4** | **1,843.8**, 32K mixed prompt | **31.2** | 96 GB | reasoning | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| [6-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit) | mlx-lm 0.32.2 on MLX 0.32.5 | [0.0042](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **32.8** | **32.6** | **32.4** | **2,076.5**, 4K mixed prompt | not measured yet |  | answer | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+##### Muse Glimmer 1.5 30B - 8-bit
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [8-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit) | oMLX 0.8.7 | [0.0012](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | not run yet | **46.1** |  | **1,837.7**, 4K mixed prompt | **38.9** | 96 GB | reasoning | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+##### Muse Glimmer 1.5 30B - Full or maker's precision
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [maker's files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | oMLX 0.8.7 | original weights | **53.1** | **37.4** | **40.7** | **1,545.2**, 4K mixed prompt | not measured yet |  | reasoning | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
 
 #### Hy4-flash
 
@@ -1157,6 +1178,42 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>Muse Glimmer 1.5 30B, 6-bit</b>, 8 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.7, Xylolabs 6-bit pack, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 1K code | 2,048 | 101.0 | 89.2 to 180.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| max | oMLX 0.8.7, Xylolabs 6-bit pack, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 4K code | 512 | 100.4 | 67.9 to 141.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| max | oMLX 0.8.7, Xylolabs 6-bit pack, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 4K code | 2,048 | 65.2 | 53.8 to 95.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| max | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | greedy, temperature 0 | 4K code | 512 | 32.8 | 32.7 to 32.8 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| median | oMLX 0.8.7, Xylolabs 6-bit pack, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 69.9 | 62.9 to 83.5 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| median | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 32.6 | 32.4 to 32.7 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | oMLX 0.8.7, Xylolabs 6-bit pack, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 74.4 | 60.7 to 112.1 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 32.4 | 32.1 to 32.4 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+</details>
+
+<details>
+<summary><b>Muse Glimmer 1.5 30B, 8-bit</b>, 1 setup</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| median | oMLX 0.8.7, Xylolabs 8-bit pack, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 46.1 | 36.2 to 61.8 | 5 | 2026-12-21 | `f6f09f3b8244` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+</details>
+
+<details>
+<summary><b>Muse Glimmer 1.5 30B, maker's files</b>, 3 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 4K code | 512 | 53.1 | 42.2 to 81.3 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| median | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 37.4 | 33.4 to 47.2 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 40.7 | 33.7 to 70.7 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+</details>
+
+<details>
 <summary><b>Hy4-flash, oQ4h</b>, 30 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1376,6 +1433,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 86. [Muse Glimmer 1.5 30B at 6 bits writes 58.0 to 69.9 tok/s on oMLX 0.8.7, where Meta's full-size files write 37.4](findings/86_muse_glimmer15_6bit_omlx_087)
+
+Runs of 21 Dec 2026. Xylolabs' 6-bit MLX pack of Muse Glimmer 1.5 30B on oMLX 0.8.7 with Meta's DFlash-2 draft model wrote mixed text at 69.9 tok/s at a 4K prompt, 58.0 on a second start, 52.0 at 32K and 49.2 at 128K. Meta's BF16 files wrote 37.4 the same morning and the 8-bit pack 46.1. mlx-lm 0.32.2 wrote 32.6 on the same 6-bit pack with no draft model. KL 0.0042 against Meta's BF16 by the pack's author. Peak memory 30.5 GiB at 4K and 32.4 GiB at 128K. Meta's card gives the model 74.1 on DeepSWE v1.1. The middle of 5 runs. Max fans, no throttling. 21 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text only, Muse Glimmer 1.5 30B 6-bit on oMLX 0.8.7 with DFlash. Prefill on the left is 1,795.3 tok/s at 4K, 1,843.8 at 32K and 1,572.9 at 128K. Decode on the right is 69.9 tok/s at 4K, 52.0 at 32K and 49.2 at 128K. Each side has its own scale.](findings/86_muse_glimmer15_6bit_omlx_087/chart_mixed.png)
+
+</details>
 
 ### 85. [Three engine updates on DeepSeek V4.1 Flash 1214. TensorFold 1.4.5 is faster at 128K, and botdevhq's mlx-serve fork with DSpark drafts on writes faster than stock mlx-serve as run without them](findings/85_dsv41_1214_updates_1218)
 
