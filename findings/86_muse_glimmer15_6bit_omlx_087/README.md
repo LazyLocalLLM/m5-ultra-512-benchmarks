@@ -14,7 +14,7 @@ The chart shows the mixed text rows of the 6-bit pack. Each side has its own sca
 
 ELI5: One cell for each test. Prefill is how fast the prompt was read and decode is how fast the reply was written, both from the same requests.
 
-Xylolabs 6-bit, replies of 512 tokens.
+Xylolabs 6-bit, a tier C pack, replies of 512 tokens.
 
 | Prompt | Effort xhigh (own sampler, mixed text) | Effort xhigh (own sampler, code) | Effort xhigh (greedy, code) |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Mixed text, 4K prompt, 512-token replies, effort xhigh, DFlash on, all on 21 Dec
 
 ELI5: DFlash-2 is a small helper model from Meta that guesses several tokens ahead. The big model checks the guesses in one pass and keeps the right ones.
 
-| 6-bit pack, mixed text, 4K | Prefill | Decode | Range | Times `mlx-lm` |
+| 6-bit pack, tier C, mixed text, 4K | Prefill | Decode | Range | Times `mlx-lm` |
 |---|---|---|---|---|
 | `mlx-lm` 0.32.2 on MLX 0.32.5, no draft model, run `5d88699a9f8a` | 2,076.5 tok/s | 32.6 tok/s | 32.4 to 32.7 | 1.00 |
 | oMLX 0.8.7, DFlash off, run `3c4f03144232` | 1,787.6 tok/s | 28.2 tok/s | 28.1 to 30.4 | 0.87 |
@@ -75,6 +75,7 @@ ELI5: DFlash-2 is a small helper model from Meta that guesses several tokens ahe
 - **On code at 4K, oMLX with DFlash is 2.3 times `mlx-lm` with Meta's sampler and 3.1 times on greedy.** 74.4 / 32.4 = 2.30 and 100.4 / 32.8 = 3.06.
 - **DFlash on is 2.1 to 2.5 times DFlash off on oMLX.** 58.0 / 28.2 = 2.06 and 69.9 / 28.2 = 2.48.
 - **`mlx-lm` ran at its defaults,** 4K only, one start. I did not give it a draft model.
+- **Its replies are sound.** On a later start it answered two test questions correctly. It returns the reasoning inside the reply text, with the model's channel markers left in.
 - **The server log shows the draft model attached on every DFlash start.** Over run `88158b330f9b` it accepted 27,068 of 34,884 drafted tokens, 77.6%, and wrote 3.8 tokens a pass. Over the 128K start it accepted 67.6% and wrote 2.8.
 - **oMLX packs the draft model to 4 bits when it loads it.** That is its default, and I left it on.
 
