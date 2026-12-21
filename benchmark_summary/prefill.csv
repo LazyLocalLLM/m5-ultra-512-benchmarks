@@ -256,13 +256,11 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "DeepSeek V4.1 Flash 1214, maker's files",deepseek-ai/DeepSeek-V4.1-Flash-1214,,4731.5,4725.6,4733.0,5,1,mixed,131072,"Ciru RCS 0.2.0-beta.34, unreleased build",2026-12-17,84_dsv41_1214_ciru_rcs_beta34,c3092a8cf659
 "DeepSeek V4.1 Flash 1214, oQ4e-ngram-mtp",mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp,yes,2851.4,1988.1,3287.5,10,1,code,4096,oMLX 0.8.5 with its kernels,2026-12-15,82_dsv41_1214_four_engines,7d1a6025674e
 "DeepSeek V4.1 Flash 1214, oQ4e-ngram-mtp",mlx-community/DeepSeek-V4.1-Flash-1214-oQ4e-ngram-mtp,,2487.6,2317.1,2560.5,5,1,mixed,4096,oMLX 0.8.5 with its kernels,2026-12-15,82_dsv41_1214_four_engines,7d1a6025674e
-"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,1405.8,1268.3,1577.7,5,1,code,1024,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,88158b330f9b
+"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,1415.6,1295.8,1549.6,5,1,code,1024,oMLX 0.8.8,2026-12-22,87_muse_glimmer15_omlx_088,e1c4f20bad14
 "Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,2004.3,1966.3,2097.9,10,1,code,4096,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-21,86_muse_glimmer15_6bit_omlx_087,5d88699a9f8a
-"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,1786.3,1752.7,1816.8,15,1,code,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,88158b330f9b
+"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,1818.5,1769.5,1840.3,15,1,code,4096,oMLX 0.8.8,2026-12-22,87_muse_glimmer15_omlx_088,e1c4f20bad14
 "Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,yes,2076.5,2032.0,2120.4,5,1,mixed,4096,mlx-lm 0.32.2 on MLX 0.32.5,2026-12-21,86_muse_glimmer15_6bit_omlx_087,5d88699a9f8a
-"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,1795.3,1783.7,1806.2,5,1,mixed,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,88158b330f9b
-"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,,1833.2,1809.3,1846.7,10,1,code,32768,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,88158b330f9b
-"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,yes,1843.8,1831.6,1847.7,5,1,mixed,32768,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,88158b330f9b
-"Muse Glimmer 1.5 30B, 8-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit,yes,1837.7,1042.0,1846.7,5,1,mixed,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,f6f09f3b8244
+"Muse Glimmer 1.5 30B, 6-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit,yes,1827.9,1769.9,1852.9,5,1,mixed,4096,oMLX 0.8.8,2026-12-22,87_muse_glimmer15_omlx_088,e1c4f20bad14
+"Muse Glimmer 1.5 30B, 8-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit,yes,1858.3,1041.5,1907.4,5,1,mixed,4096,oMLX 0.8.8,2026-12-22,87_muse_glimmer15_omlx_088,708be6d3e236
 "Muse Glimmer 1.5 30B, maker's files",meta-models/Muse-Glimmer-1.5-30B,,1542.1,1473.6,1577.4,10,1,code,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,6ae62eb30578
 "Muse Glimmer 1.5 30B, maker's files",meta-models/Muse-Glimmer-1.5-30B,yes,1545.2,1513.4,1565.9,5,1,mixed,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,6ae62eb30578

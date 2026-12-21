@@ -36,5 +36,5 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "DeepSeek V4.1 Flash 1214, Lossless",323.0,30.1,4096,196608,"botdevhq/mlx-serve fork v26.12.4-botdev.4, a fork",2026-12-18,9a74a6123fed,85_dsv41_1214_updates_1218,measured
 "DeepSeek V4.1 Flash 1214, maker's files",331.6,30.5,4096,196608,TensorFold 1.4.5,2026-12-18,3f6e60ac864d,85_dsv41_1214_updates_1218,measured
 "DeepSeek V4.1 Flash 1214, SiOQ L0",336.8,29.5,4096,196608,"gilby TensorFold sioq-v093 branch at 5747778c, unreleased branch",2026-12-18,0dd2f036094b,85_dsv41_1214_updates_1218,measured
-"Muse Glimmer 1.5 30B, 6-bit",31.2,25.6,4096,196608,oMLX 0.8.7,2026-12-21,95b9c3488b05,86_muse_glimmer15_6bit_omlx_087,measured
-"Muse Glimmer 1.5 30B, 8-bit",38.9,24.4,4096,196608,oMLX 0.8.7,2026-12-21,f6f09f3b8244,86_muse_glimmer15_6bit_omlx_087,measured
+"Muse Glimmer 1.5 30B, 6-bit",30.5,29.0,4096,196608,oMLX 0.8.8,2026-12-22,d3c71f294175,87_muse_glimmer15_omlx_088,measured
+"Muse Glimmer 1.5 30B, 8-bit",40.5,28.1,4096,196608,oMLX 0.8.8,2026-12-22,708be6d3e236,87_muse_glimmer15_omlx_088,measured
