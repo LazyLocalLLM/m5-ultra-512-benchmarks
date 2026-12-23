@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 24 Dec 2026 00:39 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 24 Dec 2026 05:40 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 47 models, 721 setups and 85 findings.
-- **Newest finding.** Finding 88, 23 Dec 2026. [Mistral 5 Nano writes 96.6 tok/s on mlx-serve 26.12.6, and 55.9 with its drafting switched off](findings/88_mistral5_nano_mlxserve_26126).
+- **Coverage.** 47 models, 726 setups and 86 findings.
+- **Newest finding.** Finding 89, 24 Dec 2026. [TensorFold 1.4.9 reads DeepSeek V4.1 Flash 1214 prompts 2.0 to 2.4 times as fast as 1.4.5, and the unreleased main commit 2f2833be reads a 128K prompt at 4,916.9 tok/s](findings/89_dsv41_1214_tensorfold_149_main).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -153,7 +153,7 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | Ciru RCS 0.2.0-beta.34, unreleased build | original weights | **115.2** | **86.1** | **97.6** | **4,752.9**, 32K code prompt | **337.5** | 512 GB | answer | max fans | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
-| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | TensorFold 1.4.5 | original weights | **97.6** | **71.5** | **88.9** | **1,173.7**, 4K mixed prompt | **331.6** | 512 GB | answer | max fans | [85](findings/85_dsv41_1214_updates_1218) |
+| [maker's files](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | TensorFold main at 2f2833be, unreleased main commit for max, TensorFold 1.4.9 for median | original weights | **105.0** | **81.0** | **99.1** | **2,807.5**, 4K code prompt | **321.1** | 512 GB | answer | max fans | [89](findings/89_dsv41_1214_tensorfold_149_main) |
 | [SiOQ L0](https://huggingface.co/unigilby/DeepSeek-V4.1-Flash-1214-SiOQ-L0-nax) | gilby TensorFold sioq-v093 branch at 5747778c, unreleased branch | none. The same bytes as DeepSeek's release, 96,081 of 96,081 tensors, by my check | **103.8** | **84.6** | **110.7** | **2,184.5**, 4K code prompt | **336.8** | 512 GB | answer | max fans | [85](findings/85_dsv41_1214_updates_1218) |
 | [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless) | botdevhq/mlx-serve fork v26.12.4-botdev.4, a fork | none. The same values as DeepSeek's release, 1,832 of 1,832 main tensors, by my check | **99.5** | **64.0** | **85.8** | **3,393.5**, 4K mixed prompt | **323.0** | 512 GB | answer | max fans | [85](findings/85_dsv41_1214_updates_1218) |
 | [Lossless](https://huggingface.co/ddalcu/DeepSeek-V4.1-Flash-1214-MLX-Serve-Lossless) | mlx-serve 26.12.4 | none. The same values as DeepSeek's release, 1,832 of 1,832 main tensors, by my check | **89.9** | **63.4** | **73.0** | **3,368.5**, 4K mixed prompt | **309.2** | 512 GB | answer | max fans | [82](findings/82_dsv41_1214_four_engines) |
@@ -894,19 +894,24 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
-<summary><b>DeepSeek V4.1 Flash 1214, maker's files</b>, 9 setups</summary>
+<summary><b>DeepSeek V4.1 Flash 1214, maker's files</b>, 14 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|
 | max | Ciru RCS 0.2.0-beta.34, unreleased build, Balanced preset, INT8 off (RCS_PREFILL_INT8=0 RCS_IDX_INT8=0), DeepSeek's encoding.py, its own drafts, thinking off, second start, max fans | greedy, temperature 0 | 4K code | 512 | 115.2 | 105.0 to 130.5 | 5 | 2026-12-17 | `c3092a8cf659` | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
-| max | TensorFold 1.4.5, drafts at defaults (DSpark and copies), thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 97.6 | 86.9 to 114.9 | 5 | 2026-12-18 | `3f6e60ac864d` | [85](findings/85_dsv41_1214_updates_1218) |
+| max | TensorFold main at 2f2833be, unreleased main commit, drafts at defaults (DSpark and copies), thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 105.0 | 99.9 to 126.6 | 5 | 2026-12-24 | `fdfb6797f251` | [89](findings/89_dsv41_1214_tensorfold_149_main) |
+| max | TensorFold 1.4.9, drafts at defaults (DSpark and copies), thinking off, one start, max fans | greedy, temperature 0 | 4K code | 512 | 104.0 | 94.4 to 122.8 | 5 | 2026-12-24 | `7f87b4a63c6a` | [89](findings/89_dsv41_1214_tensorfold_149_main) |
+| max | TensorFold 1.4.5, drafts at defaults (DSpark and copies), thinking off, one start, max fans, older release | greedy, temperature 0 | 4K code | 512 | 97.6 | 86.9 to 114.9 | 5 | 2026-12-18 | `3f6e60ac864d` | [85](findings/85_dsv41_1214_updates_1218) |
 | max | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans, older release | greedy, temperature 0 | 4K code | 512 | 97.1 | 90.8 to 110.1 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
 | median | Ciru RCS 0.2.0-beta.34, unreleased build, Balanced preset, INT8 off (RCS_PREFILL_INT8=0 RCS_IDX_INT8=0), DeepSeek's encoding.py, its own drafts, thinking off, second start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 86.1 | 85.1 to 91.3 | 5 | 2026-12-17 | `c3092a8cf659` | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
+| median | TensorFold 1.4.9, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 81.0 | 70.4 to 82.7 | 5 | 2026-12-24 | `7f87b4a63c6a` | [89](findings/89_dsv41_1214_tensorfold_149_main) |
+| median | TensorFold main at 2f2833be, unreleased main commit, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 80.7 | 76.6 to 85.3 | 5 | 2026-12-24 | `fdfb6797f251` | [89](findings/89_dsv41_1214_tensorfold_149_main) |
 | median | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 75.3 | 69.6 to 78.7 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
-| median | TensorFold 1.4.5, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 71.5 | 67.6 to 77.8 | 5 | 2026-12-18 | `3f6e60ac864d` | [85](findings/85_dsv41_1214_updates_1218) |
+| median | TensorFold 1.4.5, drafts at defaults (DSpark and copies), thinking off, one start, max fans, older release | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 71.5 | 67.6 to 77.8 | 5 | 2026-12-18 | `3f6e60ac864d` | [85](findings/85_dsv41_1214_updates_1218) |
+| code, own sampler | TensorFold 1.4.9, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 99.1 | 86.5 to 118.0 | 5 | 2026-12-24 | `7f87b4a63c6a` | [89](findings/89_dsv41_1214_tensorfold_149_main) |
 | code, own sampler | Ciru RCS 0.2.0-beta.34, unreleased build, Balanced preset, INT8 off (RCS_PREFILL_INT8=0 RCS_IDX_INT8=0), DeepSeek's encoding.py, its own drafts, thinking off, second start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 97.6 | 93.1 to 116.8 | 5 | 2026-12-17 | `c3092a8cf659` | [84](findings/84_dsv41_1214_ciru_rcs_beta34) |
 | code, own sampler | TensorFold 1.4.2, drafts at defaults (DSpark and copies), thinking off, one start, max fans, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 90.2 | 77.3 to 104.5 | 5 | 2026-12-15 | `fa7be18d8342` | [82](findings/82_dsv41_1214_four_engines) |
-| code, own sampler | TensorFold 1.4.5, drafts at defaults (DSpark and copies), thinking off, one start, max fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 88.9 | 80.3 to 115.4 | 5 | 2026-12-18 | `3f6e60ac864d` | [85](findings/85_dsv41_1214_updates_1218) |
+| code, own sampler | TensorFold 1.4.5, drafts at defaults (DSpark and copies), thinking off, one start, max fans, older release | temperature 1.0, top-p 1.0 | 4K code | 512 | 88.9 | 80.3 to 115.4 | 5 | 2026-12-18 | `3f6e60ac864d` | [85](findings/85_dsv41_1214_updates_1218) |
 
 </details>
 
@@ -1459,6 +1464,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 89. [TensorFold 1.4.9 reads DeepSeek V4.1 Flash 1214 prompts 2.0 to 2.4 times as fast as 1.4.5, and the unreleased main commit 2f2833be reads a 128K prompt at 4,916.9 tok/s](findings/89_dsv41_1214_tensorfold_149_main)
+
+Runs of 24 Dec 2026. On mixed text with DeepSeek's sampler, TensorFold 1.4.9 read prompts at 2,358.8, 3,581.1 and 3,639.6 tok/s at 4K, 32K and 128K, against 1,173.6, 1,522.0 and 1,519.4 on 1.4.5 the same night. 3,639.6 / 1,519.4 = 2.4. The unreleased main commit `2f2833be` read them at 2,745.5, 4,560.2 and 4,916.9. Decode at 4K was 80.7 (main), 81.0 (1.4.9) and 71.0 (1.4.5) tok/s, with overlapping ranges. With 8 users the totals were 105.6, 94.4 and 69.4 tok/s. Peak memory through a 128K start was 342.7, 331.5 and 319.9 GiB. DeepSeek's own weights, so no KL. The middle of 5 runs. Max fans. 24 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two panels of horizontal bars, mixed text at temperature 1.0, one user, seven engines, each prompt size sorted fastest first. Prefill in tok/s. At 4K Ciru 3,865.9, botdevhq fork 3,393.5, mlx-serve 3,368.5, TensorFold main 2,745.5, oMLX 2,487.6, TensorFold 1.4.9 2,358.8, SiOQ 2,023.6. At 32K Ciru 4,716.6, TensorFold main 4,560.2, botdevhq fork 4,527.7, mlx-serve 4,424.4, oMLX 3,909.6, TensorFold 1.4.9 3,581.1, SiOQ 3,210.4. At 128K TensorFold main 4,916.9, Ciru 4,731.5, botdevhq fork 4,608.5, mlx-serve 4,420.8, oMLX 3,973.9, TensorFold 1.4.9 3,639.6, SiOQ 3,255.3. Decode in tok/s. At 4K Ciru 86.1, SiOQ 84.6, TensorFold 1.4.9 81.0, TensorFold main 80.7, botdevhq fork 64.0, mlx-serve 63.4, oMLX 61.6. At 32K Ciru 84.3, TensorFold main 76.3, TensorFold 1.4.9 75.7, SiOQ 74.9, botdevhq fork 69.0, oMLX 61.4, mlx-serve 59.5. At 128K Ciru 83.9, TensorFold main 74.9, SiOQ 73.5, TensorFold 1.4.9 70.8, botdevhq fork 69.7, oMLX 60.0, mlx-serve 59.6.](findings/89_dsv41_1214_tensorfold_149_main/chart_state_mixed.png)
+
+</details>
 
 ### 88. [Mistral 5 Nano writes 96.6 tok/s on mlx-serve 26.12.6, and 55.9 with its drafting switched off](findings/88_mistral5_nano_mlxserve_26126)
 
