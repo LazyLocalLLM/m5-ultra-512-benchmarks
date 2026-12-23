@@ -264,3 +264,9 @@ Inkling 2 Small,mlx-community/Inkling-2-Small-oQ4e,,1196.5,1186.4,1225.7,5,1,mix
 "Muse Glimmer 1.5 30B, 8-bit",Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit,yes,1858.3,1041.5,1907.4,5,1,mixed,4096,oMLX 0.8.8,2026-12-22,87_muse_glimmer15_omlx_088,708be6d3e236
 "Muse Glimmer 1.5 30B, maker's files",meta-models/Muse-Glimmer-1.5-30B,,1542.1,1473.6,1577.4,10,1,code,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,6ae62eb30578
 "Muse Glimmer 1.5 30B, maker's files",meta-models/Muse-Glimmer-1.5-30B,yes,1545.2,1513.4,1565.9,5,1,mixed,4096,oMLX 0.8.7,2026-12-21,86_muse_glimmer15_6bit_omlx_087,6ae62eb30578
+"Mistral 5 Nano Preview, maker's files",mistralai/NemoChonk-Nano-95B-A7B-Preview,,4180.0,4123.5,4265.1,20,2,code,4096,mlx-serve 26.12.6,2026-12-23,88_mistral5_nano_mlxserve_26126,0377cb837e06 2301d9313951
+"Mistral 5 Nano Preview, maker's files",mistralai/NemoChonk-Nano-95B-A7B-Preview,yes,4189.4,4106.0,4252.7,10,2,mixed,4096,mlx-serve 26.12.6,2026-12-23,88_mistral5_nano_mlxserve_26126,0377cb837e06 2301d9313951
+"Mistral 5 Nano Preview, maker's files",mistralai/NemoChonk-Nano-95B-A7B-Preview,,3948.0,3791.4,4004.3,20,2,code,32768,mlx-serve 26.12.6,2026-12-23,88_mistral5_nano_mlxserve_26126,0377cb837e06 2301d9313951
+"Mistral 5 Nano Preview, maker's files",mistralai/NemoChonk-Nano-95B-A7B-Preview,,3952.3,3900.0,4007.7,10,2,mixed,32768,mlx-serve 26.12.6,2026-12-23,88_mistral5_nano_mlxserve_26126,0377cb837e06 2301d9313951
+"Mistral 5 Nano Preview, maker's files",mistralai/NemoChonk-Nano-95B-A7B-Preview,,2694.2,2562.5,2735.5,20,2,code,131072,mlx-serve 26.12.6,2026-12-23,88_mistral5_nano_mlxserve_26126,0377cb837e06 2301d9313951
+"Mistral 5 Nano Preview, maker's files",mistralai/NemoChonk-Nano-95B-A7B-Preview,,2685.8,2669.0,2727.7,10,2,mixed,131072,mlx-serve 26.12.6,2026-12-23,88_mistral5_nano_mlxserve_26126,0377cb837e06 2301d9313951

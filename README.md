@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 22 Dec 2026 06:32 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 24 Dec 2026 00:39 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 46 models, 717 setups and 84 findings.
-- **Newest finding.** Finding 87, 22 Dec 2026. [Muse Glimmer 1.5 30B at 6 bits writes 78.4 to 82.5 tok/s on oMLX 0.8.8, where 0.8.7 wrote 56.9 the same hour](findings/87_muse_glimmer15_omlx_088).
+- **Coverage.** 47 models, 721 setups and 85 findings.
+- **Newest finding.** Finding 88, 23 Dec 2026. [Mistral 5 Nano writes 96.6 tok/s on mlx-serve 26.12.6, and 55.9 with its drafting switched off](findings/88_mistral5_nano_mlxserve_26126).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -137,6 +137,14 @@ The exact setup behind each figure is one click away, under "Every setup measure
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | none. Its card calls it the original weights unchanged | **133.8** | **105.6** | **118.9** | **4,676.9**, 4K code prompt, on MTPLX 2.13.3 | **25.3** | 96 GB | reasoning | stock fans | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | Ollama 0.40.17 | original weights | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | stock fans | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
+
+#### Mistral 5 Nano Preview
+
+##### Mistral 5 Nano Preview - Full or maker's precision
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [maker's files](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | mlx-serve 26.12.6 | original weights | **104.2** | **96.6** | **102.4** | **4,189.4**, 4K mixed prompt | **101.5** | 256 GB | reasoning | stock fans | [88](findings/88_mistral5_nano_mlxserve_26126) |
 
 #### DeepSeek V4.1 Flash 1214
 
@@ -874,6 +882,18 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>Mistral 5 Nano Preview, maker's files</b>, 4 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | mlx-serve 26.12.6, Mistral's own files, every setting at its default, MTP and prompt lookup drafting as shipped, reasoning effort low, reply is reasoning text, stock fans | greedy, temperature 0 | 4K code | 512 | 104.2 | 97.4 to 113.4 | 5 | 2026-12-23 | `0377cb837e06` | [88](findings/88_mistral5_nano_mlxserve_26126) |
+| median | mlx-serve 26.12.6, Mistral's own files, every setting at its default, MTP and prompt lookup drafting as shipped, reasoning effort low, reply is reasoning text, stock fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 96.6 | 91.1 to 100.6 | 5 | 2026-12-23 | `0377cb837e06` | [88](findings/88_mistral5_nano_mlxserve_26126) |
+| median | mlx-serve 26.12.6, Mistral's own files, --no-pld --no-mtp, no drafting, reasoning effort low, reply is reasoning text, stock fans | temperature 1.0, top-p 1.0 | 4K mixed | 512 | 55.9 | 55.6 to 55.9 | 5 | 2026-12-23 | `2301d9313951` | [88](findings/88_mistral5_nano_mlxserve_26126) |
+| code, own sampler | mlx-serve 26.12.6, Mistral's own files, every setting at its default, MTP and prompt lookup drafting as shipped, reasoning effort low, reply is reasoning text, stock fans | temperature 1.0, top-p 1.0 | 4K code | 512 | 102.4 | 95.7 to 116.1 | 5 | 2026-12-23 | `0377cb837e06` | [88](findings/88_mistral5_nano_mlxserve_26126) |
+
+</details>
+
+<details>
 <summary><b>DeepSeek V4.1 Flash 1214, maker's files</b>, 9 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1439,6 +1459,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 88. [Mistral 5 Nano writes 96.6 tok/s on mlx-serve 26.12.6, and 55.9 with its drafting switched off](findings/88_mistral5_nano_mlxserve_26126)
+
+Runs of 23 Dec 2026. Mistral's own files of Mistral 5 Nano Preview wrote mixed text at 96.6, 94.3 and 83.3 tok/s on mlx-serve 26.12.6 at its defaults, with 4K, 32K and 128K prompts. With all drafting off, `--no-pld --no-mtp`, they wrote 55.9, 54.0 and 50.9. 96.6 / 55.9 = 1.7. Prefill was the same either way, about 4,200 tok/s at 4K. `--no-pld` alone changed nothing I could measure. The server log shows prompt lookup still drafting inside the MTP path. Peak memory 101.5 GiB through a start. The maker's weights, so no KL. The middle of 5 runs. Stock fans. 23 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text only, Mistral 5 Nano on mlx-serve 26.12.6, no drafting against defaults. Prefill on the left is 4,119.0 and 4,222.6 tok/s at 4K, 3,948.9 and 3,955.7 at 32K, 2,686.5 and 2,685.0 at 128K. Decode on the right is 55.9 and 96.6 tok/s at 4K, 54.0 and 94.3 at 32K, 50.9 and 83.3 at 128K. Each side has its own scale.](findings/88_mistral5_nano_mlxserve_26126/chart_mixed.png)
+
+</details>
 
 ### 87. [Muse Glimmer 1.5 30B at 6 bits writes 78.4 to 82.5 tok/s on oMLX 0.8.8, where 0.8.7 wrote 56.9 the same hour](findings/87_muse_glimmer15_omlx_088)
 

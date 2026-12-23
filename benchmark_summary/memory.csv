@@ -38,3 +38,4 @@ model,peak_gib,idle_gib,prompt_target,ctx,engine,date,run_id,finding,basis
 "DeepSeek V4.1 Flash 1214, SiOQ L0",336.8,29.5,4096,196608,"gilby TensorFold sioq-v093 branch at 5747778c, unreleased branch",2026-12-18,0dd2f036094b,85_dsv41_1214_updates_1218,measured
 "Muse Glimmer 1.5 30B, 6-bit",30.5,29.0,4096,196608,oMLX 0.8.8,2026-12-22,d3c71f294175,87_muse_glimmer15_omlx_088,measured
 "Muse Glimmer 1.5 30B, 8-bit",40.5,28.1,4096,196608,oMLX 0.8.8,2026-12-22,708be6d3e236,87_muse_glimmer15_omlx_088,measured
+"Mistral 5 Nano Preview, maker's files",101.5,14.6,4096,196608,mlx-serve 26.12.6,2026-12-23,0377cb837e06,88_mistral5_nano_mlxserve_26126,measured
