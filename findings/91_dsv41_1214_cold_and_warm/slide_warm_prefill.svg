@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect x="0.0" y="0.0" width="1600.0" height="900.0" rx="0" fill="#1a1a19"/>
+<rect x="0.0" y="0.0" width="1600.0" height="10.0" rx="0" fill="#f5c400"/>
+<text x="70.0" y="100.0" font-size="54" font-weight="700" fill="#f0efec" text-anchor="start">Warm prefill. The same text sent again</text>
+<text x="70.0" y="150.0" font-size="28" font-weight="400" fill="#c3c2b7" text-anchor="start">DeepSeek V4.1 Flash 1214 on a Mac Studio M5 Ultra 512 GB. Prompt reading in tok/s, higher is faster.</text>
+<text x="70.0" y="218.0" font-size="32" font-weight="700" fill="#f0efec" text-anchor="start">4K prompt</text>
+<text x="70.0" y="262.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve 26.12.6</text>
+<path d="M70.0,273.0 h265.8 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-265.8 z" fill="#d95926"/>
+<text x="355.8" y="298.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,113.9</text>
+<text x="70.0" y="346.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru RCS beta.39</text>
+<path d="M70.0,357.0 h251.4 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-251.4 z" fill="#f5c400"/>
+<text x="341.4" y="382.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,898.1</text>
+<text x="70.0" y="430.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">botdevhq fork, botdev.12</text>
+<path d="M70.0,441.0 h225.4 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-225.4 z" fill="#7fd4e6"/>
+<text x="315.4" y="466.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,506.4</text>
+<text x="70.0" y="514.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold 1.4.10</text>
+<path d="M70.0,525.0 h164.9 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-164.9 z" fill="#199e70"/>
+<text x="254.9" y="550.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">2,598.2</text>
+<text x="70.0" y="598.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ cc9ffec7, unreleased</text>
+<path d="M70.0,609.0 h161.4 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-161.4 z" fill="#3987e5"/>
+<text x="251.4" y="634.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">2,545.6</text>
+<text x="70.0" y="682.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX 0.8.9</text>
+<path d="M70.0,693.0 h144.4 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-144.4 z" fill="#c98500"/>
+<text x="234.4" y="718.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">2,289.6</text>
+<text x="570.0" y="218.0" font-size="32" font-weight="700" fill="#f0efec" text-anchor="start">32K prompt</text>
+<text x="570.0" y="262.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve 26.12.6</text>
+<path d="M570.0,273.0 h322.0 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-322.0 z" fill="#d95926"/>
+<text x="912.0" y="298.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,958.7</text>
+<text x="570.0" y="346.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru RCS beta.39</text>
+<path d="M570.0,357.0 h309.3 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-309.3 z" fill="#f5c400"/>
+<text x="899.3" y="382.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,768.1</text>
+<text x="570.0" y="430.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">botdevhq fork, botdev.12</text>
+<path d="M570.0,441.0 h279.7 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-279.7 z" fill="#7fd4e6"/>
+<text x="869.7" y="466.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,323.0</text>
+<text x="570.0" y="514.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold 1.4.10</text>
+<path d="M570.0,525.0 h250.1 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-250.1 z" fill="#199e70"/>
+<text x="840.1" y="550.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,879.0</text>
+<text x="570.0" y="598.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX 0.8.9</text>
+<path d="M570.0,609.0 h242.2 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-242.2 z" fill="#c98500"/>
+<text x="832.2" y="634.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,759.5</text>
+<text x="570.0" y="682.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ cc9ffec7, unreleased</text>
+<path d="M570.0,693.0 h230.2 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-230.2 z" fill="#3987e5"/>
+<text x="820.2" y="718.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,579.1</text>
+<text x="1070.0" y="218.0" font-size="32" font-weight="700" fill="#f0efec" text-anchor="start">128K prompt</text>
+<text x="1070.0" y="262.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">botdevhq fork, botdev.12</text>
+<path d="M1070.0,273.0 h315.6 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-315.6 z" fill="#7fd4e6"/>
+<text x="1405.6" y="298.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,862.2</text>
+<text x="1070.0" y="346.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">mlx-serve 26.12.6</text>
+<path d="M1070.0,357.0 h313.8 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-313.8 z" fill="#d95926"/>
+<text x="1403.8" y="382.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,834.8</text>
+<text x="1070.0" y="430.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">Ciru RCS beta.39</text>
+<path d="M1070.0,441.0 h307.8 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-307.8 z" fill="#f5c400"/>
+<text x="1397.8" y="466.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">4,745.1</text>
+<text x="1070.0" y="514.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">TensorFold 1.4.10</text>
+<path d="M1070.0,525.0 h257.3 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-257.3 z" fill="#199e70"/>
+<text x="1347.3" y="550.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,987.0</text>
+<text x="1070.0" y="598.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">oMLX 0.8.9</text>
+<path d="M1070.0,609.0 h256.9 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-256.9 z" fill="#c98500"/>
+<text x="1346.9" y="634.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,980.9</text>
+<text x="1070.0" y="682.0" font-size="23" font-weight="400" fill="#c3c2b7" text-anchor="start">SiOQ cc9ffec7, unreleased</text>
+<path d="M1070.0,693.0 h229.9 a8.0,8.0 0 0 1 8.0,8.0 v16.0 a8.0,8.0 0 0 1 -8.0,8.0 h-229.9 z" fill="#3987e5"/>
+<text x="1319.9" y="718.0" font-size="26" font-weight="600" fill="#f0efec" text-anchor="start">3,574.3</text>
+<text x="70.0" y="800.0" font-size="22" font-weight="400" fill="#898781" text-anchor="start">One user, code prompts, median of 5, one start a size. No 8-bit prefill, prompt cache not used. Both slides share one scale from zero.</text>
+<text x="70.0" y="846.0" font-size="22" font-weight="400" fill="#898781" text-anchor="start">Fans at maximum. 27 Dec 2026 SGT. Same weights as DeepSeek's release. Ciru ran with INT8 off.</text>
+<text x="1530.0" y="846.0" font-size="28" font-weight="700" fill="#f5c400" text-anchor="end">@LazyLocalLLM</text>
+</svg>

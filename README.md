@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 25 Dec 2026 04:27 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 28 Dec 2026 03:26 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 47 models, 729 setups and 87 findings.
-- **Newest finding.** Finding 90, 22 Dec 2026. [SiOQ v0.9.8 writes DeepSeek V4.1 Flash 1214 at 81.2, 80.0 and 78.8 tok/s with 4K, 32K and 128K prompts, second to Ciru RCS at every size](findings/90_dsv41_1214_sioq_098).
+- **Coverage.** 47 models, 729 setups and 88 findings.
+- **Newest finding.** Finding 91, 27 and 28 Dec 2026. [DeepSeek V4.1 Flash 1214 on six engines, cold and warm prompts, and a correction to my Ciru prefill figures](findings/91_dsv41_1214_cold_and_warm).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1467,6 +1467,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 91. [DeepSeek V4.1 Flash 1214 on six engines, cold and warm prompts, and a correction to my Ciru prefill figures](findings/91_dsv41_1214_cold_and_warm)
+
+Runs of 27 and 28 Dec 2026. A correction. The Ciru RCS prefill figures in findings 84, 85, 89 and 90 came from text the Mac had just read. I reran six engines on new text (cold) and on the same text again (warm). At a 32K code prompt, mlx-serve 26.12.6 read 4,673.0 cold and 4,958.7 warm tok/s, botdevhq's fork botdev.12 4,197.9 and 4,323.0, TensorFold 1.4.10 3,819.4 and 3,879.0, SiOQ `cc9ffec7`, an unreleased branch, 3,496.0 and 3,579.1, oMLX 0.8.9 3,469.9 and 3,759.5, and Ciru RCS beta.39 with INT8 off 2,247.5 and 4,768.1. The page also has a table of how each engine reads a prompt. The middle of 5 prompts, one start for each engine and size. Mac Studio M5 Ultra 512 GB, max fans, one user, thinking off.
+
+<details>
+<summary>Chart</summary>
+
+![Cold prefill in tok/s, six engines, each prompt size sorted fastest first. 4K, mlx-serve 3,589.8, botdevhq fork 3,472.5, TensorFold 2,562.7, SiOQ 2,249.0, oMLX 1,785.5, Ciru 1,464.4. 32K, mlx-serve 4,673.0, botdevhq fork 4,197.9, TensorFold 3,819.4, SiOQ 3,496.0, oMLX 3,469.9, Ciru 2,247.5. 128K, botdevhq fork 4,852.8, mlx-serve 4,817.7, TensorFold 3,977.6, oMLX 3,895.5, Ciru 3,420.3, SiOQ 3,191.7.](findings/91_dsv41_1214_cold_and_warm/slide_cold_prefill.png)
+
+</details>
 
 ### 90. [SiOQ v0.9.8 writes DeepSeek V4.1 Flash 1214 at 81.2, 80.0 and 78.8 tok/s with 4K, 32K and 128K prompts, second to Ciru RCS at every size](findings/90_dsv41_1214_sioq_098)
 
