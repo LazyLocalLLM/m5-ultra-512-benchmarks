@@ -1,0 +1,121 @@
+run,engine,agents,repeat,seconds,words,words_per_second,score,kept
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",1,1,184.6,4612.2129,24.98,1868.3,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",1,2,160.4,4061.5338,25.32,1882.4,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",1,3,171.2,4374.1813,25.55,1891.9,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",1,4,177.5,4568.7352,25.74,1899.7,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",1,5,147.5,3792.6076,25.71,1898.6,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",2,1,129.6,4114.4629,31.75,2124.3,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",2,2,132.1,3688.0803,27.92,1986.1,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",2,3,124.1,4567.7024,36.81,2285.3,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",2,4,123.4,4573.9842,37.07,2293.0,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",2,5,126.1,4564.3419,36.20,2267.0,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",4,1,99.4,4564.7131,45.92,2529.2,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",4,2,98.1,4097.7690,41.77,2424.4,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",4,3,95.7,4547.1142,47.51,2567.0,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",4,4,94.8,4614.7606,48.68,2593.9,1
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",4,5,96.8,4437.3015,45.84,2527.2,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",1,1,206.3,4562.1960,22.11,1740.9,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",1,2,211.3,4552.9255,21.55,1714.1,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",1,3,206.2,4505.5611,21.85,1728.5,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",1,4,215.6,4599.7232,21.33,1703.9,0
+botdev,"botdevhq/mlx-serve fork, botdev.12",1,5,165.3,3571.1081,21.60,1716.8,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",2,1,160.1,4563.1429,28.50,2008.2,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",2,2,157.8,4590.0056,29.09,2030.0,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",2,3,161.1,4203.0088,26.09,1914.0,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",2,4,163.1,4665.1744,28.60,2012.0,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",2,5,164.1,4583.1996,27.93,1986.5,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",4,1,129.1,4577.7032,35.46,2244.5,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",4,2,125.6,4571.6676,36.40,2273.1,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",4,3,129.0,4099.9581,31.78,2125.5,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",4,4,126.0,4325.8920,34.33,2209.3,1
+botdev,"botdevhq/mlx-serve fork, botdev.12",4,5,130.9,4254.7165,32.50,2149.8,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",1,1,198.7,4315.2370,21.72,1722.2,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",1,2,209.5,4574.1190,21.83,1727.7,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",1,3,121.3,2733.7338,22.54,1760.5,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",1,4,209.8,4567.3633,21.77,1724.7,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",1,5,206.2,4562.6317,22.13,1741.5,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",2,1,153.9,4580.6862,29.76,2054.7,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",2,2,160.1,4561.8644,28.49,2007.9,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",2,3,151.3,3988.5032,26.36,1925.0,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",2,4,156.2,4561.7068,29.20,2034.3,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",2,5,151.6,4429.4298,29.22,2034.8,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",4,1,135.6,3715.4952,27.40,1966.1,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",4,2,126.6,4575.7403,36.14,2265.4,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",4,3,154.4,3419.4170,22.15,1742.4,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",4,4,129.0,4561.6069,35.36,2241.5,1
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",4,5,134.2,4365.5998,32.53,2150.7,1
+mlxs,mlx-serve 26.12.6,1,1,200.4,4583.0096,22.87,1775.7,1
+mlxs,mlx-serve 26.12.6,1,2,165.6,3739.3245,22.58,1762.5,1
+mlxs,mlx-serve 26.12.6,1,3,205.3,4597.9155,22.40,1754.0,1
+mlxs,mlx-serve 26.12.6,1,4,207.2,4614.1036,22.27,1748.1,1
+mlxs,mlx-serve 26.12.6,1,5,149.8,3277.3228,21.88,1729.8,1
+mlxs,mlx-serve 26.12.6,2,1,166.0,4508.5083,27.16,1956.7,1
+mlxs,mlx-serve 26.12.6,2,2,166.6,4567.9067,27.42,1966.8,1
+mlxs,mlx-serve 26.12.6,2,3,177.8,3409.7453,19.18,1595.5,1
+mlxs,mlx-serve 26.12.6,2,4,168.1,4511.7948,26.84,1944.1,1
+mlxs,mlx-serve 26.12.6,2,5,166.5,4570.3069,27.45,1968.0,1
+mlxs,mlx-serve 26.12.6,4,1,131.8,4153.0944,31.51,2116.2,1
+mlxs,mlx-serve 26.12.6,4,2,135.6,4570.7280,33.71,2189.3,1
+mlxs,mlx-serve 26.12.6,4,3,135.8,4503.1228,33.16,2171.5,1
+mlxs,mlx-serve 26.12.6,4,4,154.8,4209.0607,27.19,1957.9,1
+mlxs,mlx-serve 26.12.6,4,5,128.8,4172.9671,32.40,2146.3,1
+tf150,TensorFold 1.5.0,1,1,188.5,4134.0023,21.93,1732.3,0
+tf150,TensorFold 1.5.0,1,2,206.7,4479.4016,21.67,1720.0,1
+tf150,TensorFold 1.5.0,1,3,208.0,4462.2581,21.45,1709.6,1
+tf150,TensorFold 1.5.0,1,4,160.1,3235.7827,20.21,1648.6,1
+tf150,TensorFold 1.5.0,1,5,184.0,4005.6952,21.77,1724.7,0
+tf150,TensorFold 1.5.0,2,1,151.2,3776.6414,24.98,1868.0,1
+tf150,TensorFold 1.5.0,2,2,178.0,4217.8139,23.70,1812.7,1
+tf150,TensorFold 1.5.0,2,3,173.0,4575.1861,26.45,1928.4,1
+tf150,TensorFold 1.5.0,2,4,173.0,4085.2388,23.61,1809.1,1
+tf150,TensorFold 1.5.0,2,5,160.3,4057.0788,25.31,1881.9,1
+tf150,TensorFold 1.5.0,4,1,150.5,4080.2446,27.11,1954.8,0
+tf150,TensorFold 1.5.0,4,2,150.8,4470.0889,29.64,2050.3,1
+tf150,TensorFold 1.5.0,4,3,148.5,4495.7447,30.27,2073.0,1
+tf150,TensorFold 1.5.0,4,4,145.8,4117.6826,28.24,1998.4,1
+tf150,TensorFold 1.5.0,4,5,366.6,3421.5393,9.33,945.6,0
+omlx,"oMLX 0.8.9, first run",1,1,247.7,4197.5619,16.95,1472.8,1
+omlx,"oMLX 0.8.9, first run",1,2,252.1,4606.8268,18.27,1547.2,1
+omlx,"oMLX 0.8.9, first run",1,3,253.3,4234.3289,16.72,1459.5,1
+omlx,"oMLX 0.8.9, first run",1,4,216.5,3879.3488,17.92,1527.7,1
+omlx,"oMLX 0.8.9, first run",1,5,262.7,4483.7303,17.07,1479.8,1
+omlx,"oMLX 0.8.9, first run",2,1,203.6,4571.2977,22.45,1756.6,1
+omlx,"oMLX 0.8.9, first run",2,2,209.9,4786.8926,22.81,1772.8,1
+omlx,"oMLX 0.8.9, first run",2,3,210.5,4137.7418,19.66,1620.4,1
+omlx,"oMLX 0.8.9, first run",2,4,198.1,3952.8796,19.95,1635.6,1
+omlx,"oMLX 0.8.9, first run",2,5,234.3,4793.9360,20.46,1661.1,0
+omlx,"oMLX 0.8.9, first run",4,1,179.1,4696.9313,26.23,1919.5,1
+omlx,"oMLX 0.8.9, first run",4,2,178.2,4864.4581,27.30,1962.1,0
+omlx,"oMLX 0.8.9, first run",4,3,566.7,3770.2883,6.65,708.0,0
+omlx,"oMLX 0.8.9, first run",4,4,156.6,4399.5929,28.09,1992.8,1
+omlx,"oMLX 0.8.9, first run",4,5,158.4,4335.3403,27.37,1964.9,1
+omlx_b,"oMLX 0.8.9, second run",1,1,262.9,4562.3231,17.35,1496.1,1
+omlx_b,"oMLX 0.8.9, second run",1,2,253.9,4626.2162,18.22,1544.3,1
+omlx_b,"oMLX 0.8.9, second run",1,3,268.5,4607.5849,17.16,1485.1,1
+omlx_b,"oMLX 0.8.9, second run",1,4,184.3,3322.0847,18.03,1533.6,0
+omlx_b,"oMLX 0.8.9, second run",1,5,266.9,4583.8670,17.17,1485.9,1
+omlx_b,"oMLX 0.8.9, second run",2,1,197.7,4569.7561,23.11,1786.8,1
+omlx_b,"oMLX 0.8.9, second run",2,2,199.7,4541.5799,22.74,1769.9,1
+omlx_b,"oMLX 0.8.9, second run",2,3,237.0,5241.6143,22.12,1741.0,1
+omlx_b,"oMLX 0.8.9, second run",2,4,215.6,4127.6697,19.15,1593.8,1
+omlx_b,"oMLX 0.8.9, second run",2,5,205.8,4583.3700,22.27,1748.2,1
+omlx_b,"oMLX 0.8.9, second run",4,1,164.2,4236.8033,25.80,1902.3,1
+omlx_b,"oMLX 0.8.9, second run",4,2,158.7,4294.8834,27.06,1952.9,1
+omlx_b,"oMLX 0.8.9, second run",4,3,163.0,4379.0277,26.87,1945.1,1
+omlx_b,"oMLX 0.8.9, second run",4,4,168.4,4375.2479,25.98,1909.6,1
+omlx_b,"oMLX 0.8.9, second run",4,5,157.2,4559.7841,29.01,2027.0,1
+tf,TensorFold 1.4.10,1,1,122.5,2487.0684,20.30,1653.2,0
+tf,TensorFold 1.4.10,1,2,213.7,4564.9599,21.36,1705.2,1
+tf,TensorFold 1.4.10,1,3,214.3,4596.5190,21.45,1709.4,1
+tf,TensorFold 1.4.10,1,4,212.7,4567.9711,21.48,1710.7,1
+tf,TensorFold 1.4.10,1,5,205.3,5130.3744,24.99,1868.5,1
+tf,TensorFold 1.4.10,2,1,170.2,4469.4250,26.26,1920.9,1
+tf,TensorFold 1.4.10,2,2,177.9,4568.2178,25.68,1897.2,1
+tf,TensorFold 1.4.10,2,3,175.8,4568.8036,25.99,1909.9,1
+tf,TensorFold 1.4.10,2,4,170.7,4540.3734,26.60,1934.5,1
+tf,TensorFold 1.4.10,2,5,184.9,3640.2836,19.69,1622.0,1
+tf,TensorFold 1.4.10,4,1,145.2,4522.3094,31.15,2103.6,1
+tf,TensorFold 1.4.10,4,2,157.0,4543.3799,28.94,2024.5,0
+tf,TensorFold 1.4.10,4,3,145.8,4400.9107,30.18,2069.8,1
+tf,TensorFold 1.4.10,4,4,152.0,4216.7255,27.74,1979.3,1
+tf,TensorFold 1.4.10,4,5,146.7,4304.6650,29.34,2039.4,1

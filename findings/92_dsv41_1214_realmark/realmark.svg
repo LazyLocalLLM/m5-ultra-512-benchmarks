@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1600" height="900" fill="#1a1a19"/>
+<rect width="1600" height="10" fill="#f5c400"/>
+<text x="70.0" y="110.0" font-size="56" font-weight="650" fill="#f0efec" text-anchor="start">Ciru leads RealMark on DeepSeek V4.1 Flash 1214</text>
+<text x="70.0" y="162.0" font-size="30" font-weight="400" fill="#c3c2b7" text-anchor="start">Agent work on a Mac Studio M5 Ultra 512 GB, same weights as DeepSeek's release. Higher is faster.</text>
+<text x="365.0" y="218.0" font-size="28" font-weight="650" fill="#f0efec" text-anchor="start">Overall score</text>
+<text x="675.0" y="218.0" font-size="28" font-weight="650" fill="#f0efec" text-anchor="start">1 agent</text>
+<text x="970.0" y="218.0" font-size="28" font-weight="650" fill="#f0efec" text-anchor="start">2 agents</text>
+<text x="1265.0" y="218.0" font-size="28" font-weight="650" fill="#f0efec" text-anchor="start">4 agents</text>
+<text x="70.0" y="282.0" font-size="27" font-weight="600" fill="#f0efec" text-anchor="start">Ciru RCS beta.39</text>
+<text x="70.0" y="310.0" font-size="21" font-weight="400" fill="#898781" text-anchor="start">Heavy Swarm, INT8 off</text>
+<text x="365.0" y="274.0" font-size="26" font-weight="650" fill="#f0efec" text-anchor="start">2,188.1</text>
+<path d="M365.0,284.0 h210.8 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-210.8 z" fill="#f5c400"/>
+<text x="675.0" y="274.0" font-size="26" font-weight="650" fill="#f0efec" text-anchor="start">1,887.8</text>
+<path d="M675.0,284.0 h180.8 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-180.8 z" fill="#f5c400"/>
+<path d="M861.8 296.0H865.0M861.8 290.0V302.0M865.0 290.0V302.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M861.8 296.0H865.0M861.8 290.0V302.0M865.0 290.0V302.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="970.0" y="274.0" font-size="26" font-weight="650" fill="#f0efec" text-anchor="start">2,194.1</text>
+<path d="M970.0,284.0 h211.4 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-211.4 z" fill="#f5c400"/>
+<path d="M1168.6 296.0H1199.3M1168.6 290.0V302.0M1199.3 290.0V302.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1168.6 296.0H1199.3M1168.6 290.0V302.0M1199.3 290.0V302.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="1265.0" y="274.0" font-size="26" font-weight="650" fill="#f0efec" text-anchor="start">2,529.1</text>
+<path d="M1265.0,284.0 h244.9 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-244.9 z" fill="#f5c400"/>
+<path d="M1507.4 296.0H1524.4M1507.4 290.0V302.0M1524.4 290.0V302.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1507.4 296.0H1524.4M1507.4 290.0V302.0M1524.4 290.0V302.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="70.0" y="368.0" font-size="27" font-weight="600" fill="#f0efec" text-anchor="start">botdevhq botdev.12</text>
+<text x="70.0" y="396.0" font-size="21" font-weight="400" fill="#898781" text-anchor="start">fork of mlx-serve</text>
+<text x="365.0" y="360.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,962.7</text>
+<path d="M365.0,370.0 h188.3 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-188.3 z" fill="#7fd6e6"/>
+<text x="675.0" y="360.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,725.5</text>
+<path d="M675.0,370.0 h164.5 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-164.5 z" fill="#7fd6e6"/>
+<path d="M846.4 382.0H849.1M846.4 376.0V388.0M849.1 376.0V388.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M846.4 382.0H849.1M846.4 376.0V388.0M849.1 376.0V388.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="970.0" y="360.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,990.7</text>
+<path d="M970.0,370.0 h191.1 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-191.1 z" fill="#7fd6e6"/>
+<path d="M1161.4 382.0H1173.0M1161.4 376.0V388.0M1173.0 376.0V388.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1161.4 382.0H1173.0M1161.4 376.0V388.0M1173.0 376.0V388.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="1265.0" y="360.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">2,201.2</text>
+<path d="M1265.0,370.0 h212.1 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-212.1 z" fill="#7fd6e6"/>
+<path d="M1477.5 382.0H1492.3M1477.5 376.0V388.0M1492.3 376.0V388.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1477.5 382.0H1492.3M1477.5 376.0V388.0M1492.3 376.0V388.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="70.0" y="454.0" font-size="27" font-weight="600" fill="#f0efec" text-anchor="start">SiOQ cc9ffec7</text>
+<text x="70.0" y="482.0" font-size="21" font-weight="400" fill="#898781" text-anchor="start">unreleased branch</text>
+<text x="365.0" y="446.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,958.4</text>
+<path d="M365.0,456.0 h187.8 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-187.8 z" fill="#3987e5"/>
+<text x="675.0" y="446.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,729.1</text>
+<path d="M675.0,456.0 h164.9 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-164.9 z" fill="#3987e5"/>
+<path d="M847.2 468.0H849.1M847.2 462.0V474.0M849.1 462.0V474.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M847.2 468.0H849.1M847.2 462.0V474.0M849.1 462.0V474.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="970.0" y="446.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">2,012.4</text>
+<path d="M970.0,456.0 h193.2 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-193.2 z" fill="#3987e5"/>
+<path d="M1162.5 468.0H1175.5M1162.5 462.0V474.0M1175.5 462.0V474.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1162.5 468.0H1175.5M1162.5 462.0V474.0M1175.5 462.0V474.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="1265.0" y="446.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">2,158.7</text>
+<path d="M1265.0,456.0 h207.9 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-207.9 z" fill="#3987e5"/>
+<path d="M1461.6 468.0H1491.5M1461.6 462.0V474.0M1491.5 462.0V474.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1461.6 468.0H1491.5M1461.6 462.0V474.0M1491.5 462.0V474.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="70.0" y="552.0" font-size="27" font-weight="600" fill="#f0efec" text-anchor="start">mlx-serve 26.12.6</text>
+<text x="365.0" y="532.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,914.5</text>
+<path d="M365.0,542.0 h183.5 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-183.5 z" fill="#d95926"/>
+<text x="675.0" y="532.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,755.1</text>
+<path d="M675.0,542.0 h167.5 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-167.5 z" fill="#d95926"/>
+<path d="M848.0 554.0H852.6M848.0 548.0V560.0M852.6 548.0V560.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M848.0 554.0H852.6M848.0 548.0V560.0M852.6 548.0V560.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="970.0" y="532.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,890.8</text>
+<path d="M970.0,542.0 h181.1 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-181.1 z" fill="#d95926"/>
+<path d="M1129.5 554.0H1166.8M1129.5 548.0V560.0M1166.8 548.0V560.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1129.5 554.0H1166.8M1129.5 548.0V560.0M1166.8 548.0V560.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="1265.0" y="532.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">2,114.6</text>
+<path d="M1265.0,542.0 h203.5 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-203.5 z" fill="#d95926"/>
+<path d="M1460.8 554.0H1483.9M1460.8 548.0V560.0M1483.9 548.0V560.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1460.8 554.0H1483.9M1460.8 548.0V560.0M1483.9 548.0V560.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="70.0" y="638.0" font-size="27" font-weight="600" fill="#f0efec" text-anchor="start">TensorFold 1.5.0</text>
+<text x="365.0" y="618.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,860.7</text>
+<path d="M365.0,628.0 h178.1 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-178.1 z" fill="#199e70"/>
+<text x="675.0" y="618.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,696.7</text>
+<path d="M675.0,628.0 h161.7 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-161.7 z" fill="#199e70"/>
+<path d="M839.9 640.0H847.0M839.9 634.0V646.0M847.0 634.0V646.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M839.9 640.0H847.0M839.9 634.0V646.0M847.0 634.0V646.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="970.0" y="618.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,860.1</text>
+<path d="M970.0,628.0 h178.0 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-178.0 z" fill="#199e70"/>
+<path d="M1150.9 640.0H1162.8M1150.9 634.0V646.0M1162.8 634.0V646.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1150.9 640.0H1162.8M1150.9 634.0V646.0M1162.8 634.0V646.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="1265.0" y="618.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">2,041.3</text>
+<path d="M1265.0,628.0 h196.1 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-196.1 z" fill="#199e70"/>
+<path d="M1464.8 640.0H1472.3M1464.8 634.0V646.0M1472.3 634.0V646.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1464.8 640.0H1472.3M1464.8 634.0V646.0M1472.3 634.0V646.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="70.0" y="712.0" font-size="27" font-weight="600" fill="#f0efec" text-anchor="start">oMLX 0.8.9</text>
+<text x="70.0" y="740.0" font-size="21" font-weight="400" fill="#898781" text-anchor="start">two runs pooled</text>
+<text x="365.0" y="704.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,712.1</text>
+<path d="M365.0,714.0 h163.2 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-163.2 z" fill="#c98500"/>
+<text x="675.0" y="704.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,499.5</text>
+<path d="M675.0,714.0 h141.9 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-141.9 z" fill="#c98500"/>
+<path d="M821.0 726.0H829.7M821.0 720.0V732.0M829.7 720.0V732.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M821.0 726.0H829.7M821.0 720.0V732.0M829.7 720.0V732.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="970.0" y="704.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,715.4</text>
+<path d="M970.0,714.0 h163.5 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-163.5 z" fill="#c98500"/>
+<path d="M1129.4 726.0H1148.7M1129.4 720.0V732.0M1148.7 720.0V732.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1129.4 726.0H1148.7M1129.4 720.0V732.0M1148.7 720.0V732.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="1265.0" y="704.0" font-size="26" font-weight="400" fill="#c3c2b7" text-anchor="start">1,951.2</text>
+<path d="M1265.0,714.0 h187.1 a8.0,8.0 0 0 1 8.0,8.0 v8.0 a8.0,8.0 0 0 1 -8.0,8.0 h-187.1 z" fill="#c98500"/>
+<path d="M1455.2 726.0H1467.7M1455.2 720.0V732.0M1467.7 720.0V732.0" stroke="#1a1a19" stroke-width="6" fill="none"/>
+<path d="M1455.2 726.0H1467.7M1455.2 720.0V732.0M1467.7 720.0V732.0" stroke="#f0efec" stroke-width="2" fill="none"/>
+<text x="70.0" y="788.0" font-size="21" font-weight="400" fill="#898781" text-anchor="start">My cut of RealMark, for when all goes well. Repeats with a model slip or a time-out are left out, by one rule. White lines are lowest to highest repeat.</text>
+<text x="70.0" y="818.0" font-size="21" font-weight="400" fill="#898781" text-anchor="start">Speed only, on a curved scale where 1,000 is 10 words a second. Loading the first 73K tokens is not timed. RealMark 1.1.0 is by Kindling AI, maker of Tessera.</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#898781" text-anchor="start">5 repeats a run, thinking off, temperature 1.0, fans at maximum. 27 to 29 Dec 2026 SGT.</text>
+<text x="1530.0" y="848.0" font-size="26" font-weight="600" fill="#f5c400" text-anchor="end">@LazyLocalLLM</text>
+</svg>

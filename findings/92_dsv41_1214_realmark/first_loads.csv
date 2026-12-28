@@ -1,0 +1,41 @@
+run,engine,load,prompt_tokens,cached_tokens,seconds,inside_timed_part
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",1,72817,0,52.137,0
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",2,72822,576,15.911,0
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",3,72667,576,15.185,0
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",4,72911,576,15.230,0
+ciru_swarm,"Ciru RCS 0.2.0-beta.39, Heavy Swarm, INT8 off",5,72725,576,15.212,0
+botdev,"botdevhq/mlx-serve fork, botdev.12",1,72817,0,15.951,0
+botdev,"botdevhq/mlx-serve fork, botdev.12",2,72822,786,15.940,0
+botdev,"botdevhq/mlx-serve fork, botdev.12",3,72667,786,16.086,0
+botdev,"botdevhq/mlx-serve fork, botdev.12",4,72911,786,16.116,0
+botdev,"botdevhq/mlx-serve fork, botdev.12",5,72725,786,15.941,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",1,72817,0,29.032,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",2,72822,0,27.943,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",3,72667,0,27.728,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",4,72911,0,27.777,0
+sioq,"SiOQ, gilby/TensorFold at cc9ffec7, unreleased",5,72725,0,27.852,0
+mlxs,mlx-serve 26.12.6,1,72817,0,16.279,0
+mlxs,mlx-serve 26.12.6,2,72822,786,15.483,0
+mlxs,mlx-serve 26.12.6,3,72667,786,15.427,0
+mlxs,mlx-serve 26.12.6,4,72911,786,15.451,0
+mlxs,mlx-serve 26.12.6,5,72725,786,15.532,0
+tf150,TensorFold 1.5.0,1,72817,0,20.444,0
+tf150,TensorFold 1.5.0,2,72822,0,18.964,0
+tf150,TensorFold 1.5.0,3,72667,0,18.907,0
+tf150,TensorFold 1.5.0,4,72911,780,17.990,0
+tf150,TensorFold 1.5.0,5,72725,0,18.880,0
+omlx,"oMLX 0.8.9, first run",1,72844,0,19.381,0
+omlx,"oMLX 0.8.9, first run",2,72849,808,19.279,0
+omlx,"oMLX 0.8.9, first run",3,72694,808,19.339,0
+omlx,"oMLX 0.8.9, first run",4,72938,808,19.458,0
+omlx,"oMLX 0.8.9, first run",5,72752,808,19.455,0
+omlx_b,"oMLX 0.8.9, second run",1,72844,0,23.519,0
+omlx_b,"oMLX 0.8.9, second run",2,72849,808,19.554,0
+omlx_b,"oMLX 0.8.9, second run",3,72694,808,19.533,0
+omlx_b,"oMLX 0.8.9, second run",4,72938,808,19.525,0
+omlx_b,"oMLX 0.8.9, second run",5,72752,808,19.634,0
+tf,TensorFold 1.4.10,1,72817,0,19.927,0
+tf,TensorFold 1.4.10,2,72822,0,18.824,0
+tf,TensorFold 1.4.10,3,72667,0,18.794,0
+tf,TensorFold 1.4.10,4,72911,780,18.007,0
+tf,TensorFold 1.4.10,5,72725,0,18.754,0

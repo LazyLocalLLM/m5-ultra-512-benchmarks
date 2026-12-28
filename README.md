@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 28 Dec 2026 03:26 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 29 Dec 2026 03:15 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 47 models, 729 setups and 88 findings.
-- **Newest finding.** Finding 91, 27 and 28 Dec 2026. [DeepSeek V4.1 Flash 1214 on six engines, cold and warm prompts, and a correction to my Ciru prefill figures](findings/91_dsv41_1214_cold_and_warm).
+- **Coverage.** 47 models, 729 setups and 89 findings.
+- **Newest finding.** Finding 92, 27 to 29 Dec 2026. [Ciru leads RealMark on DeepSeek V4.1 Flash 1214, six engines doing agent work](findings/92_dsv41_1214_realmark).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1467,6 +1467,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 92. [Ciru leads RealMark on DeepSeek V4.1 Flash 1214, six engines doing agent work](findings/92_dsv41_1214_realmark)
+
+Runs of 27 to 29 Dec 2026. Ciru RCS beta.39 scored 2,188.1 overall, then botdevhq's fork of mlx-serve 1,962.7, SiOQ `cc9ffec7` 1,958.4, mlx-serve 26.12.6 1,914.5, TensorFold 1.5.0 1,860.7 and oMLX 0.8.9 1,712.1. With 4 agents Ciru finished 45.9 words a second and the fork 34.1, a 35% lead. These scores are my own cut of RealMark 1.1.0. They leave out repeats where the model slipped or ran out of time. Same weights as DeepSeek's release, 1, 2 and 4 agents, 5 repeats a level. Mac Studio M5 Ultra 512 GB, max fans, thinking off, 27 to 29 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![RealMark scores, repeats with a model slip left out. Overall, Ciru RCS beta.39 2,188.1, botdevhq fork 1,962.7, SiOQ 1,958.4, mlx-serve 26.12.6 1,914.5, TensorFold 1.5.0 1,860.7, oMLX 0.8.9 1,712.1. With 4 agents, Ciru 2,529.1, botdevhq fork 2,201.2, SiOQ 2,158.7, mlx-serve 2,114.6, TensorFold 2,041.3, oMLX 1,951.2.](findings/92_dsv41_1214_realmark/realmark.png)
+
+</details>
 
 ### 91. [DeepSeek V4.1 Flash 1214 on six engines, cold and warm prompts, and a correction to my Ciru prefill figures](findings/91_dsv41_1214_cold_and_warm)
 
