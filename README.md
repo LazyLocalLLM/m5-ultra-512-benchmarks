@@ -10,14 +10,14 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 29 Dec 2026 22:33 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 30 Dec 2026 05:03 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 47 models, 729 setups and 90 findings.
+- **Coverage.** 54 model-engine pairs, from 19 models and 17 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 729 setups. There are 90 findings.
 - **Newest finding.** Finding 93, 29 Dec 2026. [MTPLX 3.2.0 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, with 2 of 95 requests failed](findings/93_mistral5_nano_mtplx_320).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
