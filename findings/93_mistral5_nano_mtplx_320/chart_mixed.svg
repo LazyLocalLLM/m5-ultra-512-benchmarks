@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1600" height="900" fill="#14161F"/>
+<rect width="1600" height="10" fill="#F5D600"/>
+<text x="70.0" y="110.0" font-size="56" font-weight="650" fill="#F4F4F6" text-anchor="start">Mistral 5 Nano, MTPLX against mlx-serve</text>
+<text x="70.0" y="162.0" font-size="30" font-weight="400" fill="#C5C9D6" text-anchor="start">Mixed text. Mac Studio M5 Ultra 512 GB.</text>
+<rect x="70" y="222" width="26" height="26" rx="4" fill="#8E93A3"/>
+<text x="108.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">mlx-serve 26.12.6</text>
+<rect x="403" y="222" width="26" height="26" rx="4" fill="#F5D600"/>
+<text x="441.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">MTPLX 3.2.0</text>
+<text x="710.0" y="300.0" font-size="30" font-weight="650" fill="#F4F4F6" text-anchor="end">Prefill, reading the prompt</text>
+<text x="890.0" y="300.0" font-size="30" font-weight="650" fill="#F4F4F6" text-anchor="start">Decode, writing the reply</text>
+<text x="800.0" y="330.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">Context length</text>
+<line x1="710.0" y1="340" x2="710.0" y2="690" stroke="#8A90A2" stroke-width="2"/>
+<text x="710.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">0</text>
+<line x1="550.0" y1="340" x2="550.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="550.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">2,000</text>
+<line x1="390.0" y1="340" x2="390.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="390.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">4,000</text>
+<line x1="230.0" y1="340" x2="230.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="230.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">6,000</text>
+<text x="470.0" y="754.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">tok/s</text>
+<line x1="890.0" y1="340" x2="890.0" y2="690" stroke="#8A90A2" stroke-width="2"/>
+<text x="890.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">0</text>
+<line x1="1050.0" y1="340" x2="1050.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="1050.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">40</text>
+<line x1="1210.0" y1="340" x2="1210.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="1210.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">80</text>
+<line x1="1370.0" y1="340" x2="1370.0" y2="690" stroke="#2B3040" stroke-width="2"/>
+<text x="1370.0" y="722.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">120</text>
+<text x="1130.0" y="754.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">tok/s</text>
+<text x="800.0" y="410.3" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">4K</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,353.3 h317.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-317.6 z" fill="#8E93A3"/></g>
+<path d="M890.0,353.3 h385.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-385.6 z" fill="#8E93A3"/>
+<text x="400.4" y="385.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">4,069.7</text>
+<text x="1267.6" y="385.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">98.4</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,399.3 h414.0 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-414.0 z" fill="#F5D600"/></g>
+<path d="M890.0,399.3 h395.4 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-395.4 z" fill="#F5D600"/>
+<text x="304.0" y="431.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,275.1</text>
+<text x="1277.4" y="431.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">100.8</text>
+<text x="800.0" y="527.0" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">32K</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,470.0 h310.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-310.2 z" fill="#8E93A3"/></g>
+<path d="M890.0,470.0 h371.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-371.6 z" fill="#8E93A3"/>
+<text x="407.8" y="502.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">3,977.3</text>
+<text x="1253.6" y="502.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">94.9</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,516.0 h430.8 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-430.8 z" fill="#F5D600"/></g>
+<path d="M890.0,516.0 h410.8 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-410.8 z" fill="#F5D600"/>
+<text x="287.2" y="548.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,484.8</text>
+<text x="1292.8" y="548.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">104.7</text>
+<text x="800.0" y="643.7" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">128K</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,586.7 h208.0 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-208.0 z" fill="#8E93A3"/></g>
+<path d="M890.0,586.7 h332.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-332.2 z" fill="#8E93A3"/>
+<text x="510.0" y="618.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">2,700.4</text>
+<text x="1214.2" y="618.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">85.1</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,632.7 h402.1 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-402.1 z" fill="#F5D600"/></g>
+<path d="M890.0,632.7 h381.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-381.6 z" fill="#F5D600"/>
+<text x="315.9" y="664.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,126.6</text>
+<text x="1263.6" y="664.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">97.4</text>
+<text x="70.0" y="808.0" font-size="22" font-weight="400" fill="#8A90A2" text-anchor="start">New text, the model's own sampler, 512-token replies. MTPLX failed 2 of 95 requests, see its issue 833.</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#8A90A2" text-anchor="start">One user, middle of 5 runs, one start each, max fans, 29 Dec 2026.</text>
+<text x="1530.0" y="848.0" font-size="26" font-weight="600" fill="#42FCF9" text-anchor="end">@LazyLocalLLM</text>
+</svg>
