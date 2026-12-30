@@ -10,7 +10,7 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 30 Dec 2026 05:03 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 30 Dec 2026 16:57 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
@@ -18,7 +18,7 @@ Updated 30 Dec 2026 05:03 SGT. Decode speed in tok/s, one user, one Mac.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
 - **Coverage.** 54 model-engine pairs, from 19 models and 17 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 729 setups. There are 90 findings.
-- **Newest finding.** Finding 93, 29 Dec 2026. [MTPLX 3.2.0 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, with 2 of 95 requests failed](findings/93_mistral5_nano_mtplx_320).
+- **Newest finding.** Finding 93, 29 and 30 Dec 2026. [MTPLX 3.2.1 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, and the 3.2.0 memory fault is gone in my tests](findings/93_mistral5_nano_mtplx_320).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1468,14 +1468,14 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
 
-### 93. [MTPLX 3.2.0 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, with 2 of 95 requests failed](findings/93_mistral5_nano_mtplx_320)
+### 93. [MTPLX 3.2.1 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, and the 3.2.0 memory fault is gone in my tests](findings/93_mistral5_nano_mtplx_320)
 
-Runs of 29 Dec 2026. On new mixed text, MTPLX 3.2.0 read Mistral 5 Nano prompts at 5,275.1, 5,484.8 and 5,126.6 tok/s with 4K, 32K and 128K prompts, and mlx-serve 26.12.6 at 4,069.7, 3,977.3 and 2,700.4. 5,126.6 / 2,700.4 = 1.9 at 128K. MTPLX wrote at 100.8, 104.7 and 97.4 tok/s and mlx-serve at 98.4, 94.9 and 85.1. MTPLX also failed 2 of its 95 requests, both on one 4K prompt. That is a memory fault in this release, which I traced and reported as issue 833, so I will rerun these rows when a fix is out. MTPLX ran its author's Optimized Quality pack and mlx-serve ran Mistral's own files. The middle of 5 runs a cell, one start for each engine and size. Mac Studio M5 Ultra 512 GB, max fans, one user, 29 Dec 2026.
+Runs of 29 and 30 Dec 2026. On new mixed text, MTPLX 3.2.1 read Mistral 5 Nano prompts at 5,325.3, 5,409.3 and 5,075.0 tok/s with 4K, 32K and 128K prompts, and mlx-serve 26.12.6 at 4,069.7, 3,977.3 and 2,700.4. 5,075.0 / 2,700.4 = 1.9 at 128K. MTPLX wrote at 102.0, 97.5 and 95.0 tok/s and mlx-serve at 98.4, 94.9 and 85.1. None of MTPLX's 63 requests failed. Version 3.2.0 had a memory fault on this model, issue 833, and it is gone in my tests of 3.2.1. MTPLX ran its author's Optimized Quality pack and mlx-serve ran Mistral's own files. The middle of 5 runs a cell, one start for each engine and size. Mac Studio M5 Ultra 512 GB, max fans, one user, MTPLX on 30 Dec and mlx-serve on 29 Dec 2026.
 
 <details>
 <summary>Chart</summary>
 
-![Two-sided bar chart, mixed text on new prompts, Mistral 5 Nano, mlx-serve 26.12.6 against MTPLX 3.2.0. Prefill on the left is 4,069.7 and 5,275.1 tok/s at 4K, 3,977.3 and 5,484.8 at 32K, 2,700.4 and 5,126.6 at 128K. Decode on the right is 98.4 and 100.8 tok/s at 4K, 94.9 and 104.7 at 32K, 85.1 and 97.4 at 128K. Each side has its own scale. MTPLX failed 2 of 95 requests.](findings/93_mistral5_nano_mtplx_320/chart_mixed.png)
+![Two-sided bar chart, mixed text on new prompts, Mistral 5 Nano, mlx-serve 26.12.6 against MTPLX 3.2.1. Prefill on the left is 4,069.7 and 5,325.3 tok/s at 4K, 3,977.3 and 5,409.3 at 32K, 2,700.4 and 5,075.0 at 128K. Decode on the right is 98.4 and 102.0 tok/s at 4K, 94.9 and 97.5 at 32K, 85.1 and 95.0 at 128K. Each side has its own scale. MTPLX ran 30 Dec and mlx-serve 29 Dec 2026.](findings/93_mistral5_nano_mtplx_320/chart_mixed.png)
 
 </details>
 

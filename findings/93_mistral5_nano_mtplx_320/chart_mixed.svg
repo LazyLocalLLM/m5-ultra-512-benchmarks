@@ -6,7 +6,7 @@
 <rect x="70" y="222" width="26" height="26" rx="4" fill="#8E93A3"/>
 <text x="108.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">mlx-serve 26.12.6</text>
 <rect x="403" y="222" width="26" height="26" rx="4" fill="#F5D600"/>
-<text x="441.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">MTPLX 3.2.0</text>
+<text x="441.0" y="244.0" font-size="26" font-weight="500" fill="#F4F4F6" text-anchor="start">MTPLX 3.2.1</text>
 <text x="710.0" y="300.0" font-size="30" font-weight="650" fill="#F4F4F6" text-anchor="end">Prefill, reading the prompt</text>
 <text x="890.0" y="300.0" font-size="30" font-weight="650" fill="#F4F4F6" text-anchor="start">Decode, writing the reply</text>
 <text x="800.0" y="330.0" font-size="22" font-weight="400" fill="#C5C9D6" text-anchor="middle">Context length</text>
@@ -33,29 +33,29 @@
 <path d="M890.0,353.3 h385.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-385.6 z" fill="#8E93A3"/>
 <text x="400.4" y="385.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">4,069.7</text>
 <text x="1267.6" y="385.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">98.4</text>
-<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,399.3 h414.0 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-414.0 z" fill="#F5D600"/></g>
-<path d="M890.0,399.3 h395.4 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-395.4 z" fill="#F5D600"/>
-<text x="304.0" y="431.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,275.1</text>
-<text x="1277.4" y="431.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">100.8</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,399.3 h418.0 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-418.0 z" fill="#F5D600"/></g>
+<path d="M890.0,399.3 h400.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-400.2 z" fill="#F5D600"/>
+<text x="300.0" y="431.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,325.3</text>
+<text x="1282.2" y="431.3" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">102.0</text>
 <text x="800.0" y="527.0" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">32K</text>
 <g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,470.0 h310.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-310.2 z" fill="#8E93A3"/></g>
 <path d="M890.0,470.0 h371.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-371.6 z" fill="#8E93A3"/>
 <text x="407.8" y="502.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">3,977.3</text>
 <text x="1253.6" y="502.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">94.9</text>
-<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,516.0 h430.8 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-430.8 z" fill="#F5D600"/></g>
-<path d="M890.0,516.0 h410.8 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-410.8 z" fill="#F5D600"/>
-<text x="287.2" y="548.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,484.8</text>
-<text x="1292.8" y="548.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">104.7</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,516.0 h424.7 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-424.7 z" fill="#F5D600"/></g>
+<path d="M890.0,516.0 h382.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-382.2 z" fill="#F5D600"/>
+<text x="293.3" y="548.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,409.3</text>
+<text x="1264.2" y="548.0" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">97.5</text>
 <text x="800.0" y="643.7" font-size="36" font-weight="650" fill="#F4F4F6" text-anchor="middle">128K</text>
 <g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,586.7 h208.0 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-208.0 z" fill="#8E93A3"/></g>
 <path d="M890.0,586.7 h332.2 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-332.2 z" fill="#8E93A3"/>
 <text x="510.0" y="618.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">2,700.4</text>
 <text x="1214.2" y="618.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">85.1</text>
-<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,632.7 h402.1 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-402.1 z" fill="#F5D600"/></g>
-<path d="M890.0,632.7 h381.6 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-381.6 z" fill="#F5D600"/>
-<text x="315.9" y="664.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,126.6</text>
-<text x="1263.6" y="664.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">97.4</text>
-<text x="70.0" y="808.0" font-size="22" font-weight="400" fill="#8A90A2" text-anchor="start">New text, the model's own sampler, 512-token replies. MTPLX failed 2 of 95 requests, see its issue 833.</text>
-<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#8A90A2" text-anchor="start">One user, middle of 5 runs, one start each, max fans, 29 Dec 2026.</text>
+<g transform="translate(1420,0) scale(-1,1)"><path d="M710.0,632.7 h398.0 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-398.0 z" fill="#F5D600"/></g>
+<path d="M890.0,632.7 h372.1 a8.0,8.0 0 0 1 8.0,8.0 v28.0 a8.0,8.0 0 0 1 -8.0,8.0 h-372.1 z" fill="#F5D600"/>
+<text x="320.0" y="664.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="start">5,075.0</text>
+<text x="1254.1" y="664.7" font-size="28" font-weight="650" fill="#14161F" text-anchor="end">95.0</text>
+<text x="70.0" y="808.0" font-size="22" font-weight="400" fill="#8A90A2" text-anchor="start">New text, the model's own sampler, 512-token replies. Each engine at its own default settings.</text>
+<text x="70.0" y="848.0" font-size="23" font-weight="400" fill="#8A90A2" text-anchor="start">One user, middle of 5 runs, one start each, max fans. MTPLX 30 Dec, mlx-serve 29 Dec 2026.</text>
 <text x="1530.0" y="848.0" font-size="26" font-weight="600" fill="#42FCF9" text-anchor="end">@LazyLocalLLM</text>
 </svg>
