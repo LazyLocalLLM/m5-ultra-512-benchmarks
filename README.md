@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 30 Dec 2026 16:57 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 1 Jan 2027 01:42 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 54 model-engine pairs, from 19 models and 17 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 729 setups. There are 90 findings.
-- **Newest finding.** Finding 93, 29 and 30 Dec 2026. [MTPLX 3.2.1 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, and the 3.2.0 memory fault is gone in my tests](findings/93_mistral5_nano_mtplx_320).
+- **Coverage.** 58 model-engine pairs, from 20 models and 18 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 729 setups. There are 91 findings.
+- **Newest finding.** Finding 94, 30 and 31 Dec 2026. [Mistral 5 Flash 422B writes 34.6 to 37.1 tok/s on the mlx-serve 27.1.1 pre-release, ahead of botdev-metal and Ciru on exact weights](findings/94_mistral5_flash_three_engines).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1467,6 +1467,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 94. [Mistral 5 Flash 422B writes 34.6 to 37.1 tok/s on the mlx-serve 27.1.1 pre-release, ahead of botdev-metal and Ciru on exact weights](findings/94_mistral5_flash_three_engines)
+
+Runs of 30 and 31 Dec 2026. With exact weights and new mixed text, mlx-serve 27.1.1 pre-release wrote Mistral 5 Flash 422B at 37.1, 36.0 and 34.6 tok/s with 4K, 32K and 128K prompts. botdev-metal 0.13.4 wrote at 35.6, 33.6 and 30.6 and Ciru RCS beta.41 at 28.8, 30.3 and 27.8. mlx-serve also read 4K and 32K prompts fastest, at 1,574.7 and 1,554.4 tok/s. At 128K botdev-metal read fastest, 1,540.9 against 1,388.9 for mlx-serve and 851.3 for Ciru. The middle of 5 runs a cell, one start for each engine and size. Mac Studio M5 Ultra 512 GB, max fans, one user, 30 and 31 Dec 2026.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text on new prompts, Mistral 5 Flash 422B with exact weights at 4K, 32K and 128K. mlx-serve 27.1.1 pre-release, prefill 1,574.7, 1,554.4 and 1,388.9 tok/s, decode 37.1, 36.0 and 34.6 tok/s. botdev-metal 0.13.4, prefill 988.8, 1,497.2 and 1,540.9 tok/s, decode 35.6, 33.6 and 30.6 tok/s. Ciru RCS beta.41, prefill 1,251.5, 1,148.5 and 851.3 tok/s, decode 28.8, 30.3 and 27.8 tok/s. Each side has its own scale.](findings/94_mistral5_flash_three_engines/chart_mixed.png)
+
+</details>
 
 ### 93. [MTPLX 3.2.1 reads Mistral 5 Nano prompts 1.3 to 1.9 times as fast as mlx-serve 26.12.6, and the 3.2.0 memory fault is gone in my tests](findings/93_mistral5_nano_mtplx_320)
 
