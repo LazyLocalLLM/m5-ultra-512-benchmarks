@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 1 Jan 2027 01:42 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 2 Jan 2027 14:38 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 58 model-engine pairs, from 20 models and 18 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 729 setups. There are 91 findings.
-- **Newest finding.** Finding 94, 30 and 31 Dec 2026. [Mistral 5 Flash 422B writes 34.6 to 37.1 tok/s on the mlx-serve 27.1.1 pre-release, ahead of botdev-metal and Ciru on exact weights](findings/94_mistral5_flash_three_engines).
+- **Coverage.** 58 model-engine pairs, from 20 models and 18 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 737 setups. There are 92 findings.
+- **Newest finding.** Finding 95, 29 Dec 2026 and 2 Jan 2027. [Muse Glimmer 1.5 30B at 8 bits writes 67.7 to 141.9 tok/s on oMLX 0.8.9, fast enough to replace the 6-bit copy](findings/95_muse_glimmer15_8bit_omlx_089).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -138,6 +138,27 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | [Optimized Quality](https://huggingface.co/Youssofal/Inkling-2-Mini-MTPLX-Optimized-Quality) | MTPLX 2.13.2 for max, MTPLX 2.13.3 for code | none. Its card calls it the original weights unchanged | **133.8** | **105.6** | **118.9** | **4,676.9**, 4K code prompt, on MTPLX 2.13.3 | **25.3** | 96 GB | reasoning | stock fans | [29](findings/29_inkling2_mini_mtplx_2132), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 | [maker's release](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | Ollama 0.40.17 | original weights | **82.3** | **61.7** | **67.1** | **2,127.8**, 4K code prompt | **28.3** | 96 GB | reasoning | stock fans | [31](findings/31_inkling2_mini_ollama_04017), [40](findings/40_code_column), [51](findings/51_peak_memory) |
 
+#### Muse Glimmer 1.5 30B
+
+##### Muse Glimmer 1.5 30B - 6-bit
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [6-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit) | oMLX 0.8.9 | [0.0042](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **162.0** | **98.6** | **173.6** | **1,963.9**, 4K mixed prompt | **30.0** | 96 GB | reasoning | max fans | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| [6-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit) | mlx-lm 0.32.2 on MLX 0.32.5 | [0.0042](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **32.8** | **32.6** | **32.4** | **2,076.5**, 4K mixed prompt | not measured yet |  | answer | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+##### Muse Glimmer 1.5 30B - 8-bit
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [8-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit) | oMLX 0.8.9 | [0.0012](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **109.8** | **91.3** | **132.8** | **1,985.6**, 4K mixed prompt | **38.2** | 96 GB | reasoning | max fans | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+
+##### Muse Glimmer 1.5 30B - Full or maker's precision
+
+| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [maker's files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | oMLX 0.8.7 | original weights | **53.1** | **37.4** | **40.7** | **1,545.2**, 4K mixed prompt | not measured yet |  | reasoning | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
 #### Mistral 5 Nano Preview
 
 ##### Mistral 5 Nano Preview - Full or maker's precision
@@ -182,27 +203,6 @@ The exact setup behind each figure is one click away, under "Every setup measure
 | Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [oQ8](https://huggingface.co/mlx-community/GLM-5.3-Flash-oQ8-mtp) | mlx-serve 26.12.4 | none | **61.7** | **45.1** | **58.4** | **2,085.5**, 4K code prompt | **328.2** | 512 GB | answer for max, mixed for median, answer for code | max fans | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
-
-#### Muse Glimmer 1.5 30B
-
-##### Muse Glimmer 1.5 30B - 6-bit
-
-| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [6-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit) | oMLX 0.8.8 | [0.0042](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **109.0** | **78.4** | **85.6** | **1,827.9**, 4K mixed prompt | **30.5** | 96 GB | reasoning | max fans | [87](findings/87_muse_glimmer15_omlx_088) |
-| [6-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit) | mlx-lm 0.32.2 on MLX 0.32.5 | [0.0042](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-6bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | **32.8** | **32.6** | **32.4** | **2,076.5**, 4K mixed prompt | not measured yet |  | answer | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-
-##### Muse Glimmer 1.5 30B - 8-bit
-
-| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [8-bit](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit) | oMLX 0.8.8 | [0.0012](https://huggingface.co/Xylolabs/Muse-Glimmer-1.5-30B-MLX-8bit/blob/main/BENCHMARKS.md) against BF16, 81,920 tokens, measured by the pack's author. On an NVIDIA GB10, 160 chunks of 512 tokens from WikiText-2, chat and held-out text | not run yet | **48.1** |  | **1,858.3**, 4K mixed prompt | **40.5** | 96 GB | reasoning | max fans | [87](findings/87_muse_glimmer15_omlx_088) |
-
-##### Muse Glimmer 1.5 30B - Full or maker's precision
-
-| Weights | Engine | Quality, published KL | Max decode tok/s, greedy, new code | Median decode tok/s, own sampler, mixed text | Code decode tok/s, own sampler, new code | Prefill tok/s, cold prompt | Peak memory GiB, 4K prompt | Suits Mac Studio | Reply text | Fans | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [maker's files](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | oMLX 0.8.7 | original weights | **53.1** | **37.4** | **40.7** | **1,545.2**, 4K mixed prompt | not measured yet |  | reasoning | max fans | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
 
 #### DeepSeek V4.1 Flash 1017
 
@@ -882,6 +882,56 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 </details>
 
 <details>
+<summary><b>Muse Glimmer 1.5 30B, 6-bit</b>, 16 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.9, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 4K code | 512 | 162.0 | 96.3 to 358.9 | 5 | 2027-01-02 | `287f16374f74` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| max | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | greedy, temperature 0 | 1K code | 2,048 | 109.0 | 105.8 to 233.4 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
+| max | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | greedy, temperature 0 | 1K code | 2,048 | 101.0 | 89.2 to 180.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| max | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans, older release | greedy, temperature 0 | 4K code | 512 | 100.9 | 81.7 to 150.8 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
+| max | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | greedy, temperature 0 | 4K code | 512 | 100.4 | 67.9 to 141.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| max | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | greedy, temperature 0 | 4K code | 2,048 | 89.8 | 73.7 to 124.3 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
+| max | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | greedy, temperature 0 | 4K code | 2,048 | 65.2 | 53.8 to 95.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| max | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, tier C, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | greedy, temperature 0 | 4K code | 512 | 32.8 | 32.7 to 32.8 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| median | oMLX 0.8.9, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 98.6 | 83.9 to 118.8 | 5 | 2027-01-02 | `287f16374f74` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| median | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 78.4 | 65.2 to 98.6 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
+| median | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 69.9 | 62.9 to 83.5 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| median | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, tier C, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 32.6 | 32.4 to 32.7 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | oMLX 0.8.9, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 173.6 | 81.9 to 540.4 | 5 | 2027-01-02 | `287f16374f74` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| code, own sampler | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 85.6 | 69.0 to 147.2 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
+| code, own sampler | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 74.4 | 60.7 to 112.1 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, tier C, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 32.4 | 32.1 to 32.4 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+</details>
+
+<details>
+<summary><b>Muse Glimmer 1.5 30B, 8-bit</b>, 7 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.9, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the full-test start, five starts wrote 67.7 to 141.9 on mixed text, max fans | greedy, temperature 0 | 1K code | 2,048 | 109.8 | 102.6 to 236.6 | 5 | 2027-01-02 | `9e72f313c5ac` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| max | oMLX 0.8.9, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the full-test start, five starts wrote 67.7 to 141.9 on mixed text, max fans | greedy, temperature 0 | 4K code | 512 | 108.7 | 71.1 to 280.8 | 5 | 2027-01-02 | `9e72f313c5ac` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| max | oMLX 0.8.9, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the full-test start, five starts wrote 67.7 to 141.9 on mixed text, max fans | greedy, temperature 0 | 4K code | 2,048 | 74.2 | 72.0 to 127.8 | 5 | 2027-01-02 | `9e72f313c5ac` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| median | oMLX 0.8.9, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the full-test start, five starts wrote 67.7 to 141.9 on mixed text, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 91.3 | 65.5 to 139.0 | 5 | 2027-01-02 | `9e72f313c5ac` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+| median | oMLX 0.8.8, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 48.1 | 47.1 to 68.3 | 5 | 2026-12-22 | `708be6d3e236` | [87](findings/87_muse_glimmer15_omlx_088) |
+| median | oMLX 0.8.7, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 46.1 | 36.2 to 61.8 | 5 | 2026-12-21 | `f6f09f3b8244` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | oMLX 0.8.9, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the full-test start, five starts wrote 67.7 to 141.9 on mixed text, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 132.8 | 64.9 to 369.2 | 5 | 2027-01-02 | `9e72f313c5ac` | [95](findings/95_muse_glimmer15_8bit_omlx_089) |
+
+</details>
+
+<details>
+<summary><b>Muse Glimmer 1.5 30B, maker's files</b>, 3 setups</summary>
+
+| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 4K code | 512 | 53.1 | 42.2 to 81.3 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| median | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 37.4 | 33.4 to 47.2 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+| code, own sampler | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 40.7 | 33.7 to 70.7 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
+
+</details>
+
+<details>
 <summary><b>Mistral 5 Nano Preview, maker's files</b>, 4 setups</summary>
 
 | Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
@@ -1115,48 +1165,6 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 | median | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K mixed | 512 | 43.4 | 41.7 to 46.7 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
 | code, own sampler | mlx-serve 26.12.4, DFlash2 draft model (incoai), reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 58.4 | 41.6 to 66.0 | 5 | 2026-12-14 | `41622d5ba573` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
 | code, own sampler | mlx-serve 26.12.4, the engine's defaults, MTP drafts, reasoning effort low, one start, max fans | temperature 1.0, top-p 0.95 | 4K code | 512 | 54.2 | 51.0 to 59.1 | 5 | 2026-12-14 | `94fb81db29ba` | [76](findings/76_glm53_flash_oq8_mlxserve_26124) |
-
-</details>
-
-<details>
-<summary><b>Muse Glimmer 1.5 30B, 6-bit</b>, 13 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | greedy, temperature 0 | 1K code | 2,048 | 109.0 | 105.8 to 233.4 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
-| max | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | greedy, temperature 0 | 1K code | 2,048 | 101.0 | 89.2 to 180.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| max | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | greedy, temperature 0 | 4K code | 512 | 100.9 | 81.7 to 150.8 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
-| max | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | greedy, temperature 0 | 4K code | 512 | 100.4 | 67.9 to 141.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| max | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | greedy, temperature 0 | 4K code | 2,048 | 89.8 | 73.7 to 124.3 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
-| max | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | greedy, temperature 0 | 4K code | 2,048 | 65.2 | 53.8 to 95.8 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| max | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, tier C, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | greedy, temperature 0 | 4K code | 512 | 32.8 | 32.7 to 32.8 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| median | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 78.4 | 65.2 to 98.6 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
-| median | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 69.9 | 62.9 to 83.5 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| median | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, tier C, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 32.6 | 32.4 to 32.7 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| code, own sampler | oMLX 0.8.8, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 85.6 | 69.0 to 147.2 | 5 | 2026-12-22 | `e1c4f20bad14` | [87](findings/87_muse_glimmer15_omlx_088) |
-| code, own sampler | oMLX 0.8.7, Xylolabs 6-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 74.4 | 60.7 to 112.1 | 5 | 2026-12-21 | `88158b330f9b` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| code, own sampler | mlx-lm 0.32.2 on MLX 0.32.5, Xylolabs 6-bit pack, tier C, mlx-lm defaults, no draft model, reasoning effort xhigh, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 32.4 | 32.1 to 32.4 | 5 | 2026-12-21 | `5d88699a9f8a` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-
-</details>
-
-<details>
-<summary><b>Muse Glimmer 1.5 30B, 8-bit</b>, 2 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| median | oMLX 0.8.8, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, the lower of two starts, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 48.1 | 47.1 to 68.3 | 5 | 2026-12-22 | `708be6d3e236` | [87](findings/87_muse_glimmer15_omlx_088) |
-| median | oMLX 0.8.7, Xylolabs 8-bit pack, tier C, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans, older release | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 46.1 | 36.2 to 61.8 | 5 | 2026-12-21 | `f6f09f3b8244` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-
-</details>
-
-<details>
-<summary><b>Muse Glimmer 1.5 30B, maker's files</b>, 3 setups</summary>
-
-| Kind | Engine and setup | Sampler | Prompt | Reply tokens | Decode tok/s | Range | Runs | Date | Run | Finding |
-|---|---|---|---|---|---|---|---|---|---|---|
-| max | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | greedy, temperature 0 | 4K code | 512 | 53.1 | 42.2 to 81.3 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| median | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K mixed | 512 | 37.4 | 33.4 to 47.2 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
-| code, own sampler | oMLX 0.8.7, Meta's BF16 files, DFlash with Meta's assistant draft model, MTP off, INT8 prefill off, reasoning effort xhigh, reply is reasoning text, one start, max fans | temperature 1.0, top-p 0.95, top-k 64 | 4K code | 512 | 40.7 | 33.7 to 70.7 | 5 | 2026-12-21 | `6ae62eb30578` | [86](findings/86_muse_glimmer15_6bit_omlx_087) |
 
 </details>
 
@@ -1467,6 +1475,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 95. [Muse Glimmer 1.5 30B at 8 bits writes 67.7 to 141.9 tok/s on oMLX 0.8.9, fast enough to replace the 6-bit copy](findings/95_muse_glimmer15_8bit_omlx_089)
+
+Runs of 29 Dec 2026 and 2 Jan 2027. Xylolabs' 8-bit MLX pack of Muse Glimmer 1.5 30B wrote mixed text at 67.7 to 141.9 tok/s over five starts of oMLX 0.8.9, with a 4K prompt and Meta's DFlash-2 draft model. My full test wrote 91.3 tok/s at 4K, 63.8 at 32K and 54.4 at 128K. The author's KL against Meta's BF16 is 0.0012 for this pack and 0.0042 for the 6-bit pack it replaces. Peak memory was 37.3 GiB at 4K and 38.2 GiB at 128K. The middle of 5 runs a cell. Mac Studio M5 Ultra 512 GB, max fans, one user, 29 Dec 2026 and 2 Jan 2027.
+
+<details>
+<summary>Chart</summary>
+
+![Two-sided bar chart, mixed text only, Muse Glimmer 1.5 30B 8-bit on oMLX 0.8.9 with DFlash. Prefill on the left is 1,985.6 tok/s at 4K, 2,062.8 at 32K and 1,702.8 at 128K. Decode on the right is 91.3 tok/s at 4K, 63.8 at 32K and 54.4 at 128K. Each side has its own scale.](findings/95_muse_glimmer15_8bit_omlx_089/chart_mixed.png)
+
+</details>
 
 ### 94. [Mistral 5 Flash 422B writes 34.6 to 37.1 tok/s on the mlx-serve 27.1.1 pre-release, ahead of botdev-metal and Ciru on exact weights](findings/94_mistral5_flash_three_engines)
 
