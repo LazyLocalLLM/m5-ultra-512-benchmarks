@@ -10,15 +10,15 @@ ELI5: I'm a learner with one Mac Studio M5 Ultra 512 GB, and I time local AI mod
 
 ELI5: The page in eight lines. Every figure here is recomputed from the raw rows each time the page is built.
 
-Updated 2 Jan 2027 14:38 SGT. Decode speed in tok/s, one user, one Mac.
+Updated 3 Jan 2027 01:29 SGT. Decode speed in tok/s, one user, one Mac.
 
 - **Fastest on new code.** Qwen3.8 27B, 4-bit wrote 323.2 tok/s on TensorFold 1.4.2. Next are Qwen4 35B-A3B, 8-bit at 299.1 and Qwen4 35B-A3B, oQ4e at 252.7.
 - **Fastest in daily use.** Qwen4 35B-A3B, oQ4e wrote 207.5 tok/s (reasoning text) on oMLX 0.8.5 with its kernels. Next are Qwen4 35B-A3B, 8-bit at 195.7 (reasoning text) and Qwen3.8 Flash Next, 4-bit at 157.9.
 - **Decode speeds.** Max is greedy at temperature 0 while the model writes new code. Median is the model's own sampler on mixed text, closer to daily use. Code is the model's own sampler on new code, closest to a coding agent, and is being filled in.
 - **Prefill too.** The table also has how fast each model read a cold prompt, with the prompt size.
 - **Pictures and video.** 5 models timed in seconds per picture or per clip, in their own tables under "Pictures and video".
-- **Coverage.** 58 model-engine pairs, from 20 models and 18 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 737 setups. There are 92 findings.
-- **Newest finding.** Finding 95, 29 Dec 2026 and 2 Jan 2027. [Muse Glimmer 1.5 30B at 8 bits writes 67.7 to 141.9 tok/s on oMLX 0.8.9, fast enough to replace the 6-bit copy](findings/95_muse_glimmer15_8bit_omlx_089).
+- **Coverage.** 64 model-engine pairs, from 20 models and 19 engines. A model counts once per engine, whatever the version, settings or weights, and a fork counts as its own engine. The text tables hold 47 model packs and 737 setups. There are 93 findings.
+- **Newest finding.** Finding 96, 2 Jan 2027. [Mistral 5 Nano on eight engines, TensorFold 1.5.2 is fastest on Mistral's own weights at 113.8 to 125.2 tok/s](findings/96_mistral5_nano_eight_engines).
 - **Check it.** Every figure links to a folder with the rows it came from. If I have set an engine up wrong, [open an issue](https://github.com/LazyLocalLLM/m5-ultra-512-benchmarks/issues).
 
 ## Benchmark summary
@@ -1475,6 +1475,17 @@ ELI5: Every decode line behind the tables above, including the setups that were 
 ## Findings
 
 ELI5: Each finding is one question, one run of an hour or two, and one report. Newest first. Click a title for the full report and the raw rows.
+
+### 96. [Mistral 5 Nano on eight engines, TensorFold 1.5.2 is fastest on Mistral's own weights at 113.8 to 125.2 tok/s](findings/96_mistral5_nano_eight_engines)
+
+Runs of 2 Jan 2027. On Mistral's own weights and new mixed text, TensorFold 1.5.2 read and wrote fastest of five engines at every prompt size. It wrote Mistral 5 Nano at 125.2, 113.8 and 118.0 tok/s with 4K, 32K and 128K prompts and read them at 6,176.7, 6,782.1 and 5,959.0. MTPLX 3.2.1 wrote second fastest, at 116.2, 102.0 and 96.2. Three more engines ran smaller or changed packs, where Splash 1.9.3 led at 176.3, 181.9 and 161.5 tok/s. The two groups ran different weights, so they are not one race. The middle of 5 runs a cell, one start for each engine and size. Mac Studio M5 Ultra 512 GB, max fans, one user, 2 Jan 2027.
+
+<details>
+<summary>Chart</summary>
+
+![Table chart of Mistral 5 Nano on eight engines, cold prefill and decode at 4K, 32K and 128K, sorted by decode at 128K. TensorFold 1.5.2, prefill 6,176.7, 6,782.1 and 5,959.0 tok/s, decode 125.2, 113.8 and 118.0 tok/s, 65.8 GiB peak memory at 128K. MTPLX 3.2.1, prefill 5,187.2, 5,469.8 and 5,152.4 tok/s, decode 116.2, 102.0 and 96.2 tok/s, 76.2 GiB peak memory at 128K. botdev-metal 0.15.3, prefill 3,737.9, 5,617.8 and 5,668.4 tok/s, decode 94.7, 88.4 and 89.4 tok/s, 76.6 GiB peak memory at 128K. mlx-serve 27.1.1, prefill 4,252.3, 3,861.2 and 3,611.3 tok/s, decode 96.3, 98.7 and 83.5 tok/s, 72.2 GiB peak memory at 128K. Ciru RCS beta.47, prefill 3,501.1, 3,135.4 and 2,246.2 tok/s, decode 95.7, 91.2 and 80.8 tok/s, 80.6 GiB peak memory at 128K. Splash 1.9.3, prefill 7,524.8, 8,164.4 and 8,136.7 tok/s, decode 176.3, 181.9 and 161.5 tok/s, 62.6 GiB peak memory at 128K. Strata 0.2.49, prefill 3,152.8, 3,145.0 and 2,903.9 tok/s, decode 136.6, 135.1 and 124.6 tok/s, 65.4 GiB peak memory at 128K. oMLX 0.8.9, prefill 4,990.4, 5,294.5 and 5,091.4 tok/s, decode 126.2, 129.0 and 121.5 tok/s, 62.8 GiB peak memory at 128K.](findings/96_mistral5_nano_eight_engines/chart_mixed.png)
+
+</details>
 
 ### 95. [Muse Glimmer 1.5 30B at 8 bits writes 67.7 to 141.9 tok/s on oMLX 0.8.9, fast enough to replace the 6-bit copy](findings/95_muse_glimmer15_8bit_omlx_089)
 

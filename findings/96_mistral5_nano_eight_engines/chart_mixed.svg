@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1890 1068" width="1890" height="1068" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1890" height="1068" fill="#14161F"/>
+<rect width="1890" height="10" fill="#F5D600"/>
+<text x="60.0" y="84.0" font-size="46" font-weight="650" fill="#F4F4F6" text-anchor="start">Mistral 5 Nano, 8 engines</text>
+<text x="60.0" y="126.0" font-size="24" font-weight="400" fill="#C5C9D6" text-anchor="start">Mac Studio M5 Ultra 512 GB. One user, one stream. Tokens per second, median of 5 prompts a cell, max fans.</text>
+<text x="1830.0" y="84.0" font-size="24" font-weight="600" fill="#42FCF9" text-anchor="end">@LazyLocalLLM</text>
+<rect x="452" y="158" width="502" height="86" rx="10" fill="none" stroke="#F5D600" stroke-width="2"/>
+<text x="470.0" y="194.0" font-size="25" font-weight="700" fill="#F5D600" text-anchor="start">COLD PREFILL</text>
+<text x="470.0" y="226.0" font-size="19.5" font-weight="500" fill="#F4F4F6" text-anchor="start">New text each time. Actual use can be higher.</text>
+<text x="452.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">4K prompt</text>
+<text x="624.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">32K prompt</text>
+<text x="796.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">128K prompt</text>
+<rect x="1008" y="158" width="502" height="86" rx="10" fill="none" stroke="#F5D600" stroke-width="2"/>
+<text x="1026.0" y="194.0" font-size="25" font-weight="700" fill="#F5D600" text-anchor="start">DECODE, MIXED TEXT</text>
+<text x="1026.0" y="226.0" font-size="19.5" font-weight="500" fill="#F4F4F6" text-anchor="start">Prose and code in, a review out. Code can be higher.</text>
+<text x="1008.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">4K prompt</text>
+<text x="1180.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">32K prompt</text>
+<text x="1352.0" y="286.0" font-size="20" font-weight="700" fill="#F5D600" text-anchor="start">128K prompt ↓</text>
+<rect x="1564" y="158" width="266" height="86" rx="10" fill="none" stroke="#F5D600" stroke-width="2"/>
+<text x="1582.0" y="194.0" font-size="25" font-weight="700" fill="#F5D600" text-anchor="start">PEAK MEMORY</text>
+<text x="1582.0" y="226.0" font-size="19.5" font-weight="500" fill="#F4F4F6" text-anchor="start">Lower is better.</text>
+<text x="1564.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">128K prompt</text>
+<text x="60.0" y="194.0" font-size="25" font-weight="650" fill="#F4F4F6" text-anchor="start">Engine and weights</text>
+<text x="60.0" y="346.0" font-size="21" font-weight="600" fill="#42FCF9" text-anchor="start">Same weights as the maker</text>
+<line x1="60" x2="1830" y1="358" y2="358" stroke="#2B3040" stroke-width="1.5"/>
+<rect x="60.0" y="369.0" width="8.0" height="41.0" rx="3" fill="#c98500"/>
+<text x="82.0" y="386.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">TensorFold 1.5.2</text>
+<text x="82.0" y="408.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Mistral's files</text>
+<text x="452.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">6,176.7</text>
+<rect x="452.0" y="397.0" width="110.5" height="8.0" rx="3" fill="#c98500"/>
+<text x="624.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">6,782.1</text>
+<rect x="624.0" y="397.0" width="121.3" height="8.0" rx="3" fill="#c98500"/>
+<text x="796.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">5,959.0</text>
+<rect x="796.0" y="397.0" width="106.6" height="8.0" rx="3" fill="#c98500"/>
+<text x="1008.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">125.2</text>
+<rect x="1008.0" y="397.0" width="100.5" height="8.0" rx="3" fill="#c98500"/>
+<text x="1180.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">113.8</text>
+<rect x="1180.0" y="397.0" width="91.3" height="8.0" rx="3" fill="#c98500"/>
+<text x="1352.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">118.0</text>
+<rect x="1352.0" y="397.0" width="94.7" height="8.0" rx="3" fill="#c98500"/>
+<text x="1564.0" y="394.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">65.8 GB</text>
+<rect x="60.0" y="431.0" width="8.0" height="41.0" rx="3" fill="#1a9fb5"/>
+<text x="82.0" y="448.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">MTPLX 3.2.1</text>
+<text x="82.0" y="470.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Optimized Quality, Mistral's files</text>
+<text x="452.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,187.2</text>
+<rect x="452.0" y="459.0" width="92.8" height="8.0" rx="3" fill="#1a9fb5"/>
+<text x="624.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,469.8</text>
+<rect x="624.0" y="459.0" width="97.8" height="8.0" rx="3" fill="#1a9fb5"/>
+<text x="796.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,152.4</text>
+<rect x="796.0" y="459.0" width="92.1" height="8.0" rx="3" fill="#1a9fb5"/>
+<text x="1008.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">116.2</text>
+<rect x="1008.0" y="459.0" width="93.3" height="8.0" rx="3" fill="#1a9fb5"/>
+<text x="1180.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">102.0</text>
+<rect x="1180.0" y="459.0" width="81.8" height="8.0" rx="3" fill="#1a9fb5"/>
+<text x="1352.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">96.2</text>
+<rect x="1352.0" y="459.0" width="77.2" height="8.0" rx="3" fill="#1a9fb5"/>
+<text x="1564.0" y="456.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">76.2 GB</text>
+<rect x="60.0" y="493.0" width="8.0" height="41.0" rx="3" fill="#e66767"/>
+<text x="82.0" y="510.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">botdev-metal 0.15.3</text>
+<text x="82.0" y="532.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">botdevhq's lossless repack</text>
+<text x="452.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,737.9</text>
+<rect x="452.0" y="521.0" width="66.8" height="8.0" rx="3" fill="#e66767"/>
+<text x="624.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,617.8</text>
+<rect x="624.0" y="521.0" width="100.5" height="8.0" rx="3" fill="#e66767"/>
+<text x="796.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,668.4</text>
+<rect x="796.0" y="521.0" width="101.4" height="8.0" rx="3" fill="#e66767"/>
+<text x="1008.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">94.7</text>
+<rect x="1008.0" y="521.0" width="76.0" height="8.0" rx="3" fill="#e66767"/>
+<text x="1180.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">88.4</text>
+<rect x="1180.0" y="521.0" width="71.0" height="8.0" rx="3" fill="#e66767"/>
+<text x="1352.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">89.4</text>
+<rect x="1352.0" y="521.0" width="71.7" height="8.0" rx="3" fill="#e66767"/>
+<text x="1564.0" y="518.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">76.6 GB</text>
+<rect x="60.0" y="555.0" width="8.0" height="41.0" rx="3" fill="#9085e9"/>
+<text x="82.0" y="572.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">mlx-serve 27.1.1</text>
+<text x="82.0" y="594.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Mistral's files</text>
+<text x="452.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">4,252.3</text>
+<rect x="452.0" y="583.0" width="76.0" height="8.0" rx="3" fill="#9085e9"/>
+<text x="624.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,861.2</text>
+<rect x="624.0" y="583.0" width="69.0" height="8.0" rx="3" fill="#9085e9"/>
+<text x="796.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,611.3</text>
+<rect x="796.0" y="583.0" width="64.6" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1008.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">96.3</text>
+<rect x="1008.0" y="583.0" width="77.3" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1180.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">98.7</text>
+<rect x="1180.0" y="583.0" width="79.2" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1352.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">83.5</text>
+<rect x="1352.0" y="583.0" width="67.0" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1564.0" y="580.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">72.2 GB</text>
+<rect x="60.0" y="617.0" width="8.0" height="41.0" rx="3" fill="#d95926"/>
+<text x="82.0" y="634.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Ciru RCS beta.47</text>
+<text x="82.0" y="656.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Mistral's files, Pure quality</text>
+<text x="452.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,501.1</text>
+<rect x="452.0" y="645.0" width="62.6" height="8.0" rx="3" fill="#d95926"/>
+<text x="624.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,135.4</text>
+<rect x="624.0" y="645.0" width="56.1" height="8.0" rx="3" fill="#d95926"/>
+<text x="796.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">2,246.2</text>
+<rect x="796.0" y="645.0" width="40.2" height="8.0" rx="3" fill="#d95926"/>
+<text x="1008.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">95.7</text>
+<rect x="1008.0" y="645.0" width="76.8" height="8.0" rx="3" fill="#d95926"/>
+<text x="1180.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">91.2</text>
+<rect x="1180.0" y="645.0" width="73.2" height="8.0" rx="3" fill="#d95926"/>
+<text x="1352.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">80.8</text>
+<rect x="1352.0" y="645.0" width="64.8" height="8.0" rx="3" fill="#d95926"/>
+<text x="1564.0" y="642.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">80.6 GB</text>
+<text x="60.0" y="708.0" font-size="21" font-weight="600" fill="#42FCF9" text-anchor="start">Other packs, smaller or changed weights</text>
+<line x1="60" x2="1830" y1="720" y2="720" stroke="#2B3040" stroke-width="1.5"/>
+<rect x="60.0" y="731.0" width="8.0" height="41.0" rx="3" fill="#3987e5"/>
+<text x="82.0" y="748.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Splash 1.9.3</text>
+<text x="82.0" y="770.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">oQ4e, KLD 0.0026 code, 0.14 multilingual</text>
+<text x="452.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">7,524.8</text>
+<rect x="452.0" y="759.0" width="134.6" height="8.0" rx="3" fill="#3987e5"/>
+<text x="624.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">8,164.4</text>
+<rect x="624.0" y="759.0" width="146.0" height="8.0" rx="3" fill="#3987e5"/>
+<text x="796.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">8,136.7</text>
+<rect x="796.0" y="759.0" width="145.5" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1008.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">176.3</text>
+<rect x="1008.0" y="759.0" width="141.4" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1180.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">181.9</text>
+<rect x="1180.0" y="759.0" width="146.0" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1352.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">161.5</text>
+<rect x="1352.0" y="759.0" width="129.6" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1564.0" y="756.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">62.6 GB</text>
+<rect x="60.0" y="793.0" width="8.0" height="41.0" rx="3" fill="#d55181"/>
+<text x="82.0" y="810.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Strata 0.2.49</text>
+<text x="82.0" y="832.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Ultra, 8-bit trunk, KLD 0.0097</text>
+<text x="452.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,152.8</text>
+<rect x="452.0" y="821.0" width="56.4" height="8.0" rx="3" fill="#d55181"/>
+<text x="624.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">3,145.0</text>
+<rect x="624.0" y="821.0" width="56.2" height="8.0" rx="3" fill="#d55181"/>
+<text x="796.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">2,903.9</text>
+<rect x="796.0" y="821.0" width="51.9" height="8.0" rx="3" fill="#d55181"/>
+<text x="1008.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">136.6</text>
+<rect x="1008.0" y="821.0" width="109.6" height="8.0" rx="3" fill="#d55181"/>
+<text x="1180.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">135.1</text>
+<rect x="1180.0" y="821.0" width="108.4" height="8.0" rx="3" fill="#d55181"/>
+<text x="1352.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">124.6</text>
+<rect x="1352.0" y="821.0" width="100.0" height="8.0" rx="3" fill="#d55181"/>
+<text x="1564.0" y="818.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">65.4 GB</text>
+<rect x="60.0" y="855.0" width="8.0" height="41.0" rx="3" fill="#6f9a1c"/>
+<text x="82.0" y="872.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">oMLX 0.8.9</text>
+<text x="82.0" y="894.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">oQ4e, KLD 0.0026 code, 0.14 multilingual</text>
+<text x="452.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">4,990.4</text>
+<rect x="452.0" y="883.0" width="89.2" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="624.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,294.5</text>
+<rect x="624.0" y="883.0" width="94.7" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="796.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">5,091.4</text>
+<rect x="796.0" y="883.0" width="91.0" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1008.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">126.2</text>
+<rect x="1008.0" y="883.0" width="101.3" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1180.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">129.0</text>
+<rect x="1180.0" y="883.0" width="103.5" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1352.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">121.5</text>
+<rect x="1352.0" y="883.0" width="97.5" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1564.0" y="880.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">62.8 GB</text>
+<text x="60.0" y="1006.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">↓ Sorted by decode at 128K, highest first in each group. Bold is the best in its group. The two groups run different weights, so do not rank across them.</text>
+<text x="60.0" y="1033.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">Tested 2 Jan 2027 SGT. 512-token replies, each maker's own sampler, thinking effort low. Prefill is prompt tokens over time to the first token. Memory is the whole Mac's peak above idle, context 196,608 where it can be set.</text>
+<text x="60.0" y="979.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">KLD shows how far a changed pack drifts from the original, 0 is identical. Figures are the pack authors' own, each tested differently, so do not compare them.</text>
+</svg>
