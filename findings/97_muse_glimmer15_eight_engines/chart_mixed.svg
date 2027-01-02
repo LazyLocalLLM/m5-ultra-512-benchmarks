@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1890 1156" width="1890" height="1156" font-family='system-ui, -apple-system, "Segoe UI", sans-serif'>
+<rect width="1890" height="1156" fill="#14161F"/>
+<rect width="1890" height="10" fill="#F5D600"/>
+<text x="60.0" y="84.0" font-size="46" font-weight="650" fill="#F4F4F6" text-anchor="start">Muse Glimmer 1.5 30B, 8 engines</text>
+<text x="60.0" y="126.0" font-size="24" font-weight="400" fill="#C5C9D6" text-anchor="start">Mac Studio M5 Ultra 512 GB. One user, one stream. Tokens per second, median of 5 prompts a cell, max fans.</text>
+<text x="1830.0" y="84.0" font-size="24" font-weight="600" fill="#42FCF9" text-anchor="end">@LazyLocalLLM</text>
+<rect x="452" y="158" width="502" height="86" rx="10" fill="none" stroke="#F5D600" stroke-width="2"/>
+<text x="470.0" y="194.0" font-size="25" font-weight="700" fill="#F5D600" text-anchor="start">COLD PREFILL</text>
+<text x="470.0" y="226.0" font-size="19.5" font-weight="500" fill="#F4F4F6" text-anchor="start">New text each time. Actual use can be higher.</text>
+<text x="452.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">4K prompt</text>
+<text x="624.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">32K prompt</text>
+<text x="796.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">128K prompt</text>
+<rect x="1008" y="158" width="502" height="86" rx="10" fill="none" stroke="#F5D600" stroke-width="2"/>
+<text x="1026.0" y="194.0" font-size="25" font-weight="700" fill="#F5D600" text-anchor="start">DECODE, MIXED TEXT</text>
+<text x="1026.0" y="226.0" font-size="19.5" font-weight="500" fill="#F4F4F6" text-anchor="start">Prose and code in, a review out. Code can be higher.</text>
+<text x="1008.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">4K prompt</text>
+<text x="1180.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">32K prompt</text>
+<text x="1352.0" y="286.0" font-size="20" font-weight="700" fill="#F5D600" text-anchor="start">128K prompt ↓</text>
+<rect x="1564" y="158" width="266" height="86" rx="10" fill="none" stroke="#F5D600" stroke-width="2"/>
+<text x="1582.0" y="194.0" font-size="25" font-weight="700" fill="#F5D600" text-anchor="start">PEAK MEMORY</text>
+<text x="1582.0" y="226.0" font-size="19.5" font-weight="500" fill="#F4F4F6" text-anchor="start">Lower is better.</text>
+<text x="1564.0" y="286.0" font-size="20" font-weight="600" fill="#C5C9D6" text-anchor="start">128K prompt</text>
+<text x="60.0" y="194.0" font-size="25" font-weight="650" fill="#F4F4F6" text-anchor="start">Engine and weights</text>
+<text x="60.0" y="346.0" font-size="21" font-weight="600" fill="#42FCF9" text-anchor="start">Same weights as the maker</text>
+<line x1="60" x2="1830" y1="358" y2="358" stroke="#2B3040" stroke-width="1.5"/>
+<rect x="60.0" y="369.0" width="8.0" height="41.0" rx="3" fill="#3987e5"/>
+<text x="82.0" y="386.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Splash 1.9.3</text>
+<text x="82.0" y="408.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's BF16 files</text>
+<text x="452.0" y="389.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,835.0</text>
+<rect x="452.0" y="397.0" width="120.6" height="8.0" rx="3" fill="#3987e5"/>
+<text x="624.0" y="389.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,824.2</text>
+<rect x="624.0" y="397.0" width="119.9" height="8.0" rx="3" fill="#3987e5"/>
+<text x="796.0" y="389.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,587.7</text>
+<rect x="796.0" y="397.0" width="104.3" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1008.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">87.8</text>
+<rect x="1008.0" y="397.0" width="145.6" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1180.0" y="389.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">44.8</text>
+<rect x="1180.0" y="397.0" width="74.3" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1352.0" y="389.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">50.9</text>
+<rect x="1352.0" y="397.0" width="84.3" height="8.0" rx="3" fill="#3987e5"/>
+<text x="1564.0" y="394.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">70.4 GB</text>
+<rect x="60.0" y="431.0" width="8.0" height="41.0" rx="3" fill="#9085e9"/>
+<text x="82.0" y="448.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">mlx-serve 27.1.1</text>
+<text x="82.0" y="470.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's BF16 files</text>
+<text x="452.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,835.8</text>
+<rect x="452.0" y="459.0" width="120.6" height="8.0" rx="3" fill="#9085e9"/>
+<text x="624.0" y="451.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">1,962.5</text>
+<rect x="624.0" y="459.0" width="129.0" height="8.0" rx="3" fill="#9085e9"/>
+<text x="796.0" y="451.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">1,702.8</text>
+<rect x="796.0" y="459.0" width="111.9" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1008.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">76.7</text>
+<rect x="1008.0" y="459.0" width="127.1" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1180.0" y="451.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">55.9</text>
+<rect x="1180.0" y="459.0" width="92.7" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1352.0" y="451.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">46.7</text>
+<rect x="1352.0" y="459.0" width="77.5" height="8.0" rx="3" fill="#9085e9"/>
+<text x="1564.0" y="456.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">65.4 GB</text>
+<rect x="60.0" y="493.0" width="8.0" height="41.0" rx="3" fill="#6f9a1c"/>
+<text x="82.0" y="510.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">oMLX 0.8.9</text>
+<text x="82.0" y="532.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's BF16 files</text>
+<text x="452.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,622.2</text>
+<rect x="452.0" y="521.0" width="106.6" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="624.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,820.5</text>
+<rect x="624.0" y="521.0" width="119.6" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="796.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,587.6</text>
+<rect x="796.0" y="521.0" width="104.3" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1008.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">48.1</text>
+<rect x="1008.0" y="521.0" width="79.8" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1180.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">33.2</text>
+<rect x="1180.0" y="521.0" width="55.0" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1352.0" y="513.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">30.3</text>
+<rect x="1352.0" y="521.0" width="50.3" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1564.0" y="518.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">62.8 GB</text>
+<rect x="60.0" y="555.0" width="8.0" height="41.0" rx="3" fill="#d95926"/>
+<text x="82.0" y="572.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Ciru RCS beta.47</text>
+<text x="82.0" y="594.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's BF16 files, Pure quality</text>
+<text x="452.0" y="575.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">2,044.3</text>
+<rect x="452.0" y="583.0" width="134.3" height="8.0" rx="3" fill="#d95926"/>
+<text x="624.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,901.3</text>
+<rect x="624.0" y="583.0" width="124.9" height="8.0" rx="3" fill="#d95926"/>
+<text x="796.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,409.9</text>
+<rect x="796.0" y="583.0" width="92.6" height="8.0" rx="3" fill="#d95926"/>
+<text x="1008.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">48.1</text>
+<rect x="1008.0" y="583.0" width="79.8" height="8.0" rx="3" fill="#d95926"/>
+<text x="1180.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">33.9</text>
+<rect x="1180.0" y="583.0" width="56.1" height="8.0" rx="3" fill="#d95926"/>
+<text x="1352.0" y="575.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">29.4</text>
+<rect x="1352.0" y="583.0" width="48.7" height="8.0" rx="3" fill="#d95926"/>
+<text x="1564.0" y="580.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">65.5 GB</text>
+<rect x="60.0" y="617.0" width="8.0" height="41.0" rx="3" fill="#c98500"/>
+<text x="82.0" y="634.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">TensorFold 1.5.2</text>
+<text x="82.0" y="656.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's BF16 files</text>
+<text x="452.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,522.3</text>
+<rect x="452.0" y="645.0" width="100.0" height="8.0" rx="3" fill="#c98500"/>
+<text x="624.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,677.9</text>
+<rect x="624.0" y="645.0" width="110.3" height="8.0" rx="3" fill="#c98500"/>
+<text x="796.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,235.2</text>
+<rect x="796.0" y="645.0" width="81.2" height="8.0" rx="3" fill="#c98500"/>
+<text x="1008.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">46.9</text>
+<rect x="1008.0" y="645.0" width="77.8" height="8.0" rx="3" fill="#c98500"/>
+<text x="1180.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">28.4</text>
+<rect x="1180.0" y="645.0" width="47.1" height="8.0" rx="3" fill="#c98500"/>
+<text x="1352.0" y="637.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">19.9</text>
+<rect x="1352.0" y="645.0" width="32.9" height="8.0" rx="3" fill="#c98500"/>
+<text x="1564.0" y="642.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">68.5 GB</text>
+<text x="60.0" y="708.0" font-size="21" font-weight="600" fill="#42FCF9" text-anchor="start">Other packs, smaller or changed weights</text>
+<line x1="60" x2="1830" y1="720" y2="720" stroke="#2B3040" stroke-width="1.5"/>
+<rect x="60.0" y="731.0" width="8.0" height="41.0" rx="3" fill="#6f9a1c"/>
+<text x="82.0" y="748.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">oMLX 0.8.9</text>
+<text x="82.0" y="770.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Xylolabs 8-bit, KLD 0.0012</text>
+<text x="452.0" y="751.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">2,016.0</text>
+<rect x="452.0" y="759.0" width="132.5" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="624.0" y="751.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">2,108.6</text>
+<rect x="624.0" y="759.0" width="138.6" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="796.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">1,734.3</text>
+<rect x="796.0" y="759.0" width="114.0" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1008.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">88.1</text>
+<rect x="1008.0" y="759.0" width="146.0" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1180.0" y="751.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">54.2</text>
+<rect x="1180.0" y="759.0" width="89.9" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1352.0" y="751.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">51.1</text>
+<rect x="1352.0" y="759.0" width="84.7" height="8.0" rx="3" fill="#6f9a1c"/>
+<text x="1564.0" y="756.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">39.0 GB</text>
+<rect x="60.0" y="793.0" width="8.0" height="41.0" rx="3" fill="#a3a7b0"/>
+<text x="82.0" y="810.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Rapid-MLX 1.2.7</text>
+<text x="82.0" y="832.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">mlx-community 4-bit</text>
+<text x="452.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,850.6</text>
+<rect x="452.0" y="821.0" width="121.6" height="8.0" rx="3" fill="#a3a7b0"/>
+<text x="624.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,928.0</text>
+<rect x="624.0" y="821.0" width="126.7" height="8.0" rx="3" fill="#a3a7b0"/>
+<text x="796.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,630.7</text>
+<rect x="796.0" y="821.0" width="107.2" height="8.0" rx="3" fill="#a3a7b0"/>
+<text x="1008.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">68.5</text>
+<rect x="1008.0" y="821.0" width="113.5" height="8.0" rx="3" fill="#a3a7b0"/>
+<text x="1180.0" y="813.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">55.1</text>
+<rect x="1180.0" y="821.0" width="91.3" height="8.0" rx="3" fill="#a3a7b0"/>
+<text x="1352.0" y="813.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">49.7</text>
+<rect x="1352.0" y="821.0" width="82.4" height="8.0" rx="3" fill="#a3a7b0"/>
+<text x="1564.0" y="818.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">58.7 GB</text>
+<rect x="60.0" y="855.0" width="8.0" height="41.0" rx="3" fill="#b06fd0"/>
+<text x="82.0" y="872.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">Muse Inference 0.1.0rc7</text>
+<text x="82.0" y="894.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's INT4, pre-release</text>
+<text x="452.0" y="875.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">2,221.8</text>
+<rect x="452.0" y="883.0" width="146.0" height="8.0" rx="3" fill="#b06fd0"/>
+<text x="624.0" y="875.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">2,135.3</text>
+<rect x="624.0" y="883.0" width="140.3" height="8.0" rx="3" fill="#b06fd0"/>
+<text x="796.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,692.6</text>
+<rect x="796.0" y="883.0" width="111.2" height="8.0" rx="3" fill="#b06fd0"/>
+<text x="1008.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">64.5</text>
+<rect x="1008.0" y="883.0" width="107.0" height="8.0" rx="3" fill="#b06fd0"/>
+<text x="1180.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">55.0</text>
+<rect x="1180.0" y="883.0" width="91.1" height="8.0" rx="3" fill="#b06fd0"/>
+<text x="1352.0" y="875.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">44.2</text>
+<rect x="1352.0" y="883.0" width="73.3" height="8.0" rx="3" fill="#b06fd0"/>
+<text x="1564.0" y="880.0" font-size="24" font-weight="700" fill="#F4F4F6" text-anchor="start">20.9 GB</text>
+<rect x="60.0" y="917.0" width="8.0" height="41.0" rx="3" fill="#e66767"/>
+<text x="82.0" y="934.0" font-size="23" font-weight="600" fill="#F4F4F6" text-anchor="start">botdev-metal 0.15.3</text>
+<text x="82.0" y="956.0" font-size="17" font-weight="400" fill="#8A90A2" text-anchor="start">Meta's INT4, repacked</text>
+<text x="452.0" y="937.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,645.2</text>
+<rect x="452.0" y="945.0" width="108.1" height="8.0" rx="3" fill="#e66767"/>
+<text x="624.0" y="937.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">1,386.1</text>
+<rect x="624.0" y="945.0" width="91.1" height="8.0" rx="3" fill="#e66767"/>
+<text x="796.0" y="937.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">787.2</text>
+<rect x="796.0" y="945.0" width="51.7" height="8.0" rx="3" fill="#e66767"/>
+<text x="1008.0" y="937.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">54.1</text>
+<rect x="1008.0" y="945.0" width="89.6" height="8.0" rx="3" fill="#e66767"/>
+<text x="1180.0" y="937.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">34.1</text>
+<rect x="1180.0" y="945.0" width="56.5" height="8.0" rx="3" fill="#e66767"/>
+<text x="1352.0" y="937.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">21.6</text>
+<rect x="1352.0" y="945.0" width="35.9" height="8.0" rx="3" fill="#e66767"/>
+<text x="1564.0" y="942.0" font-size="24" font-weight="400" fill="#F4F4F6" text-anchor="start">32.5 GB</text>
+<text x="60.0" y="1094.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">↓ Sorted by decode at 128K, highest first in each group. Bold is the best in its group. The two groups run different weights, so do not rank across them.</text>
+<text x="60.0" y="1121.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">Tested 2 Jan 2027 SGT. 512-token replies, each maker's own sampler, thinking effort xhigh. Prefill is prompt tokens over time to the first token. Memory is the whole Mac's peak above idle, context 196,608 where it can be set.</text>
+<text x="60.0" y="1067.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">KLD shows how far a changed pack drifts from the original, 0 is identical. The figure is the pack author's own. The other packs' cards give none.</text>
+<text x="60.0" y="1040.0" font-size="18" font-weight="400" fill="#8A90A2" text-anchor="start">At 128K the Mac heat-throttled on oMLX 8-bit and Rapid-MLX, in two runs each. Those two cells could be higher.</text>
+</svg>
